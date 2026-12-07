@@ -31,7 +31,7 @@ flowchart LR
 
 ## Documentation
 
-Docs follow living documentation principles (Cyrille Martraire, *Living Documentation*, 2019): they stay true because they never duplicate a source of truth.
+Docs follow living documentation principles (Cyrille Martraire, _Living Documentation_, 2019): they stay true because they never duplicate a source of truth.
 
 ```mermaid
 flowchart TD
@@ -47,7 +47,7 @@ flowchart TD
 
 - **One source per fact.** Link to the file that holds a value instead of copying it.
   Link only when the reader needs it: every cross-reference is something to keep in sync.
-- **Written for people** who weren't in the conversation: short, the *why* before the what, visual where it helps (tables, diagrams, examples).
+- **Written for people** who weren't in the conversation: short, the _why_ before the what, visual where it helps (tables, diagrams, examples).
 - **Open stays open.** Undecided points are marked as open questions; unconfirmed suggestions go in a `> [!TIP]` box starting with **Proposal:**.
 - **Decision records** follow the existing ones in `docs/decisions/`.
   An accepted record is never rewritten: a new one supersedes it.
