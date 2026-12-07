@@ -49,7 +49,7 @@ Todo ──► Ready ──► In Progress ──► Done
 - One card per epic or story, as a draft card.
   A story card names its epic.
 - A card becomes an issue only when it needs more (discussion, details).
-- Move the card when work starts, and to Done once its PR is merged.
+- Move the card when work starts, and to Done once its PR is merged, ending its notes with `**Done in:** #<PR> (<merge commit>)`.
 - A new thought goes where it fits: a story for the current epic, a line in another epic's notes, or [ideas](#ideas) if it fits no epic yet.
 
 ## Tooling
