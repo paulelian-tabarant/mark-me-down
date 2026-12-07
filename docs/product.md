@@ -210,7 +210,7 @@ Still to decide, in the upcoming roadmap:
 
 1. **Client missions.** At a consulting firm, my work is really a series of client missions under one employer. Is a mission its own level of content, with its own dates, that I can pick or leave out on its own? Or is it just a group of bullets?
 2. **Contact details on the web.** Should my phone number and email appear on a public page, or only on the PDFs I send?
-3. **Photo.** It depends on the target, but which way: in some PDFs and not others? On the web? Is it a choice made in the selection file?
+3. **Photo.** It depends on the target, but which way: in some PDFs and not others? On the web? Is it part of the selection?
 4. **Keeping selections.** PDFs won't be kept. If selections are files, should they be committed to the repo as a record of what each application received, or thrown away?
 5. **Skill levels.** My current resume rates each skill group (beginner → advanced). Keep that, or drop it?
 6. **References.** Do long testimonials belong in the resume (maybe only in some PDFs), or do they go away?
