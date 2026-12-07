@@ -14,9 +14,11 @@ Before writing anything, ask where this knowledge already lives.
 
 ```mermaid
 flowchart TD
-    k["Knowledge to record"] --> q1{"Expressed by code<br/>or a config file?"}
-    q1 -->|yes| link["Link to the file.<br/>Don't restate values."]
-    q1 -->|no| q2{"What kind?"}
+    k["Knowledge to record"] --> q0{"About code or config?"}
+    q0 -->|yes| q1{"Can structure or naming<br/>carry it?"}
+    q1 -->|yes| restructure["Restructure / rename<br/>so it reads on its own"]
+    q1 -->|"no, the syntax can't"| meta["Comment or metadata<br/>at the source<br/><i>(the exception)</i>"]
+    q0 -->|no| q2{"What kind?"}
     q2 -->|"what the product does, for whom"| brief["docs/product.md"]
     q2 -->|"why something is built this way"| adr["docs/decisions/NNNN-*.md"]
     q2 -->|"not decided yet"| ideas["docs/ideas.md"]
@@ -26,8 +28,8 @@ flowchart TD
 - Code and config files say *what* the system does. Docs hold only what they can't: product intent, the *why* behind decisions, and ideas.
 - Never copy values that live in a file (versions, settings, rules, schedules). Link to the file, so updating it can't leave the doc stale.
 - Prefer documentation derived from the code (or architecture as code, once relevant) over hand-written descriptions, which drift.
-- Make code and config self-explanatory first (clear names, explicit matching).
-  Explain at the source (a comment, a `description` field) only what stays non-obvious. That's the exception, not the rule.
+- For code and config, change the structure or naming first so they explain themselves (e.g. matching by file name instead of an obscure tool name).
+  Add a comment or metadata (a `description` field) only when the language or syntax can't carry the information. That's the exception.
   Separate docs are for the *why* that has no natural place in the code.
 - Write evergreen content: stable knowledge, not details that change with every commit.
 - When something can only live outside the repo (e.g. GitHub settings), say so explicitly where it's documented.
