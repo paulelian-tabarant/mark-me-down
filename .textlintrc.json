@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "one-sentence-per-line": true
+  },
+  "filters": {
+    "allowlist": {
+      "allow": ["/\\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\\][^\\n]*(\\n>[^\\n]*)*/g"]
+    }
+  }
+}
