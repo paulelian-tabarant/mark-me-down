@@ -49,6 +49,7 @@ Todo ──► Ready ──► In Progress ──► Done
 - One draft card per story, with its `Epic` field set to an epic from the brief.
   Epics have no cards: the brief is their only source.
 - A card becomes an issue only when it needs more (discussion, details).
+- A story is done when its crucial behaviour is covered by automated tests that CI runs: a failing check blocks publishing.
 - Move the card when work starts, and to Done once its PR is merged.
 - A new thought goes where it fits: a story for the current epic, an open question in the brief, or [ideas](#ideas) if it fits no epic yet.
 
