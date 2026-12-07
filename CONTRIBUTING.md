@@ -30,13 +30,13 @@ flowchart LR
 Planned work is tracked on the [project board](https://github.com/users/paulelian-tabarant/projects/2), outside the repo.
 There's no dated roadmap: without a deadline, dates would only go stale.
 
-Work is planned in **epics**, user-facing outcomes from the [brief](docs/product.md), each tagged with a horizon: MVP or Later.
+Work is planned in **epics**: user-facing outcomes, each with a horizon (MVP or Later), defined in the [brief](docs/product.md).
 Only the epic being worked on is split into **stories**, and a story is detailed only right before it's picked up.
 Writing every story in full up front costs time, and most would change before anyone starts them.
 
 ```mermaid
 flowchart LR
-    epic["epic<br/><i>one card, coarse</i>"] --> split["split into stories<br/><i>titles only</i>"] --> refine["refine the next one<br/><i>purpose, scope, done when</i>"] --> build["build"] --> done(["merged"])
+    epic["epic<br/><i>in the brief, coarse</i>"] --> split["split into stories<br/><i>titles only</i>"] --> refine["refine the next one<br/><i>purpose, scope, done when</i>"] --> build["build"] --> done(["merged"])
 ```
 
 ```
@@ -46,11 +46,11 @@ Todo ──► Ready ──► In Progress ──► Done
  └─ a title, maybe a line of notes
 ```
 
-- One card per epic or story, as a draft card.
-  A story card names its epic.
+- One draft card per story, with its `Epic` field set to an epic from the brief.
+  Epics have no cards: the brief is their only source.
 - A card becomes an issue only when it needs more (discussion, details).
 - Move the card when work starts, and to Done once its PR is merged.
-- A new thought goes where it fits: a story for the current epic, a line in another epic's notes, or [ideas](#ideas) if it fits no epic yet.
+- A new thought goes where it fits: a story for the current epic, an open question in the brief, or [ideas](#ideas) if it fits no epic yet.
 
 ## Tooling
 

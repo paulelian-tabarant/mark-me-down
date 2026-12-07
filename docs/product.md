@@ -235,31 +235,31 @@ All of it must be supported, even if most CVs show only part of it.
 How these pieces relate is deliberately left open.
 For instance, skills could live inside the experience where I acquired them, the way a front-end component keeps its markup, style and behaviour together, and be gathered into an overview from there.
 
-## MVP
+## Epics: the MVP and after
 
 The MVP is a complete tool whose output is the web page: from markdown to a published, styled page.
+Work is planned in these epics, in this order; the [board](../CONTRIBUTING.md#tasks) tags each story with one of them.
 
-```mermaid
-flowchart LR
-    edit["Edit resume.md<br/>live preview, errors shown"] --> deploy["Published web page<br/>nothing broken ships"] --> style(["First viable style<br/>my own"])
-```
+| Epic                         | Outcome                                                                                                           | Horizon |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------- |
+| **Edit, preview and deploy** | I edit `resume.md` with a live preview showing all the content and its errors; the page is published from `main`. | MVP     |
+| **Never broken**             | A version with a problem never gets published; the page keeps its last correct version.                           | MVP     |
+| **Look like me**             | A first viable style of my own: minimal, built on CSS foundations I understand, not the final design.             | MVP     |
+| **Full PDF**                 | The full resume as a PDF, laid out for paper, from the same content.                                              | Later   |
+| **Curated PDF**              | A PDF built from a selection.                                                                                     | Later   |
+| **French and English**       | Both languages maintained.                                                                                        | Later   |
 
-- English only.
-- All the content above.
-- Live preview while editing, with errors shown in the preview.
-- Published from the start, and nothing broken ever gets published.
-- A first viable style: minimal, built on CSS foundations I understand, not the final design.
-
+Across the MVP: English only, and all the content above.
 My own `resume.md` is the reference for the markdown conventions: no separate cheat sheet.
 
 **PDFs come after the MVP.** No application is planned soon, and my current resume covers one if needed.
 Starting with the web page puts the whole chain in place early, with the "nothing broken gets published" checks running for real.
-The full PDF comes next, from the same content, then curated PDFs.
+
+**French and English** come later: for now English works for both French- and English-speaking companies.
+How languages relate to each other, and how selections work across them, will be decided then.
 
 ## Out of scope for now
 
-- **Several languages.** I'll need both French and English eventually, but for now English works for both French- and English-speaking companies.
-  How languages relate to each other, and how selections work across them, will be decided later.
 - Rewording content per application.
 - **A photo.** Easy to add later, not core to what this does.
 - **Designing for other users.** It may be opened up one day, but the MVP has no accounts, no online editor, no themes for others, and no flexibility added "just in case".
