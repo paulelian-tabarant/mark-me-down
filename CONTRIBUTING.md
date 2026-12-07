@@ -22,6 +22,7 @@ flowchart LR
   Agents draft and push, never merge.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
+- The author's own extra type, `ai:`, marks changes to agent context (skills, agent instructions).
 - Before merging, update the PR title and description to match the final content: the squash commit on `main` takes both.
 
 ## Tasks
