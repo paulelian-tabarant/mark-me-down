@@ -1,7 +1,7 @@
 # Product brief
 
 > [!IMPORTANT]
-> **Draft for review.** Everything here comes from conversations with the author. Suggestions not yet confirmed are shown in green *Proposal* boxes. Open questions are listed at the end.
+> **Draft for review.** Everything here comes from conversations with the author. Suggestions not yet confirmed are shown in green *Proposal* boxes. Open questions are listed at the end. Technical ideas and questions live in [ideas.md](ideas.md).
 
 ## The problem
 
@@ -11,7 +11,9 @@ Existing tools make me pick one. Resume builders and formats like JSON Resume ke
 
 ## Who it's for
 
-Me, and only me. It's a personal tool, not a product for other people. That means we optimise for my workflow and my content, not for flexibility.
+Me. It might be opened to other people one day, but for the MVP we deliberately don't design for that: we optimise for my workflow and my content, not for flexibility.
+
+The workflow itself may be what makes it reusable later. Plain markdown, a statically generated site and a live preview that reloads on save is a widespread pattern, familiar to anyone who has used a static site generator.
 
 People will read what it produces:
 - **Recruiters and hiring teams** get a tailored PDF.
@@ -19,7 +21,7 @@ People will read what it produces:
 
 ## At a glance
 
-All the content lives in one markdown file. The web page shows all of it. Each tailored PDF combines that file with a small selection file listing what to include and in what order.
+All the content lives in one markdown file. The web page shows all of it. Each tailored PDF combines that file with a selection saying what to include and in what order.
 
 ```mermaid
 flowchart LR
@@ -94,17 +96,20 @@ If I break the structure (a date in the wrong format, an entry missing its compa
 
 </details>
 
-> [!TIP]
-> **Proposal:** a file with a problem never gets published. The web page keeps its last correct version until I fix it.
+A version with a problem never gets published, whether the problem is in my content or in the code that reads and renders it. Publishing only ships working versions, and the web page keeps its last correct version until things are fixed.
 
 ### Sending a tailored CV
 
-During a job search I send several applications a week. For each one I create a small selection file that says which parts of my resume to include and in what order: leave out the volunteering, lead with the backend experience, keep only three of the OCTO bullets. Then I generate the PDF.
+During a job search I send several applications a week. For each one I describe a selection: which parts of my resume to include and in what order. Leave out the volunteering, lead with the backend experience, keep only three of the OCTO bullets. Then I generate the PDF.
+
+How I describe a selection is still open: a small file per application, or a query given when generating the PDF. Selections may also come after the MVP (see [MVP](#mvp)).
 
 I never reword content for one application. Tailoring means **choosing and ordering**, not rewriting. My single markdown file stays the only place where content is written.
 
 <details>
 <summary><b>Example:</b> a selection for a backend role at Acme, and the PDF it produces</summary>
+
+Written here as a file. A query would express the same choices.
 
 ```text
 Selection for: Backend developer at Acme
@@ -182,34 +187,30 @@ All these section types must be supported, even if most CVs show only some of th
 
 ## MVP
 
+The heart of the MVP is rendering all the main sections from markdown, without friction:
+
 - English only.
 - All section types above.
-- Live preview while editing.
-- Clear errors when the markdown doesn't match the conventions, plus a short reference of the conventions.
-- PDF generation, full or from a selection file.
-- The full resume as a web page, published automatically on push.
+- Live preview while editing, with errors shown in the preview.
+- A short reference of the markdown conventions.
+- Nothing broken ever gets published.
 
-> [!TIP]
-> **Proposal: build order.** Most of the work is shared between web and PDF, so the first step builds that shared core:
-> 1. Markdown → checked content → a page in live preview.
-> 2. A PDF of the full resume.
-> 3. Selection files for tailored PDFs.
-> 4. Web page polish and automatic publishing.
->
-> This gives me a usable PDF at step 2, which is what matters during a job search.
+Still to decide, in the upcoming roadmap:
+- **Which output comes first:** the web page or the PDF.
+- **Whether selections are part of the MVP** or come right after it.
 
 ## Out of scope for now
 
 - **Several languages.** I'll need both French and English eventually, but for now English works for both French- and English-speaking companies. How languages relate to each other, and how selections work across them, will be decided later.
 - Rewording content per application.
-- Anyone other than me using the tool: no accounts, no online editor, no themes for others.
-- An interactive picker for building selections. A text file is enough.
+- **Designing for other users.** It may be opened up one day, but the MVP has no accounts, no online editor, no themes for others, and no flexibility added "just in case".
+- An interactive picker for building selections.
 
 ## Open questions
 
 1. **Client missions.** At a consulting firm, my work is really a series of client missions under one employer. Is a mission its own level of content, with its own dates, that I can pick or leave out on its own? Or is it just a group of bullets?
 2. **Contact details on the web.** Should my phone number and email appear on a public page, or only on the PDFs I send?
 3. **Photo.** It depends on the target, but which way: in some PDFs and not others? On the web? Is it a choice made in the selection file?
-4. **Keeping selection files.** PDFs won't be kept. Should selection files be committed to the repo as a record of what each application received, or thrown away?
+4. **Keeping selections.** PDFs won't be kept. If selections are files, should they be committed to the repo as a record of what each application received, or thrown away?
 5. **Skill levels.** My current resume rates each skill group (beginner → advanced). Keep that, or drop it?
 6. **References.** Do long testimonials belong in the resume (maybe only in some PDFs), or do they go away?
