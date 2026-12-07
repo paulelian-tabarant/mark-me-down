@@ -7,7 +7,7 @@ The [board](../CONTRIBUTING.md#tasks) tags each story with one of them.
 
 | Epic                       | Outcome                                                                                                                               | Horizon |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| **First page, end to end** | A minimal `resume.md` is published from `main`, with a live preview showing it and its errors; a broken version never gets published. | MVP     |
+| **First published resume** | A minimal `resume.md` is published from `main`, with a live preview showing it and its errors; a broken version never gets published. | MVP     |
 | **All my content**         | Every part of my resume renders, and my real content has moved in from my old resume.                                                 | MVP     |
 | **Look like me**           | A first viable style of my own: minimal, built on CSS foundations I understand, not the final design. Then the address is shared.     | MVP     |
 | **Full PDF**               | The full resume as a PDF, from the same content, with my style adapted to paper.                                                      | Later   |
