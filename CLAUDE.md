@@ -24,6 +24,12 @@ A document only says "decided" or "accepted" once the author has confirmed it.
 Suggestions are labelled as proposals.
 Open points stay visibly open.
 
+## Replies to the author
+
+- Extremely concise, synthetic over grammatical. Readable in seconds.
+- Show, don't tell: tables, diagrams, short snippets over prose.
+- Only what changed, what's needed from the author, and what's next.
+
 ## Versioning
 
 - `main` is protected: every change goes through a pull request on a short-lived branch.
