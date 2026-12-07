@@ -1,0 +1,53 @@
+# Contributing
+
+## Principles
+
+- **Product first, then decisions, then code.**
+  What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), undecided ideas in [ideas](docs/ideas.md).
+  Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
+- **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
+- **The author owns the visual identity.** Contributions scaffold structure only: no imposed aesthetic, no CSS framework, no UI library.
+- **Deterministic rules are enforced by tooling**, not written down.
+  If a rule can be checked automatically (formatting, structure), it belongs in a linter or CI, not in this file.
+
+## Workflow
+
+```mermaid
+flowchart LR
+    branch["short-lived branch<br/><i>docs/…, feat/…, ci/…</i>"] --> pr["pull request"] --> review["author reviews"] --> merge(["squash or rebase<br/>into main"])
+```
+
+- `main` is protected: every change goes through a PR and CI must pass.
+- Only the author merges, after reading the PR. Agents draft and push, never merge.
+- Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
+  The squash commit takes the PR title, so it must follow the convention too.
+
+## Tooling
+
+- Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
+- Use the repo's scripts (`package.json`) rather than ad-hoc commands.
+- A new dependency or action starts at its latest stable version, checked at the source, never from memory.
+- Updates are automated by Renovate (see [decision 0001](docs/decisions/0001-automate-dependency-updates-and-security.md)).
+
+## Documentation
+
+Docs follow living documentation principles (Cyrille Martraire, *Living Documentation*, 2019): they stay true because they never duplicate a source of truth.
+
+```mermaid
+flowchart TD
+    k["Something to record"] --> q0{"About code or config?"}
+    q0 -->|yes| q1{"Can structure or naming carry it?"}
+    q1 -->|yes| rename["Restructure / rename"]
+    q1 -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
+    q0 -->|no| q2{"What is it?"}
+    q2 -->|"what the product does"| brief["docs/product.md"]
+    q2 -->|"why it's built this way"| adr["docs/decisions/"]
+    q2 -->|"not decided yet"| ideas["docs/ideas.md"]
+```
+
+- **One source per fact.** Link to the file that holds a value instead of copying it.
+  Link only when the reader needs it: every cross-reference is something to keep in sync.
+- **Written for people** who weren't in the conversation: short, the *why* before the what, visual where it helps (tables, diagrams, examples).
+- **Open stays open.** Undecided points are marked as open questions; unconfirmed suggestions go in a `> [!TIP]` box starting with **Proposal:**.
+- **Decision records** follow the existing ones in `docs/decisions/`.
+  An accepted record is never rewritten: a new one supersedes it.
