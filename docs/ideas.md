@@ -1,0 +1,54 @@
+# Ideas and things to decide
+
+A place to capture ideas, directions and open technical questions before they're decided, so good ideas aren't lost along the way.
+
+Nothing here is a decision. When something gets decided, it moves to the [product brief](product.md) (what the product does) or to a [decision record](decisions/README.md) (how it's built), and its entry here links to it.
+
+Each entry has a status:
+- 💡 **Idea:** worth keeping in mind, nobody has committed to it.
+- ❓ **Open question:** we know it needs an answer, not yet when.
+- ✅ **Decided:** kept briefly with a link to where it was decided.
+
+## Architecture
+
+### 💡 Three building blocks: content, parser, renderer
+
+The product already seems to split into three parts with clear responsibilities:
+
+```mermaid
+flowchart LR
+    content["<b>Content</b><br/>plain markdown files"]
+    parser["<b>Parser</b><br/>reads markdown into<br/>structured resume data"]
+    renderer["<b>Renderer</b><br/>turns resume data into<br/>a web page or a PDF"]
+
+    content --> parser --> renderer
+```
+
+- **Content** is only markdown. It knows nothing about how it's read or displayed.
+- **Parser** knows the markdown conventions and produces structured resume data, or tells exactly what's wrong.
+- **Renderer** only sees structured data, never markdown. The web page and the PDF are two renderings of the same data.
+
+This could become the first architecture guideline, once confirmed in a decision record. It would also give selections a natural place: something applied to the structured data between the parser and the renderer.
+
+### ❓ What do the guardrails check?
+
+"Nothing broken gets published" can be guaranteed in two complementary ways:
+
+1. **Checking the content:** my markdown follows the conventions the parser expects (valid dates, every entry has an organisation, and so on). This catches mistakes in what I write.
+2. **Checking the code:** the parser and renderer do their job correctly, e.g. a reference markdown file produces the expected data and the expected rendering. This catches mistakes in the logic.
+
+Probably both, since the pipeline ships content and code together, but how each one works is still open.
+
+## Product
+
+### ❓ Selection: a file or a query?
+
+A selection could be a small file per application, kept and versioned, or a query given when generating a PDF ("experience and skills, backend bullets only"). It might also come after the MVP. See the [brief](product.md#sending-a-tailored-cv).
+
+### 💡 Opening the tool to others
+
+Not a goal for the MVP. The workflow (markdown, a static site, live preview) is common enough that it might make the tool reusable without designing for it. Worth revisiting once the MVP is done.
+
+### 💡 Several languages
+
+French and English, both maintained, after the MVP. Open sub-questions: one file per language or shared structure with translations, and whether a selection applies across languages. See the [brief](product.md#out-of-scope-for-now).
