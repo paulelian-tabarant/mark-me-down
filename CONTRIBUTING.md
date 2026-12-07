@@ -30,7 +30,7 @@ flowchart LR
 Planned work is tracked on the [project board](https://github.com/users/paulelian-tabarant/projects/2), outside the repo.
 There's no dated roadmap: without a deadline, dates would only go stale.
 
-Work is planned in **epics**, user-facing outcomes from the [brief](docs/product.md), each tagged with a horizon: MVP, Next or Later.
+Work is planned in **epics**, user-facing outcomes from the [brief](docs/product.md), each tagged with a horizon: MVP or Later.
 Only the epic being worked on is split into **stories**, and a story is detailed only right before it's picked up.
 Writing every story in full up front costs time, and most would change before anyone starts them.
 
