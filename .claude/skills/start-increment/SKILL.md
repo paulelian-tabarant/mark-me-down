@@ -15,5 +15,5 @@ The board and its conventions: `CONTRIBUTING.md` → _Tasks_; commands in `CLAUD
 3. **Where.** Ask the author: a worktree (isolated, parallel sessions) or a plain branch.
    Name the branch after the change type (`docs/…`, `feat/…`, see `CONTRIBUTING.md` → _Workflow_).
    In a new worktree, run `pnpm install`.
-4. **Propose.** Suggest an approach for the open points and stop for the author's decision before changing the repo or the board.
-5. **Ship.** Open a draft PR with the first pushed commit, then follow `CLAUDE.md` (push each change, say when it's ready for review).
+4. **Propose.** Draft and label your suggestions as proposals; stop for the author's decision before changing the repo or the board.
+5. **Ship.** Open a draft PR with the first pushed commit, push each finished change right away, and say when it's ready for review.

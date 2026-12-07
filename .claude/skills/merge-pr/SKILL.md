@@ -13,7 +13,7 @@ The squash commit takes the PR title and description, so they must be right befo
 1. **Check.** CI green, PR mergeable, no unresolved review threads (triage them first with `triage-pr-comments`).
    Stop and report if not.
 2. **Title and description.** Rewrite them to match the final content, as `CONTRIBUTING.md` asks (Conventional Commits title, up-to-date description).
-   Flag anything known-wrong or half-done instead of merging it.
+   Flag anything known-wrong, half-done or duplicated instead of merging it: `main` is the context the next rounds build on, and whatever lands there gets amplified.
 3. **Merge.** `gh pr merge <n> --squash --subject "<title> (#<n>)" --body "<description>"`.
    The remote deletes the branch.
 4. **Sync.** `git switch main && git pull --ff-only`.
