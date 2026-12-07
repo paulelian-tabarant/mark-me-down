@@ -1,6 +1,7 @@
 # Product brief
 
-> **Status: draft for review.** Everything here comes from conversations with the author. Points marked *proposal* are suggestions not yet confirmed. Open questions are listed at the end.
+> [!IMPORTANT]
+> **Draft for review.** Everything here comes from conversations with the author. Suggestions not yet confirmed are shown in green *Proposal* boxes. Open questions are listed at the end.
 
 ## The problem
 
@@ -36,14 +37,17 @@ flowchart LR
     beta --> pdfB
 ```
 
+> [!NOTE]
 > The examples in this brief are illustrative. The actual markdown and selection syntax will be settled in a decision record.
 
 ## What it does
 
 ### Keeping my resume up to date
+
 I open a single markdown file and add my new client mission under my current job. The conventions are simple enough that I don't need to look anything up: a heading for an entry, a line for dates and place, bullets for highlights. A live preview in my browser updates when I save.
 
-For example, my current job could be written like this:
+<details>
+<summary><b>Example:</b> my current job in markdown, and where each part lands on the CV</summary>
 
 ```markdown
 ### Consultant & Full Stack Web Developer @ OCTO Technology
@@ -57,7 +61,7 @@ entertainment) in teams of 2 to 6 people.
 - Owned the integration of a new ticket type for Parc Astérix and Musée Grévin
 ```
 
-and it comes out on the CV as an entry where each part of the markdown has an obvious place (outline only; the look is designed separately):
+On the CV (outline only; the look is designed separately):
 
 ```text
 ┌────────────────────────────────────────────────────────────────┐
@@ -72,7 +76,12 @@ and it comes out on the CV as an entry where each part of the markdown has an ob
 └────────────────────────────────────────────────────────────────┘
 ```
 
-If I break the structure (a date in the wrong format, an entry missing its company), I'm told right away, in the preview I'm already looking at, which line is wrong and what was expected:
+</details>
+
+If I break the structure (a date in the wrong format, an entry missing its company), I'm told right away, in the preview I'm already looking at, which line is wrong and what was expected. Content that doesn't fit the expected structure is never silently dropped or rendered wrong.
+
+<details>
+<summary><b>Example:</b> what the preview shows when a date is wrong</summary>
 
 ```text
 ┌─ resume.md has a problem ──────────────────────────────────────┐
@@ -83,12 +92,19 @@ If I break the structure (a date in the wrong format, an entry missing its compa
 └────────────────────────────────────────────────────────────────┘
 ```
 
-Content that doesn't fit the expected structure is never silently dropped or rendered wrong. And *(proposal)* a file with a problem never gets published: the web page keeps its last correct version until I fix it.
+</details>
+
+> [!TIP]
+> **Proposal:** a file with a problem never gets published. The web page keeps its last correct version until I fix it.
 
 ### Sending a tailored CV
+
 During a job search I send several applications a week. For each one I create a small selection file that says which parts of my resume to include and in what order: leave out the volunteering, lead with the backend experience, keep only three of the OCTO bullets. Then I generate the PDF.
 
-For a backend role at a company called Acme, the selection could read like this:
+I never reword content for one application. Tailoring means **choosing and ordering**, not rewriting. My single markdown file stays the only place where content is written.
+
+<details>
+<summary><b>Example:</b> a selection for a backend role at Acme, and the PDF it produces</summary>
 
 ```text
 Selection for: Backend developer at Acme
@@ -104,7 +120,7 @@ Experience:
   (INRIA left out)
 ```
 
-and the PDF contains only that, in that order:
+The PDF contains only that, in that order:
 
 ```text
 ┌──────────────────────── PDF for Acme ──────────────────────────┐
@@ -120,23 +136,47 @@ and the PDF contains only that, in that order:
 
 Everything else (summary, volunteering, interests, languages, references) stays in `resume.md` and on the web page, but isn't in this PDF.
 
-I never reword content for one application. Tailoring means **choosing and ordering**, not rewriting. My single markdown file stays the only place where content is written.
+</details>
 
 ### Being findable on the web
+
 The full resume, with nothing left out, lives on a standalone web page. When I push a change to git, the page is published automatically.
 
 ### Looking like me
+
 The web page and the PDFs share one visual identity (typography, colours, tone), each adapted to its format: the web page reads well on any screen, the PDF is laid out for paper. I write most of the styling myself, starting from a neutral structure and a few visual references, and designing as I go.
 
 ## What the content looks like
 
-From my current resume, the content has three shapes:
+My current resume has three shapes of content, plus identity and contact details that sit apart from the sections:
 
-- **Entries with highlights:** jobs, education, volunteering, and later projects and talks. Each has a title, an organisation, dates, a place, an optional summary and a list of bullets.
-- **Grouped short items:** skills by area, interests by theme, spoken languages. A group name, maybe a level, and a list of keywords.
-- **Free text:** a short personal summary (currently a quote), and longer texts such as a reference.
+```mermaid
+mindmap
+  root((My resume))
+    Identity & contact
+      Name, headline
+      Location
+      Email, phone
+      Profiles
+      Photo
+    Entries with highlights
+      Work
+      Education
+      Volunteering
+      Projects
+      Talks & publications
+    Grouped short items
+      Skills by area
+      Interests by theme
+      Spoken languages
+    Free text
+      Personal summary
+      References
+```
 
-Identity and contact details (name, headline, location, email, phone, profiles, photo) sit apart from the sections.
+- **Entries with highlights** have a title, an organisation, dates, a place, an optional summary and a list of bullets.
+- **Grouped short items** have a group name, maybe a level, and a list of keywords.
+- **Free text** ranges from a one-line quote to a long testimonial.
 
 All these section types must be supported, even if most CVs show only some of them.
 
@@ -149,13 +189,14 @@ All these section types must be supported, even if most CVs show only some of th
 - PDF generation, full or from a selection file.
 - The full resume as a web page, published automatically on push.
 
-**Suggested order** *(proposal)*. Most of the work is shared between web and PDF, so the first step builds that shared core:
-1. Markdown → checked content → a page in live preview.
-2. A PDF of the full resume.
-3. Selection files for tailored PDFs.
-4. Web page polish and automatic publishing.
-
-This gives me a usable PDF at step 2, which is what matters during a job search.
+> [!TIP]
+> **Proposal: build order.** Most of the work is shared between web and PDF, so the first step builds that shared core:
+> 1. Markdown → checked content → a page in live preview.
+> 2. A PDF of the full resume.
+> 3. Selection files for tailored PDFs.
+> 4. Web page polish and automatic publishing.
+>
+> This gives me a usable PDF at step 2, which is what matters during a job search.
 
 ## Out of scope for now
 
