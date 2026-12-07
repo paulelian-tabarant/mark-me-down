@@ -32,6 +32,12 @@ Everything in `docs/` is written for people: a reader who wasn't in the conversa
 - No machine-oriented phrasing: no SHALL/MUST requirement syntax, no scenarios, no instructions to tools.
 - Link between documents instead of repeating content.
 - Mark open questions as open. Never decide them quietly.
+- Show, don't just tell: add an example or a diagram wherever prose alone would make the reader imagine something. Examples use real content when possible and are labelled illustrative when they hint at something undecided (syntax, formats).
+- Use GitHub's rendering features where they help reading:
+  - Alerts: `> [!IMPORTANT]` for document status, `> [!TIP]` starting with **Proposal:** for unconfirmed suggestions, `> [!NOTE]` for side remarks.
+  - `<details>` blocks to fold long examples under a one-line summary, so the main text reads on its own.
+  - Mermaid diagrams when structure or flow is clearer drawn than written. Skip decorative ones (no gantt without real dates, no invented scores).
+- Visual outlines stay structural (boxes, order, placement), never styled. The look is the author's to design.
 
 **Product brief** (`docs/product.md`)
 - Describes behaviour and experience, never technology.
