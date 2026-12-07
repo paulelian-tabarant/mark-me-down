@@ -4,7 +4,6 @@
 > **Draft for review.** Everything here comes from conversations with the author.
 > Suggestions not yet confirmed are shown in green _Proposal_ boxes.
 > Open questions are listed at the end.
-> Technical ideas and questions live in [ideas.md](ideas.md).
 
 ## The problem
 
@@ -132,12 +131,12 @@ For each one I describe a selection: which parts of my resume to include and in 
 Leave out the volunteering, lead with the backend experience, keep only three of the OCTO bullets.
 Then I generate the PDF.
 
-How I describe a selection is still open: a small file per application, or a query given when generating the PDF.
-Selections may also come after the MVP (see [MVP](#mvp)).
-
-I never reword content for one application.
-Tailoring means **choosing and ordering**, not rewriting.
+Tailoring means **choosing and ordering**, never rewording.
+Every piece of content can be selected or left out the same way: whole sections, entries, single bullets, skills, references.
 My single markdown file stays the only place where content is written.
+
+A selection is throwaway: used to generate one PDF, then forgotten.
+Whether it's a small file or a query given when generating the PDF is still open, and selections may come after the MVP.
 
 <details>
 <summary><b>Example:</b> a selection for a backend role at Acme, and the PDF it produces</summary>
@@ -190,7 +189,7 @@ A tailored web page would duplicate the PDF and couldn't be truly private.
 
 My repo and my web page are public, but where I apply is not.
 Nothing public (the repo, its history, the site) may reveal which companies I'm applying to or what I sent them.
-How selections stay private is still open.
+Since selections are throwaway, nothing about an application is ever stored in the repo.
 
 ### Looking like me
 
@@ -199,7 +198,7 @@ I write most of the styling myself, starting from a neutral structure and a few 
 
 ## What the content looks like
 
-My current resume has three shapes of content, plus identity and contact details that sit apart from the sections:
+What my resume contains, without deciding yet how it's structured:
 
 ```mermaid
 mindmap
@@ -209,37 +208,40 @@ mindmap
       Location
       Email, phone
       Profiles
-      Photo
-    Entries with highlights
+    Experiences
       Work
       Education
       Volunteering
       Projects
       Talks & publications
-    Grouped short items
-      Skills by area
-      Interests by theme
+    Skills
+      by area, with a level
+    Other
+      Interests
       Spoken languages
-    Free text
       Personal summary
       References
 ```
 
-- **Entries with highlights** have a title, an organisation, dates, a place, an optional summary and a list of bullets.
-- **Grouped short items** have a group name, maybe a level, and a list of keywords.
-- **Free text** ranges from a one-line quote to a long testimonial.
+- **Experiences** have a title, an organisation, dates, a place, an optional summary and highlights.
+- **Skills** carry a level, so a recruiter sees how my skills are distributed: what's sharpest, what's more basic.
+- **References** are testimonials, from one line to a paragraph.
 
-All these section types must be supported, even if most CVs show only some of them.
+All of it must be supported, even if most CVs show only part of it.
+
+How these pieces relate is deliberately left open.
+For instance, skills could live inside the experience where I acquired them, the way a front-end component keeps its markup, style and behaviour together, and be gathered into an overview from there.
 
 ## MVP
 
 The heart of the MVP is rendering all the main sections from markdown, without friction:
 
 - English only.
-- All section types above.
+- All the content above.
 - Live preview while editing, with errors shown in the preview.
-- A short reference of the markdown conventions.
 - Nothing broken ever gets published.
+
+My own `resume.md` is the reference for the markdown conventions: no separate cheat sheet.
 
 **The web page comes first, then the PDF.** No application is planned soon, so there's no rush for a PDF.
 Starting with the web page puts the whole chain in place early: from markdown to a published page, with the "nothing broken gets published" checks running for real.
@@ -253,21 +255,19 @@ Still to decide, in the upcoming roadmap: **whether selections are part of the M
 - **Several languages.** I'll need both French and English eventually, but for now English works for both French- and English-speaking companies.
   How languages relate to each other, and how selections work across them, will be decided later.
 - Rewording content per application.
+- **A photo.** Easy to add later, not core to what this does.
 - **Designing for other users.** It may be opened up one day, but the MVP has no accounts, no online editor, no themes for others, and no flexibility added "just in case".
 - An interactive picker for building selections.
 
 ## Open questions
 
+To tackle soon:
+
 1. **Client missions.** At a consulting firm, my work is really a series of client missions under one employer.
    Is a mission its own level of content, with its own dates, that I can pick or leave out on its own?
    Or is it just a group of bullets?
 2. **Contact details on the web.** Should my phone number and email appear on a public page, or only on the PDFs I send?
-3. **Photo.** It depends on the target, but which way: in some PDFs and not others?
-   On the web?
-   Is it part of the selection?
-4. **Keeping selections.** PDFs won't be kept.
-   Should selections be kept somewhere as a record of what each application received, or thrown away?
-   Either way, they must stay out of anything public (see [Keeping my applications private](#keeping-my-applications-private)).
-5. **Skill levels.** My current resume rates each skill group (beginner → advanced).
-   Keep that, or drop it?
-6. **References.** Do long testimonials belong in the resume (maybe only in some PDFs), or do they go away?
+
+Later:
+
+3. **How content pieces relate**, e.g. skills inside experiences or on their own (see [What the content looks like](#what-the-content-looks-like)).
