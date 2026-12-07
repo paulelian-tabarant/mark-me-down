@@ -22,6 +22,7 @@ Claude drafts, the author decides. A document only says "decided" or "accepted" 
 - Commit messages and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/): `type(optional scope): description`, e.g. `feat(pdf): generate PDF from a selection file`. Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`.
 - PRs are merged by squash or rebase, never with merge commits, so history stays linear. With a squash merge, the PR title becomes the commit on `main`, so it must be a valid conventional commit too.
 - Branch names mirror the type: `docs/product-brief`, `feat/pdf-generation`.
+- Push each finished change to its branch right away, so the PR always shows the current state. Say clearly when a round of work is done and ready for review.
 
 ## The author owns the visual identity
 
