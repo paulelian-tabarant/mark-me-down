@@ -71,6 +71,7 @@ flowchart TD
     q1 -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
     q0 -->|no| q2{"What is it?"}
     q2 -->|"what the product does"| brief["docs/product.md"]
+    q2 -->|"which word to use"| glossary["docs/glossary.md"]
     q2 -->|"why it's built this way"| adr["docs/decisions/"]
     q2 -->|"not decided yet"| ideas["docs/ideas/"]
 ```

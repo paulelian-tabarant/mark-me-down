@@ -4,6 +4,7 @@
 > **Draft for review.** Everything here comes from conversations with the author.
 > Suggestions not yet confirmed are shown in green _Proposal_ boxes.
 > Open questions are listed at the end.
+> Terms like _entry_ or _curate_ are defined in the [glossary](glossary.md).
 
 ## The problem
 
@@ -263,21 +264,6 @@ The full PDF comes next, from the same content, then curated PDFs.
 - **A photo.** Easy to add later, not core to what this does.
 - **Designing for other users.** It may be opened up one day, but the MVP has no accounts, no online editor, no themes for others, and no flexibility added "just in case".
 - An interactive picker for building selections.
-
-## Words we use
-
-The same words in conversations, docs and code.
-
-| Term            | Means                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------ |
-| **Resume**      | All my content, in one markdown file.                                                      |
-| **Entry**       | One experience: a title, an organisation, dates, a place, an optional summary, highlights. |
-| **Highlight**   | One bullet of an entry.                                                                    |
-| **Web page**    | The full resume, published online.                                                         |
-| **Full PDF**    | The full resume, laid out for paper.                                                       |
-| **Curate**      | Choose and order content, never reword it.                                                 |
-| **Selection**   | What to curate for one application: throwaway, never stored in the repo.                   |
-| **Curated PDF** | A PDF built from the resume and a selection.                                               |
 
 ## Open questions
 
