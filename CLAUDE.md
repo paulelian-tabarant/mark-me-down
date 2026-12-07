@@ -40,8 +40,11 @@ Open points stay visibly open.
 
 - Use the latest stable version of every dependency, tool and GitHub Action you add.
   Check it at the source (`npm view <package> version`, `gh api repos/<owner>/<repo>/releases/latest`), never from memory.
+- mise pins the runtime and tool versions (`mise.toml`), for local development and CI alike.
+  Run commands through the repo's own scripts (`pnpm format`, …), not ad-hoc `npx`/`pnpm dlx` calls.
 - pnpm is the package manager.
-- Dependabot opens weekly update PRs and security fixes. Review and merge them like any other PR.
+- Renovate opens weekly update PRs (mise tools, GitHub Actions, pnpm dependencies) and security fixes.
+  Review and merge them like any other PR.
 
 ## The author owns the visual identity
 
