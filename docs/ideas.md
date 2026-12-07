@@ -60,6 +60,12 @@ The alternative is a dedicated document engine (e.g. Typst or LaTeX).
 It's better at typography and pagination, but would mean a second styling system and a separate rendering path.
 To settle in a decision record before work on the PDF starts.
 
+### 💡 Pin the Node version
+
+CI currently uses the latest LTS (`lts/*`), which moves on its own, while local development uses whatever version is installed.
+That's harmless while Node only runs Prettier, but once real code runs it can cause "passes locally, fails in CI" problems.
+Pin one version for both in the first PR that adds code, when the stack and its supported Node versions are known.
+
 ## Product
 
 ### ❓ Selection: a file or a query?
