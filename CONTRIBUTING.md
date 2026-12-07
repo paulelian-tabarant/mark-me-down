@@ -30,13 +30,13 @@ flowchart LR
 Planned work is tracked on the [project board](https://github.com/users/paulelian-tabarant/projects/2), outside the repo.
 There's no dated roadmap: without a deadline, dates would only go stale.
 
-Work is planned in **epics**, user-facing outcomes from the [brief](docs/product.md), each tagged with a horizon: MVP or Later.
+Work is planned in **epics**: user-facing outcomes, each with a horizon (MVP or Later), defined in [epics](docs/epics.md).
 Only the epic being worked on is split into **stories**, and a story is detailed only right before it's picked up.
 Writing every story in full up front costs time, and most would change before anyone starts them.
 
 ```mermaid
 flowchart LR
-    epic["epic<br/><i>one card, coarse</i>"] --> split["split into stories<br/><i>titles only</i>"] --> refine["refine the next one<br/><i>purpose, scope, done when</i>"] --> build["build"] --> done(["merged"])
+    epic["epic<br/><i>in epics, coarse</i>"] --> split["split into stories<br/><i>titles only</i>"] --> refine["refine the next one<br/><i>purpose, scope, done when</i>"] --> build["build"] --> done(["merged"])
 ```
 
 ```
@@ -46,11 +46,12 @@ Todo ──► Ready ──► In Progress ──► Done
  └─ a title, maybe a line of notes
 ```
 
-- One card per epic or story, as a draft card.
-  A story card names its epic.
+- One draft card per story, with its `Epic` field set to an epic from [epics](docs/epics.md).
+  Epics have no cards: that file is their only source.
 - A card becomes an issue only when it needs more (discussion, details).
+- A story is done when its crucial behaviour is covered by automated tests that CI runs: a failing check blocks publishing.
 - Move the card when work starts, and to Done once its PR is merged.
-- A new thought goes where it fits: a story for the current epic, a line in another epic's notes, or [ideas](#ideas) if it fits no epic yet.
+- A new thought goes where it fits: a story for the current epic, an open question in the brief, or [ideas](#ideas) if it fits no epic yet.
 
 ## Tooling
 
@@ -63,6 +64,12 @@ Todo ──► Ready ──► In Progress ──► Done
 
 Docs follow living documentation principles (Cyrille Martraire, _Living Documentation_, 2019): they stay true because they never duplicate a source of truth.
 
+### Where to record something
+
+Prefer structure or naming.
+A comment or metadata at the source comes only when they can't carry it.
+Otherwise, pick the document that answers your question.
+
 ```mermaid
 flowchart TD
     k["Something to record"] --> q0{"About code or config?"}
@@ -71,9 +78,13 @@ flowchart TD
     q1 -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
     q0 -->|no| q2{"What is it?"}
     q2 -->|"what the product does"| brief["docs/product.md"]
+    q2 -->|"which word to use"| glossary["docs/glossary.md"]
+    q2 -->|"what's planned, in what order"| epics["docs/epics.md"]
     q2 -->|"why it's built this way"| adr["docs/decisions/"]
     q2 -->|"not decided yet"| ideas["docs/ideas/"]
 ```
+
+### How to write it
 
 - **One source per fact.** Link to the file that holds a value instead of copying it.
   Link only when the reader needs it: every cross-reference is something to keep in sync.

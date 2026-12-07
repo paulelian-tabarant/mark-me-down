@@ -1,6 +1,6 @@
 # markdown me
 
-My resume, written in markdown and rendered as a web page and as tailored PDFs.
+My resume, written in markdown and rendered as a web page and as curated PDFs.
 
 > [!IMPORTANT]
 > **Early stage:** product and architecture are being defined, no rendering yet.
@@ -8,7 +8,7 @@ My resume, written in markdown and rendered as a web page and as tailored PDFs.
 ```mermaid
 flowchart LR
     md["resume.md"] --> web(["Web page<br/>full resume"])
-    md --> pdf(["PDFs<br/>tailored per application"])
+    md --> pdf(["PDFs<br/>curated per application"])
 ```
 
 What it does and why: [product brief](docs/product.md).
