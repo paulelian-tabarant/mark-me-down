@@ -34,13 +34,13 @@ flowchart LR
 
 What lives where:
 
-| Concern                            | Source of truth                                                      |
-| ---------------------------------- | -------------------------------------------------------------------- |
-| Update rules, schedule, auto-merge | [`renovate.json`](../../renovate.json)                               |
-| Pinned tool versions               | [`mise.toml`](../../mise.toml)                                       |
-| The CI check updates must pass     | [`.github/workflows/format.yml`](../../.github/workflows/format.yml) |
-| Alerts on, Dependabot fix PRs off  | GitHub repo settings (not versioned)                                 |
-| Auto-merge allowed, check required | GitHub repo settings and `main` protection (not versioned)           |
+| Concern                            | Source of truth                                            |
+| ---------------------------------- | ---------------------------------------------------------- |
+| Update rules, schedule, auto-merge | [`renovate.json`](../../renovate.json)                     |
+| Pinned tool versions               | [`mise.toml`](../../mise.toml)                             |
+| The CI check updates must pass     | [`.github/workflows/`](../../.github/workflows/)           |
+| Alerts on, Dependabot fix PRs off  | GitHub repo settings (not versioned)                       |
+| Auto-merge allowed, check required | GitHub repo settings and `main` protection (not versioned) |
 
 ## Consequences
 
@@ -49,5 +49,5 @@ What lives where:
 - ⚠️ Auto-merge is only as safe as the CI check behind it.
   Today that check covers markdown formatting only, so it proves little about a Node or pnpm bump.
   The gate gets stronger as real code and tests arrive.
-- ⚠️ Vulnerabilities are fixed after they're merged, not blocked before (see the `pnpm audit` idea in [ideas](../ideas.md)).
+- ⚠️ Vulnerabilities are fixed after they're merged, not blocked before (a `pnpm audit` gate in CI is a tracked idea).
 - ⚠️ Some of this setup lives in GitHub settings, outside the repo, and could drift unnoticed.

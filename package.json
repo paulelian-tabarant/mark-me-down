@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "format": "prettier --write --no-error-on-unmatched-pattern \"*.md\" \"docs/**/*.md\"",
-    "format:check": "prettier --check --no-error-on-unmatched-pattern \"*.md\" \"docs/**/*.md\""
+    "format:check": "prettier --check --no-error-on-unmatched-pattern \"*.md\" \"docs/**/*.md\"",
+    "ideas:check": "node scripts/check-ideas.mjs"
   },
   "devDependencies": {
     "prettier": "3.10.2"
