@@ -1,6 +1,6 @@
 ---
 name: living-documentation
-description: Procedure for creating or editing this repo's human-targeted documentation and agent context without duplicating sources of truth. Use this skill whenever you write, edit, review or restructure markdown meant for people or agents here (README, CONTRIBUTING, docs/product.md, docs/ideas/, decision records in docs/decisions/, CLAUDE.md, skills), even for a one-line change, and whenever you record a decision, an idea or a convention.
+description: Procedure for creating or editing this repo's human-targeted documentation and agent context without duplicating sources of truth. Use this skill whenever you write, edit, review or restructure markdown meant for people or agents here (project overview, contribution guide, product brief, ideas, decision records, agent instructions and skills), even for a one-line change, and whenever you record a decision, an idea or a convention.
 ---
 
 # Living documentation: procedure
