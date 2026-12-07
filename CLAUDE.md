@@ -3,7 +3,8 @@
 
 # Agent notes
 
-- Draft, label your suggestions as proposals, and let the author decide. Never merge.
+- Draft, label your suggestions as proposals, and let the author decide.
+  Never merge.
 - `main` is the context the next rounds build on, and whatever lands there gets amplified.
   Flag known-wrong, half-done or duplicated content before a PR is merged, rather than planning to fix it later.
 - Durable context goes into the repo (docs, `CONTRIBUTING.md`), not agent-local memory.

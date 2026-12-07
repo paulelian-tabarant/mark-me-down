@@ -18,7 +18,8 @@ flowchart LR
 ```
 
 - `main` is protected: every change goes through a PR and CI must pass.
-- Only the author merges, after reading the PR. Agents draft and push, never merge.
+- Only the author merges, after reading the PR.
+  Agents draft and push, never merge.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
 - Before merging, update the PR title and description to match the final content: the squash commit on `main` takes both.
