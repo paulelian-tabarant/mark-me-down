@@ -147,6 +147,12 @@ Everything else (summary, volunteering, interests, languages, references) stays 
 
 The full resume, with nothing left out, lives on a standalone web page. When I push a change to git, the page is published automatically.
 
+There's only ever one web version. Tailoring is for PDFs: the web page is public, while a PDF goes to one company I chose. A tailored web page would duplicate the PDF and couldn't be truly private.
+
+### Keeping my applications private
+
+My repo and my web page are public, but where I apply is not. Nothing public (the repo, its history, the site) may reveal which companies I'm applying to or what I sent them. How selections stay private is still open.
+
 ### Looking like me
 
 The web page and the PDFs share one visual identity (typography, colours, tone), each adapted to its format: the web page reads well on any screen, the PDF is laid out for paper. I write most of the styling myself, starting from a neutral structure and a few visual references, and designing as I go.
@@ -211,6 +217,6 @@ Still to decide, in the upcoming roadmap: **whether selections are part of the M
 1. **Client missions.** At a consulting firm, my work is really a series of client missions under one employer. Is a mission its own level of content, with its own dates, that I can pick or leave out on its own? Or is it just a group of bullets?
 2. **Contact details on the web.** Should my phone number and email appear on a public page, or only on the PDFs I send?
 3. **Photo.** It depends on the target, but which way: in some PDFs and not others? On the web? Is it part of the selection?
-4. **Keeping selections.** PDFs won't be kept. If selections are files, should they be committed to the repo as a record of what each application received, or thrown away?
+4. **Keeping selections.** PDFs won't be kept. Should selections be kept somewhere as a record of what each application received, or thrown away? Either way, they must stay out of anything public (see [Keeping my applications private](#keeping-my-applications-private)).
 5. **Skill levels.** My current resume rates each skill group (beginner → advanced). Keep that, or drop it?
 6. **References.** Do long testimonials belong in the resume (maybe only in some PDFs), or do they go away?
