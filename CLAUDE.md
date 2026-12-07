@@ -36,6 +36,13 @@ Open points stay visibly open.
 - Push each finished change to its branch right away, so the PR always shows the current state.
   Say clearly when a round of work is done and ready for review.
 
+## Dependencies
+
+- Use the latest stable version of every dependency, tool and GitHub Action you add.
+  Check it at the source (`npm view <package> version`, `gh api repos/<owner>/<repo>/releases/latest`), never from memory.
+- pnpm is the package manager.
+- Dependabot opens weekly update PRs and security fixes. Review and merge them like any other PR.
+
 ## The author owns the visual identity
 
 The author decides the CSS and writes most of it.
