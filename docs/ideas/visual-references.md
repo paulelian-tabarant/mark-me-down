@@ -15,8 +15,9 @@ Sites the author has in mind:
 - <https://hughbien.com/>
 - <https://every-layout.dev/layouts/stack/>
 - <https://knox.codes/>
+- <https://ryanstutorials.net/>
 
-Taste so far: pure, simple, organic designs, such as Ham Vocke's and Ryan's.
+Taste so far: pure, simple, organic designs, such as Ham Vocke's and Ryan's Tutorials.
 
 Open:
 
