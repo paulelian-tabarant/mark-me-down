@@ -14,7 +14,7 @@
       "semanticCommitType": "ci"
     },
     {
-      "matchManagers": ["mise", "npm"],
+      "matchFileNames": ["mise.toml", "package.json"],
       "semanticCommitType": "build"
     }
   ]
