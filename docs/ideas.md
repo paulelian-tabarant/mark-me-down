@@ -39,6 +39,12 @@ This could become the first architecture guideline, once confirmed in a decision
 
 Probably both, since the pipeline ships content and code together, but how each one works is still open.
 
+### ❓ How is the PDF produced?
+
+The likely option is printing the same HTML and CSS as the web page, with print-specific styles (page size, breaks, density). That keeps one visual identity in CSS I write myself, and makes the PDF a layer on top of the web page, which is what makes "web first" a natural order.
+
+The alternative is a dedicated document engine (e.g. Typst or LaTeX). It's better at typography and pagination, but would mean a second styling system and a separate rendering path. To settle in a decision record before work on the PDF starts.
+
 ## Product
 
 ### ❓ Selection: a file or a query?
