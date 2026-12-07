@@ -7,7 +7,7 @@
 
 I want to keep my resume in markdown: easy to edit, easy to version, readable without any tool. But I also want it to look like *me*, with a visual identity I design myself, and I need to send a version tailored to each application.
 
-Existing tools make me pick one. Resume builders and formats like JSON Resume keep the content structured but impose their themes or editors. A hand-made document gives me full control of the look, but every tailored version becomes a copy to maintain by hand. My current JSON Resume is already out of date: it's missing my latest talk and my latest client.
+Existing tools make me pick one. Resume builders and formats like JSON Resume keep the content structured but impose their themes or editors. A hand-made document gives me full control of the look, but every tailored version becomes a copy to maintain by hand. My [current JSON Resume](https://gist.github.com/paulelian-tabarant/26da097f5f54fc37eb34a4252791df6a) is already out of date: it's missing my latest talk and my latest client.
 
 ## Who it's for
 

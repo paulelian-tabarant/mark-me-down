@@ -8,6 +8,10 @@ A personal tool to write a resume in markdown and render it as a web page and as
 2. **Then structural decisions.** Each architecture choice gets a decision record in `docs/decisions/`.
 3. **Then implementation, one MVP step at a time.** Each step is planned from the brief and the accepted decisions, and never introduces product behaviour that isn't in the brief.
 
+Start small, let things grow, and add structure once their shape is clear. This applies to code, documentation and context alike: one file before a folder, plain prose before templates, no abstraction or tooling ahead of need. Suggest restructuring when growth makes it useful.
+
+Durable context lives in this repo (this file and `docs/`), not in agent-local memory, so it stays visible, reviewable and shared.
+
 Ideas and open questions that aren't ready to be decided go to `docs/ideas.md`, so nothing worth keeping gets lost. Never treat an entry there as a decision. When it's decided, move it to the brief or a decision record and link to it from the idea.
 
 Claude drafts, the author decides. A document only says "decided" or "accepted" once the author has confirmed it. Suggestions are labelled as proposals. Open points stay visibly open.
