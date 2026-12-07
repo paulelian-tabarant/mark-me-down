@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    "schedule:weekly",
+    ":automergeStableNonMajor"
+  ],
+  "minimumReleaseAge": "3 days",
+  "automergeStrategy": "squash",
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci"
+    },
+    {
+      "matchFileNames": ["mise.toml", "package.json"],
+      "semanticCommitType": "build"
+    }
+  ]
+}
