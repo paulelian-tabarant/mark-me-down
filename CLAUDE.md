@@ -16,8 +16,6 @@ Suggest restructuring when growth makes it useful.
 Durable context lives in this repo (this file and `docs/`), not in agent-local memory, so it stays visible, reviewable and shared.
 
 Ideas and open questions that aren't ready to be decided go to `docs/ideas.md`, so nothing worth keeping gets lost.
-Never treat an entry there as a decision.
-When it's decided, move it to the brief or a decision record and link to it from the idea.
 
 Claude drafts, the author decides.
 A document only says "decided" or "accepted" once the author has confirmed it.
