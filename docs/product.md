@@ -16,15 +16,109 @@ People will read what it produces:
 - **Recruiters and hiring teams** get a tailored PDF.
 - **Anyone curious** (peers, people I meet, recruiters doing research) finds the full resume as a web page.
 
+## At a glance
+
+All the content lives in one markdown file. The web page shows all of it. Each tailored PDF combines that file with a small selection file listing what to include and in what order.
+
+```mermaid
+flowchart LR
+    md["resume.md<br/><i>all my content</i>"]
+    acme["selection: Acme<br/><i>what to show, in what order</i>"]
+    beta["selection: Beta Corp"]
+    web(["Web page<br/>full resume"])
+    pdfA(["PDF for Acme"])
+    pdfB(["PDF for Beta Corp"])
+
+    md --> web
+    md --> pdfA
+    md --> pdfB
+    acme --> pdfA
+    beta --> pdfB
+```
+
+> The examples in this brief are illustrative. The actual markdown and selection syntax will be settled in a decision record.
+
 ## What it does
 
 ### Keeping my resume up to date
 I open a single markdown file and add my new client mission under my current job. The conventions are simple enough that I don't need to look anything up: a heading for an entry, a line for dates and place, bullets for highlights. A live preview in my browser updates when I save.
 
-If I break the structure (a date in the wrong format, an entry missing its company), I'm told right away which line is wrong and what was expected. Content that doesn't fit the expected structure never gets silently dropped or rendered wrong.
+For example, my current job could be written like this:
+
+```markdown
+### Consultant & Full Stack Web Developer @ OCTO Technology
+2021-10 – present · Lille/Paris, France
+
+Created and evolved Web products across various sectors (public, retail,
+entertainment) in teams of 2 to 6 people.
+
+- Delivered crucial MVP pricing features for emergency housing centers in France
+- Owned the bootstrapping of Kiabi loyalty middle-office API
+- Owned the integration of a new ticket type for Parc Astérix and Musée Grévin
+```
+
+and it comes out on the CV as an entry where each part of the markdown has an obvious place (outline only; the look is designed separately):
+
+```text
+┌────────────────────────────────────────────────────────────────┐
+│ Consultant & Full Stack Web Developer      Oct 2021 – present  │  ← heading line
+│ OCTO Technology                            Lille/Paris, France │  ← heading + date/place line
+│                                                                │
+│ Created and evolved Web products across various sectors…       │  ← paragraph
+│                                                                │
+│  • Delivered crucial MVP pricing features for emergency…       │  ← bullets
+│  • Owned the bootstrapping of Kiabi loyalty middle-office API  │
+│  • Owned the integration of a new ticket type for Parc…        │
+└────────────────────────────────────────────────────────────────┘
+```
+
+If I break the structure (a date in the wrong format, an entry missing its company), I'm told right away, in the preview I'm already looking at, which line is wrong and what was expected:
+
+```text
+┌─ resume.md has a problem ──────────────────────────────────────┐
+│ Line 14: "2021-13 – present" isn't a valid date.               │
+│ Dates are written as year-month, for example 2021-10.          │
+│                                                                │
+│ The preview will update as soon as the file is fixed.          │
+└────────────────────────────────────────────────────────────────┘
+```
+
+Content that doesn't fit the expected structure is never silently dropped or rendered wrong. And *(proposal)* a file with a problem never gets published: the web page keeps its last correct version until I fix it.
 
 ### Sending a tailored CV
 During a job search I send several applications a week. For each one I create a small selection file that says which parts of my resume to include and in what order: leave out the volunteering, lead with the backend experience, keep only three of the OCTO bullets. Then I generate the PDF.
+
+For a backend role at a company called Acme, the selection could read like this:
+
+```text
+Selection for: Backend developer at Acme
+
+Sections, in this order: Experience, Skills, Education
+
+Experience:
+  OCTO Technology, only these bullets:
+    - Owned the bootstrapping of Kiabi loyalty middle-office API
+    - Owned the creation of an event-driven system for business action side effects
+    - Implemented B2B payment flow for leisure park ticketing systems
+  PIRVI
+  (INRIA left out)
+```
+
+and the PDF contains only that, in that order:
+
+```text
+┌──────────────────────── PDF for Acme ──────────────────────────┐
+│ Paul-Elian Tabarant · Software Engineer                        │
+│                                                                │
+│ EXPERIENCE                                                     │
+│   OCTO Technology   (3 of 9 bullets)                           │
+│   PIRVI             (all bullets)                              │
+│ SKILLS                                                         │
+│ EDUCATION                                                      │
+└────────────────────────────────────────────────────────────────┘
+```
+
+Everything else (summary, volunteering, interests, languages, references) stays in `resume.md` and on the web page, but isn't in this PDF.
 
 I never reword content for one application. Tailoring means **choosing and ordering**, not rewriting. My single markdown file stays the only place where content is written.
 
