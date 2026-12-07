@@ -8,6 +8,5 @@
   },
   "devDependencies": {
     "prettier": "3.10.2"
-  },
-  "packageManager": "pnpm@12.26.0"
+  }
 }
