@@ -11,7 +11,7 @@ The board and its conventions: `CONTRIBUTING.md` → _Tasks_; commands in `CLAUD
 
 1. **Card.** Find it on the board, move it to In Progress, read its notes.
    A story still in Todo isn't refined: refine it with the author first.
-2. **Context.** Read what the card touches: the brief's epic, the glossary for the words to use, related ideas and decision records.
+2. **Context.** Read what the card touches: the epic, the glossary for the words to use, related ideas and decision records.
 3. **Where.** Ask the author: a worktree (isolated, parallel sessions) or a plain branch.
    Name the branch after the change type (`docs/…`, `feat/…`, see `CONTRIBUTING.md` → _Workflow_).
    In a new worktree, run `pnpm install`.
