@@ -8,11 +8,11 @@
 ## The problem
 
 I want to keep my resume in markdown: easy to edit, easy to version, readable without any tool.
-But I also want it to look like _me_, with a visual identity I design myself, and I need to send a version tailored to each application.
+But I also want it to look like _me_, with a visual identity I design myself, and I need to send a version curated for each application.
 
 Existing tools make me pick one.
 Resume builders and formats like JSON Resume keep the content structured but impose their themes or editors.
-A hand-made document gives me full control of the look, but every tailored version becomes a copy to maintain by hand.
+A hand-made document gives me full control of the look, but every curated version becomes a copy to maintain by hand.
 My [current JSON Resume](https://gist.github.com/paulelian-tabarant/26da097f5f54fc37eb34a4252791df6a) is already out of date: it's missing my latest talk and my latest client.
 
 ## Who it's for
@@ -25,14 +25,14 @@ Plain markdown, a statically generated site and a live preview that reloads on s
 
 People will read what it produces:
 
-- **Recruiters and hiring teams** get a tailored PDF.
+- **Recruiters and hiring teams** get a curated PDF.
 - **Anyone curious** (peers, people I meet, recruiters doing research) finds the full resume as a web page.
 
 ## At a glance
 
 All the content lives in one markdown file.
 The web page shows all of it.
-Each tailored PDF combines that file with a selection saying what to include and in what order.
+Each curated PDF combines that file with a selection saying what to include and in what order.
 
 ```mermaid
 flowchart LR
@@ -123,20 +123,22 @@ Content that doesn't fit the expected structure is never silently dropped or ren
 
 A version with a problem never gets published, whether the problem is in my content or in the code that reads and renders it.
 Publishing only ships working versions, and the web page keeps its last correct version until things are fixed.
+Both are checked: my content against the markdown conventions, and the code against a reference file that must produce the expected page.
 
-### Sending a tailored CV
+### Sending a curated CV
 
 During a job search I send several applications a week.
 For each one I describe a selection: which parts of my resume to include and in what order.
 Leave out the volunteering, lead with the backend experience, keep only three of the OCTO bullets.
 Then I generate the PDF.
 
-Tailoring means **choosing and ordering**, never rewording.
+Curating means **choosing and ordering**, never rewording.
 Every piece of content can be selected or left out the same way: whole sections, entries, single bullets, skills, references.
 My single markdown file stays the only place where content is written.
 
 A selection is throwaway: used to generate one PDF, then forgotten.
-Whether it's a small file or a query given when generating the PDF is still open, and selections may come after the MVP.
+Whether it's a small file or a query given when generating the PDF is still open.
+Selections come after the MVP.
 
 <details>
 <summary><b>Example:</b> a selection for a backend role at Acme, and the PDF it produces</summary>
@@ -182,8 +184,8 @@ The full resume, with nothing left out, lives on a standalone web page.
 When I push a change to git, the page is published automatically.
 
 There's only ever one web version.
-Tailoring is for PDFs: the web page is public, while a PDF goes to one company I chose.
-A tailored web page would duplicate the PDF and couldn't be truly private.
+Curating is for PDFs: the web page is public, while a PDF goes to one company I chose.
+A curated web page would duplicate the PDF and couldn't be truly private.
 
 ### Keeping my applications private
 
@@ -234,21 +236,24 @@ For instance, skills could live inside the experience where I acquired them, the
 
 ## MVP
 
-The heart of the MVP is rendering all the main sections from markdown, without friction:
+The MVP is a complete tool whose output is the web page: from markdown to a published, styled page.
+
+```mermaid
+flowchart LR
+    edit["Edit resume.md<br/>live preview, errors shown"] --> deploy["Published web page<br/>nothing broken ships"] --> style(["First viable style<br/>my own"])
+```
 
 - English only.
 - All the content above.
 - Live preview while editing, with errors shown in the preview.
-- Nothing broken ever gets published.
+- Published from the start, and nothing broken ever gets published.
+- A first viable style: minimal, built on CSS foundations I understand, not the final design.
 
 My own `resume.md` is the reference for the markdown conventions: no separate cheat sheet.
 
-**The web page comes first, then the PDF.** No application is planned soon, so there's no rush for a PDF.
-Starting with the web page puts the whole chain in place early: from markdown to a published page, with the "nothing broken gets published" checks running for real.
-The live preview is already a web page, so the first output grows naturally out of it.
-The PDF comes next, from the same content.
-
-Still to decide, in the upcoming roadmap: **whether selections are part of the MVP** or come right after it.
+**PDFs come after the MVP.** No application is planned soon, and my current resume covers one if needed.
+Starting with the web page puts the whole chain in place early, with the "nothing broken gets published" checks running for real.
+The full PDF comes next, from the same content, then curated PDFs.
 
 ## Out of scope for now
 
@@ -259,6 +264,21 @@ Still to decide, in the upcoming roadmap: **whether selections are part of the M
 - **Designing for other users.** It may be opened up one day, but the MVP has no accounts, no online editor, no themes for others, and no flexibility added "just in case".
 - An interactive picker for building selections.
 
+## Words we use
+
+The same words in conversations, docs and code.
+
+| Term            | Means                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------ |
+| **Resume**      | All my content, in one markdown file.                                                      |
+| **Entry**       | One experience: a title, an organisation, dates, a place, an optional summary, highlights. |
+| **Highlight**   | One bullet of an entry.                                                                    |
+| **Web page**    | The full resume, published online.                                                         |
+| **Full PDF**    | The full resume, laid out for paper.                                                       |
+| **Curate**      | Choose and order content, never reword it.                                                 |
+| **Selection**   | What to curate for one application: throwaway, never stored in the repo.                   |
+| **Curated PDF** | A PDF built from the resume and a selection.                                               |
+
 ## Open questions
 
 To tackle soon:
@@ -266,7 +286,10 @@ To tackle soon:
 1. **Client missions.** At a consulting firm, my work is really a series of client missions under one employer.
    Is a mission its own level of content, with its own dates, that I can pick or leave out on its own?
    Or is it just a group of bullets?
+   To settle when experiences are first rendered.
 2. **Contact details on the web.** Should my phone number and email appear on a public page, or only on the PDFs I send?
+   To settle before the web page's address is shared.
+   The repo is public: anything written in `resume.md` is public, whatever the page shows.
 
 Later:
 
