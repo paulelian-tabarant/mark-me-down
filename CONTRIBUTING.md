@@ -23,6 +23,19 @@ flowchart LR
   The squash commit takes the PR title, so it must follow the convention too.
 - Before merging, update the PR title and description to match the final content: the squash commit on `main` takes both.
 
+## Tasks
+
+Planned work is tracked on the [project board](https://github.com/users/paulelian-tabarant/projects/2), outside the repo.
+
+```
+Todo ──► In Progress ──► Done
+```
+
+- One card per task, as a draft card: a title, plus notes saying its purpose and scope, enough to pick it up from scratch.
+- A card becomes an issue only when it needs more (discussion, details).
+- Move the card when work starts, and to Done once its PR is merged.
+- Not-for-now thoughts go to [ideas](#ideas), not to the board.
+
 ## Tooling
 
 - Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
