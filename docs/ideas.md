@@ -76,6 +76,11 @@ Little value while Prettier is the only dependency; add it with the first PR tha
 Not needed while the roadmap is a short list of epics in the docs.
 Once it outgrows that: GitHub Issues + Projects (kanban, linked to PRs), or Beads if a local-first tracker fits better.
 
+### 💡 Repo settings as code
+
+Branch protection, auto-merge and security settings live in GitHub's settings, outside the repo, so they can drift unnoticed.
+Versioning them (e.g. a settings file applied by an app or by CI) would bring them under the same review as the code.
+
 ## Product
 
 ### ❓ Selection: a file or a query?

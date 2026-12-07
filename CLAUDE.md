@@ -40,11 +40,8 @@ Open points stay visibly open.
 
 - Use the latest stable version of every dependency, tool and GitHub Action you add.
   Check it at the source (`npm view <package> version`, `gh api repos/<owner>/<repo>/releases/latest`), never from memory.
-- mise pins the runtime and tool versions (`mise.toml`), for local development and CI alike.
-  Run commands through the repo's own scripts (`pnpm format`, …), not ad-hoc `npx`/`pnpm dlx` calls.
-- pnpm is the package manager.
-- Renovate opens weekly update PRs (mise tools, GitHub Actions, pnpm dependencies) and security fixes.
-  Review and merge them like any other PR.
+- Run commands through the repo's own scripts (`pnpm format`, …) inside the mise toolchain, not ad-hoc `npx`/`pnpm dlx` calls.
+- Updates and security fixes are automated: see [decision 0001](docs/decisions/0001-automate-dependency-updates-and-security.md).
 
 ## The author owns the visual identity
 
@@ -54,6 +51,14 @@ Agents may scaffold structure (layout primitives, design tokens with neutral pla
 ## Writing documentation
 
 Everything in `docs/` is written for people: a reader who wasn't in the conversation, including the author six months from now.
+
+**Living documentation.** The code and its config files are the source of truth for *what* the system does.
+Docs hold only what they can't express: the product intent, the *why* behind decisions, and ideas.
+- Never copy values that live in a file (versions, settings, rules). Link to the file instead.
+- Prefer documentation derived from the code (or architecture as code, once relevant) over hand-written descriptions that can drift.
+- Write evergreen content: stable knowledge, not details that change with every commit.
+- When something can only live outside the repo (e.g. GitHub settings), say so explicitly where it's documented.
+- Reference: Cyrille Martraire, *Living Documentation* (Addison-Wesley, 2019).
 
 **For all docs**
 
