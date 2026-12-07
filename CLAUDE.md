@@ -10,6 +10,13 @@ A personal tool to write a resume in markdown and render it as a web page and as
 
 Claude drafts, the author decides. A document only says "decided" or "accepted" once the author has confirmed it. Suggestions are labelled as proposals. Open points stay visibly open.
 
+## Versioning
+
+- `main` is protected: every change goes through a pull request on a short-lived branch. Never push to `main` directly.
+- Commit messages and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/): `type(optional scope): description`, e.g. `feat(pdf): generate PDF from a selection file`. Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`.
+- PRs are merged by squash or rebase, never with merge commits, so history stays linear. With a squash merge, the PR title becomes the commit on `main`, so it must be a valid conventional commit too.
+- Branch names mirror the type: `docs/product-brief`, `feat/pdf-generation`.
+
 ## The author owns the visual identity
 
 The author decides the CSS and writes most of it. Agents may scaffold structure (layout primitives, design tokens with neutral placeholder values, print setup), but must not impose an aesthetic or add a CSS framework or UI component library.
