@@ -30,6 +30,10 @@ flowchart LR
 
 This could become the first architecture guideline, once confirmed in a decision record. It would also give selections a natural place: something applied to the structured data between the parser and the renderer.
 
+### 💡 Two publishing layers
+
+The web page and the PDF share content and parser but are two different outputs: the web page is public, complete and republished on every push; a PDF is private, selected, generated on demand and not kept. Two output paths on top of the same parser.
+
 ### ❓ What do the guardrails check?
 
 "Nothing broken gets published" can be guaranteed in two complementary ways:
@@ -52,10 +56,6 @@ The alternative is a dedicated document engine (e.g. Typst or LaTeX). It's bette
 A selection could be a small file per application, kept and versioned, or a query given when generating a PDF ("experience and skills, backend bullets only"). It might also come after the MVP. See the [brief](product.md#sending-a-tailored-cv).
 
 Either way, selections name companies, and the repo is public. A file would have to live outside the repo or be ignored by git; a query leaves no trace by default. See [Keeping my applications private](product.md#keeping-my-applications-private).
-
-### 💡 Two publishing layers
-
-The web page and the PDF share content and parser but are two different outputs: the web page is public, complete and republished on every push; a PDF is private, selected, generated on demand and not kept. Two output paths on top of the same parser.
 
 ### ✅ Tailored web pages: no
 
