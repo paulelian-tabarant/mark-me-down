@@ -3,7 +3,7 @@
 A place to capture ideas, directions and open technical questions before they're decided, so good ideas aren't lost along the way.
 
 Nothing here is a decision.
-When something gets decided, it moves to the [product brief](product.md) (what the product does) or to a [decision record](decisions/README.md) (how it's built), and its entry here links to it.
+When something gets decided, it moves to the product brief (what the product does) or to a decision record in `decisions/` (how it's built), and its entry here links to it.
 
 Each entry has a status:
 
@@ -37,7 +37,7 @@ It would also give selections a natural place: something applied to the structur
 
 ### 💡 Two publishing layers
 
-The web page and the PDF have different audiences and life cycles (see the table in the [brief](product.md#at-a-glance)).
+The web page and the PDF have different audiences and life cycles: public and complete vs private and selected.
 Architecturally, that suggests one content and one parser, with two output paths on top.
 
 ### ❓ What do the guardrails check?
@@ -63,7 +63,6 @@ To settle in a decision record before work on the PDF starts.
 ### ✅ Pin the Node version
 
 Done earlier than planned: `mise.toml` pins Node and pnpm for both local development and CI, and Renovate keeps them up to date.
-See [PR #2](https://github.com/paulelian-tabarant/markdown-me/pull/2).
 
 ### 💡 Block vulnerable dependencies in CI
 
@@ -87,11 +86,9 @@ Versioning them (e.g. a settings file applied by an app or by CI) would bring th
 
 A selection could be a small file per application, kept and versioned, or a query given when generating a PDF ("experience and skills, backend bullets only").
 It might also come after the MVP.
-See the [brief](product.md#sending-a-tailored-cv).
 
 Either way, selections name companies, and the repo is public.
 A file would have to live outside the repo or be ignored by git; a query leaves no trace by default.
-See [Keeping my applications private](product.md#keeping-my-applications-private).
 
 ### ✅ Tailored web pages: no
 
@@ -109,4 +106,3 @@ Worth revisiting once the MVP is done.
 
 French and English, both maintained, after the MVP.
 Open sub-questions: one file per language or shared structure with translations, and whether a selection applies across languages.
-See the [brief](product.md#out-of-scope-for-now).

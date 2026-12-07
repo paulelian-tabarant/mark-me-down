@@ -1,47 +1,25 @@
 # CV project
 
-A personal tool to write a resume in markdown and render it as a web page and as tailored PDFs.
-Read `docs/product.md` first: it describes what the product does and why.
+Personal tool: resume written in markdown, rendered as a web page and tailored PDFs.
+Start with `docs/product.md`.
 
 ## How we work
 
-1. **Product first.** What the product does is decided in `docs/product.md`, together with the author.
-2. **Then structural decisions.** Each architecture choice gets a decision record in `docs/decisions/`.
-3. **Then implementation, one MVP step at a time.** Each step is planned from the brief and the accepted decisions, and never introduces product behaviour that isn't in the brief.
+- Product first (`docs/product.md`), then decision records (`docs/decisions/`), then implementation, one MVP step at a time.
+- Claude drafts, the author decides. Unconfirmed suggestions are labelled proposals; open points stay open.
+- Undecided ideas go to `docs/ideas.md`.
+- Start small; add structure, tooling or abstraction only once the need is clear.
+- Durable context lives in the repo, not in agent-local memory.
+- The author owns the visual identity: scaffold structure only, no imposed aesthetic, no CSS framework or UI library.
 
-Start small, let things grow, and add structure once their shape is clear.
-This applies to code, documentation and context alike: one file before a folder, plain prose before templates, no abstraction or tooling ahead of need.
-Suggest restructuring when growth makes it useful.
+## Git
 
-Durable context lives in this repo (this file and `docs/`), not in agent-local memory, so it stays visible, reviewable and shared.
+- `main` is protected: short-lived branch → PR → squash or rebase merge.
+- Conventional Commits for commits and PR titles (the squash commit uses the PR title).
+- Branch names mirror the type: `docs/…`, `feat/…`, `ci/…`.
+- Push each finished change right away; say when a round is ready for review.
 
-Ideas and open questions that aren't ready to be decided go to `docs/ideas.md`, so nothing worth keeping gets lost.
+## Tooling
 
-Claude drafts, the author decides.
-A document only says "decided" or "accepted" once the author has confirmed it.
-Suggestions are labelled as proposals.
-Open points stay visibly open.
-
-## Versioning
-
-- `main` is protected: every change goes through a pull request on a short-lived branch.
-  Never push to `main` directly.
-- Commit messages and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/): `type(optional scope): description`, e.g. `feat(pdf): generate PDF from a selection file`.
-  Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`.
-- PRs are merged by squash or rebase, never with merge commits, so history stays linear.
-  With a squash merge, the PR title becomes the commit on `main`, so it must be a valid conventional commit too.
-- Branch names mirror the type: `docs/product-brief`, `feat/pdf-generation`.
-- Push each finished change to its branch right away, so the PR always shows the current state.
-  Say clearly when a round of work is done and ready for review.
-
-## Dependencies
-
-- Use the latest stable version of every dependency, tool and GitHub Action you add.
-  Check it at the source (`npm view <package> version`, `gh api repos/<owner>/<repo>/releases/latest`), never from memory.
-- Run commands through the repo's own scripts (`pnpm format`, …) inside the mise toolchain, not ad-hoc `npx`/`pnpm dlx` calls.
-- Updates and security fixes are automated: see [decision 0001](docs/decisions/0001-automate-dependency-updates-and-security.md).
-
-## The author owns the visual identity
-
-The author decides the CSS and writes most of it.
-Agents may scaffold structure (layout primitives, design tokens with neutral placeholder values, print setup), but must not impose an aesthetic or add a CSS framework or UI component library.
+- Run the repo's scripts (`pnpm format`, …) within the mise toolchain, not ad-hoc `npx`/`pnpm dlx`.
+- New dependencies and actions: latest stable version, checked at the source (`npm view`, GitHub releases), never from memory.

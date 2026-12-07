@@ -76,11 +76,31 @@ Skip decorative visuals: no gantt without real dates, no charts with invented nu
 
 ### Decision records (`docs/decisions/NNNN-short-title.md`)
 
-- One decision per file, about one page, starting from `docs/decisions/_template.md`.
+- One decision per file, about one page. Numbered file names make the folder itself the index; don't maintain a separate one.
 - Status: proposed → accepted → superseded (link to the replacement). Accepted records are never rewritten; a new record supersedes them.
-- Record the context, options considered (a comparison table works well), the decision and its consequences.
 - Include a "what lives where" table linking to the files that implement the decision, instead of restating their content.
-- Add a one-line entry to `docs/decisions/README.md`: it's the architecture overview a newcomer reads first.
+
+Skeleton:
+
+```markdown
+# NNNN. Decision title
+
+> [!IMPORTANT]
+> **Proposed** · YYYY-MM-DD
+
+## Context
+What forces a decision here.
+
+## Options considered
+| Option | … criteria … | Verdict |
+
+## Decision
+What we chose and the main reason. "What lives where" table.
+
+## Consequences
+- ✅ what gets easier
+- ⚠️ what gets harder or needs watching
+```
 
 ### Ideas (`docs/ideas.md`)
 
