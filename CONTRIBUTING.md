@@ -3,7 +3,7 @@
 ## Principles
 
 - **Product first, then decisions, then code.**
-  What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), undecided ideas in [ideas](docs/ideas.md).
+  What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), undecided ideas in [`docs/ideas/`](docs/ideas/).
   Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
 - **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
 - **The author owns the visual identity.** Contributions scaffold structure only: no imposed aesthetic, no CSS framework, no UI library.
@@ -21,6 +21,7 @@ flowchart LR
 - Only the author merges, after reading the PR. Agents draft and push, never merge.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
+- Before merging, update the PR title and description to match the final content: the squash commit on `main` takes both.
 
 ## Tooling
 
@@ -42,12 +43,30 @@ flowchart TD
     q0 -->|no| q2{"What is it?"}
     q2 -->|"what the product does"| brief["docs/product.md"]
     q2 -->|"why it's built this way"| adr["docs/decisions/"]
-    q2 -->|"not decided yet"| ideas["docs/ideas.md"]
+    q2 -->|"not decided yet"| ideas["docs/ideas/"]
 ```
 
 - **One source per fact.** Link to the file that holds a value instead of copying it.
   Link only when the reader needs it: every cross-reference is something to keep in sync.
+- **Name categories by meaning**, not by listing their current members ("decision records", not each file or path): lists go stale as the repo changes.
 - **Written for people** who weren't in the conversation: short, the _why_ before the what, visual where it helps (tables, diagrams, examples).
 - **Open stays open.** Undecided points are marked as open questions; unconfirmed suggestions go in a `> [!TIP]` box starting with **Proposal:**.
 - **Decision records** follow the existing ones in `docs/decisions/`.
   An accepted record is never rewritten: a new one supersedes it.
+
+### Ideas
+
+`docs/ideas/` keeps thoughts that come up during work but aren't for now, so they're not forgotten.
+Most won't survive: that's expected.
+
+```mermaid
+flowchart LR
+    new["new idea<br/>one file, reviewed: today"] --> wait["… untouched too long …"] --> triage{"triage"}
+    triage -->|keep| new
+    triage -->|promote| dest["brief or decision record<br/>(idea file deleted)"]
+    triage -->|"nobody defends it"| gone(["delete"])
+```
+
+- One file per idea, with `status`, `area` and `reviewed` in its frontmatter.
+- CI fails while an idea goes untriaged for too long, so triage happens as part of whichever PR is open.
+  Valid values and the age limit live in `scripts/check-ideas.mjs`.
