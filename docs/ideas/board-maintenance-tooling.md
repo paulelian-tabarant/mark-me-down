@@ -1,0 +1,14 @@
+---
+status: idea
+area: tooling
+reviewed: 2026-12-07
+---
+
+# Tooling for board maintenance
+
+Moving a card with `gh project` takes four ID lookups (project, status field, option, item), repeated in every session.
+
+| If                                                           | Then                                                        |
+| ------------------------------------------------------------ | ----------------------------------------------------------- |
+| the friction keeps coming back                               | a small script, e.g. `scripts/board.sh move "<title>" Done` |
+| the procedure grows (creating cards with notes, conventions) | a skill on top of the script                                |
