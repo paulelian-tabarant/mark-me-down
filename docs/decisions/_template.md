@@ -5,14 +5,18 @@
 
 ## Context
 
-What situation or constraint forces a decision here? Link the relevant parts of the [product brief](../product.md) rather than restating them.
+What situation or constraint forces a decision here?
+Link the relevant parts of the [product brief](../product.md) rather than restating them.
 
 ## Options considered
 
 ### Option A
-What it is, in a sentence or two. What's good about it, what's not.
+
+What it is, in a sentence or two.
+What's good about it, what's not.
 
 ### Option B
+
 Same.
 
 ## Decision
