@@ -71,6 +71,11 @@ Dependabot alerts and Renovate react after a vulnerable dependency is merged: al
 A `pnpm audit` step in CI would prevent it instead, by failing the PR that introduces it.
 Little value while Prettier is the only dependency; add it with the first PR that brings the stack.
 
+### 💡 A board for feature iterations
+
+Not needed while the roadmap is a short list of epics in the docs.
+Once it outgrows that: GitHub Issues + Projects (kanban, linked to PRs), or Beads if a local-first tracker fits better.
+
 ## Product
 
 ### ❓ Selection: a file or a query?
