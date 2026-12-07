@@ -39,6 +39,15 @@ flowchart LR
     beta --> pdfB
 ```
 
+The two outputs differ in more than format:
+
+| | Web page | PDF |
+|---|---|---|
+| **Audience** | Anyone, unannounced | One company, which I chose |
+| **Content** | Everything | A selection |
+| **Life cycle** | Republished on every push | Generated on demand, sent, not kept |
+| **Where it lives** | Public, online | My machine, then the recipient's inbox |
+
 > [!NOTE]
 > The examples in this brief are illustrative. The actual markdown and selection syntax will be settled in a decision record.
 

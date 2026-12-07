@@ -32,7 +32,7 @@ This could become the first architecture guideline, once confirmed in a decision
 
 ### 💡 Two publishing layers
 
-The web page and the PDF share content and parser but are two different outputs: the web page is public, complete and republished on every push; a PDF is private, selected, generated on demand and not kept. Two output paths on top of the same parser.
+The web page and the PDF have different audiences and life cycles (see the table in the [brief](product.md#at-a-glance)). Architecturally, that suggests one content and one parser, with two output paths on top.
 
 ### ❓ What do the guardrails check?
 
