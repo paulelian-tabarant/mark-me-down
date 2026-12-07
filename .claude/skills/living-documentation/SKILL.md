@@ -29,6 +29,9 @@ flowchart TD
 - Write evergreen content: stable knowledge, not details that change with every commit.
 - When something can only live outside the repo (e.g. GitHub settings), say so explicitly where it's documented.
 - Every rule or fact lives in exactly one document. Others link to it. If you find a duplicate while editing, remove it and link.
+- Don't create dependencies between files that don't need each other.
+  Link only when the reader needs the target to understand or act, not for navigation or completeness.
+  Pointers, indexes and cross-references are things to keep in sync: each one is a future way for docs to drift.
 
 ## 2. Write for a human reader
 

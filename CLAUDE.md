@@ -45,7 +45,3 @@ Open points stay visibly open.
 
 The author decides the CSS and writes most of it.
 Agents may scaffold structure (layout primitives, design tokens with neutral placeholder values, print setup), but must not impose an aesthetic or add a CSS framework or UI component library.
-
-## Writing documentation
-
-All rules for human-targeted markdown and agent context (`docs/`, decision records, READMEs, this file, skills) live in the [living-documentation skill](.claude/skills/living-documentation/SKILL.md).
