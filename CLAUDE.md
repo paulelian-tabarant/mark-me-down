@@ -50,7 +50,7 @@ Agents may scaffold structure (layout primitives, design tokens with neutral pla
 
 ## Writing documentation
 
-Everything in `docs/` is written for people: a reader who wasn't in the conversation, including the author six months from now.
+Every human-targeted markdown file (`docs/`, decision records, READMEs) is written for people: a reader who wasn't in the conversation, including the author six months from now.
 
 **Living documentation.** The code and its config files are the source of truth for *what* the system does.
 Docs hold only what they can't express: the product intent, the *why* behind decisions, and ideas.
@@ -60,7 +60,7 @@ Docs hold only what they can't express: the product intent, the *why* behind dec
 - When something can only live outside the repo (e.g. GitHub settings), say so explicitly where it's documented.
 - Reference: Cyrille Martraire, *Living Documentation* (Addison-Wesley, 2019).
 
-**For all docs**
+**For all human-targeted markdown**
 
 - Plain prose first.
   Use tables and lists where they help, not by default.
