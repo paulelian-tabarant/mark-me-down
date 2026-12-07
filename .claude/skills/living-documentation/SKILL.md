@@ -26,6 +26,9 @@ flowchart TD
 - Code and config files say *what* the system does. Docs hold only what they can't: product intent, the *why* behind decisions, and ideas.
 - Never copy values that live in a file (versions, settings, rules, schedules). Link to the file, so updating it can't leave the doc stale.
 - Prefer documentation derived from the code (or architecture as code, once relevant) over hand-written descriptions, which drift.
+- Make code and config self-explanatory first (clear names, explicit matching).
+  Explain at the source (a comment, a `description` field) only what stays non-obvious. That's the exception, not the rule.
+  Separate docs are for the *why* that has no natural place in the code.
 - Write evergreen content: stable knowledge, not details that change with every commit.
 - When something can only live outside the repo (e.g. GitHub settings), say so explicitly where it's documented.
 - Every rule or fact lives in exactly one document. Others link to it. If you find a duplicate while editing, remove it and link.
