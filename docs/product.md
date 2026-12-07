@@ -195,9 +195,9 @@ The heart of the MVP is rendering all the main sections from markdown, without f
 - A short reference of the markdown conventions.
 - Nothing broken ever gets published.
 
-Still to decide, in the upcoming roadmap:
-- **Which output comes first:** the web page or the PDF.
-- **Whether selections are part of the MVP** or come right after it.
+**The web page comes first, then the PDF.** No application is planned soon, so there's no rush for a PDF. Starting with the web page puts the whole chain in place early: from markdown to a published page, with the "nothing broken gets published" checks running for real. The live preview is already a web page, so the first output grows naturally out of it. The PDF comes next, from the same content.
+
+Still to decide, in the upcoming roadmap: **whether selections are part of the MVP** or come right after it.
 
 ## Out of scope for now
 
