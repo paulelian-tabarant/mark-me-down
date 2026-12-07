@@ -4,7 +4,7 @@
 # Agent notes
 
 - Draft, label your suggestions as proposals, and let the author decide.
-  Merge only when asked, with the `merge-pr` skill.
+  Merge with the `merge-pr` skill, and only when asked.
 - `main` is the context the next rounds build on, and whatever lands there gets amplified.
   Flag known-wrong, half-done or duplicated content before a PR is merged, rather than planning to fix it later.
 - Durable context goes into the repo (docs, `CONTRIBUTING.md`), not agent-local memory.

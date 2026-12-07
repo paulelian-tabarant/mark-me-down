@@ -5,7 +5,7 @@ description: Merge a reviewed PR and clean up after it. Use only when the author
 
 # Merge a PR
 
-Only when the author explicitly asks.
+Only when the author asks; `gh pr merge` prompts for approval (`.claude/settings.json`).
 The squash commit takes the PR title and description, so they must be right before merging.
 
 ## Steps

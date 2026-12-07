@@ -19,7 +19,7 @@ flowchart LR
 
 - `main` is protected: every change goes through a PR and CI must pass.
 - Only the author decides to merge, after reading the PR.
-  Agents draft and push; they merge only when the author asks, with the `merge-pr` skill.
+  Agents draft and push; a permission prompt in `.claude/settings.json` makes the author approve any merge they run.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
 - The author's own extra type, `ai:`, marks changes to agent context (skills, agent instructions).
