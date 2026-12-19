@@ -2,3 +2,9 @@ node_modules/
 
 # Agent worktrees
 .claude/worktrees/
+
+# Personal agent settings
+.claude/settings.local.json
+
+# JetBrains
+.idea/
