@@ -57,6 +57,8 @@ Todo ──► Ready ──► In Progress ──► Done
 
 - Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
 - Use the repo's scripts (`package.json`) rather than ad-hoc commands.
+- Every check is a `package.json` script, and CI only calls scripts, so anything CI checks runs the same way locally.
+- Scripts are JavaScript, the same runtime as the rest of the toolchain; shell only for one-liners in `package.json`.
 - A new dependency or action starts at its latest stable version, checked at the source, never from memory.
 - Updates are automated by Renovate (see [decision 0001](docs/decisions/0001-automate-dependency-updates-and-security.md)).
 
@@ -109,4 +111,4 @@ flowchart LR
 
 - One file per idea, with `status`, `area` and `reviewed` in its frontmatter.
 - CI fails while an idea goes untriaged for too long, so triage happens as part of whichever PR is open.
-  Valid values and the age limit live in `scripts/check-ideas.mjs`.
+  Valid values and the age limit live in `scripts/check-ideas.js`.
