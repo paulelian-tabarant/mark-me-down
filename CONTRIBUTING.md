@@ -36,14 +36,14 @@ Writing every story in full up front costs time, and most would change before an
 
 ```mermaid
 flowchart LR
-    epic["epic<br/><i>in epics, coarse</i>"] --> split["split into stories<br/><i>titles only</i>"] --> refine["refine the next one<br/><i>purpose, scope, done when</i>"] --> build["build"] --> done(["merged"])
+    epic["epic<br/><i>in epics, coarse</i>"] --> split["split into stories<br/><i>title and intent</i>"] --> refine["refine the next one<br/><i>purpose, scope, done when</i>"] --> build["build"] --> done(["merged"])
 ```
 
 ```
 Todo ──► Ready ──► In Progress ──► Done
  │         │
  │         └─ refined: enough to pick it up from scratch
- └─ a title, maybe a line of notes
+ └─ a title and a few lines of intent
 ```
 
 - One draft card per story, with its `Epic` field set to an epic from [epics](docs/epics.md).
