@@ -1,0 +1,13 @@
+name: Workflows
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    name: Workflows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: pnpm workflows:check

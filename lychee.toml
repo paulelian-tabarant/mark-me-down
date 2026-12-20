@@ -1,0 +1,4 @@
+exclude = [
+  # The project board is private: GitHub answers 404 without a logged-in session.
+  "^https://github\\.com/users/paulelian-tabarant/projects/",
+]
