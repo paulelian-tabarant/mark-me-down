@@ -1,4 +1,4 @@
-# markdown me
+# Mark me down
 
 My resume, written in markdown and rendered as a web page and as curated PDFs.
 

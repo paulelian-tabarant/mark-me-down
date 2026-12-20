@@ -1,0 +1,23 @@
+# Checks external links weekly, apart from the PR checks (`links:check` is offline).
+# - Why apart: a third-party site being down or slow must not block a PR, and links rot on their own.
+# - Where: GitHub runs it by itself on `main`, Mondays 06:00 UTC. Run it by hand from the Actions tab (`workflow_dispatch`).
+# - Broken link: a stale link in the docs makes the run fail, and the log lists the dead URLs.
+#   Being notified depends on the author's GitHub notification settings.
+# - Caveat: GitHub disables scheduled workflows after 60 days without repo activity. Re-enable from the Actions tab.
+name: External links
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: External links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: pnpm links:check:external
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
