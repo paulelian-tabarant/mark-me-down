@@ -6,6 +6,7 @@
     "format": "textlint --fix \"*.md\" \"docs/**/*.md\"; prettier --write --no-error-on-unmatched-pattern \"*.md\" \"docs/**/*.md\"",
     "format:check": "prettier --check --no-error-on-unmatched-pattern \"*.md\" \"docs/**/*.md\" && textlint \"*.md\" \"docs/**/*.md\"",
     "ideas:check": "node scripts/check-ideas.js",
+    "ideas:prune": "node scripts/prune-ideas.js",
     "links:check": "lychee --offline --include-fragments --no-progress .",
     "links:check:external": "lychee --include-fragments --no-progress .",
     "workflows:check": "actionlint"

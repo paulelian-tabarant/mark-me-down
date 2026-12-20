@@ -103,12 +103,14 @@ Most won't survive: that's expected.
 
 ```mermaid
 flowchart LR
-    new["new idea<br/>one file, reviewed: today"] --> wait["… untouched too long …"] --> triage{"triage"}
+    new["new idea<br/>one file, reviewed: today"] --> wait["… too many merged PRs …"] --> triage{"triage"}
     triage -->|keep| new
     triage -->|promote| dest["brief or decision record<br/>(idea file deleted)"]
     triage -->|"nobody defends it"| gone(["delete"])
 ```
 
 - One file per idea, with `status`, `area` and `reviewed` in its frontmatter.
-- CI fails while an idea goes untriaged for too long, so triage happens as part of whichever PR is open.
-  Valid values and the age limit live in `scripts/check-ideas.js`.
+- CI fails while an idea goes untriaged for too many merged PRs, so triage happens as part of whichever PR is open.
+  Valid values and the limit live in `scripts/ideas.js`.
+- `pnpm ideas:prune` deletes every idea over the limit, by hand only.
+  Deleting doesn't promote: promote or keep what's worth it first.
