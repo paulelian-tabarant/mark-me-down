@@ -97,7 +97,9 @@ flowchart TD
 - **Written for people** who weren't in the conversation: short, the _why_ before the what, visual where it helps (tables, diagrams, examples).
 - **Open stays open.** Undecided points are marked as open questions; unconfirmed suggestions go in a `> [!TIP]` box starting with **Proposal:**.
 - **Decision records** follow the existing ones in `docs/decisions/`.
+  A record is **Proposed** from the moment it's taken, and **Accepted** in the PR whose code proves it, adjusted if building changed it.
   An accepted record is never rewritten: a new one supersedes it.
+  CI fails while a record stays proposed for too many merged PRs; the limit lives in `scripts/decisions.js`.
 
 ### Ideas
 
