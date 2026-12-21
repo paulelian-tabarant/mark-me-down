@@ -50,6 +50,7 @@ Todo ──► Ready ──► In Progress ──► Done
   Epics have no cards: that file is their only source.
 - A card becomes an issue only when it needs more (discussion, details).
 - A story is done when its crucial behaviour is covered by automated tests that CI runs: a failing check blocks publishing.
+  The exception is the pipeline itself (CI and publishing configuration): its behaviour is checked by hand once.
 - Move the card when work starts, and to Done once its PR is merged, ending its notes with `**Done in:** #<PR> (<merge commit>)`.
 - A new thought goes where it fits: a story for the current epic, an open question in the brief, or [ideas](#ideas) if it fits no epic yet.
 
