@@ -9,6 +9,8 @@
 - **The author owns the visual identity.** Contributions scaffold structure only: no imposed aesthetic, no CSS framework, no UI library.
 - **Deterministic rules are enforced by tooling**, not written down.
   If a rule can be checked automatically (formatting, structure), it belongs in a linter or CI, not in this file.
+- **Improve the guardrails as you work.** Context or a check noticed missing during a task is added in that task, not postponed.
+  Like refactoring in TDD, it's part of the work, not a task of its own, even when it mixes kinds of changes in one PR.
 
 ## Workflow
 
