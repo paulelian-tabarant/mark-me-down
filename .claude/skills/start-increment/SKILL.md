@@ -10,7 +10,7 @@ The board and its conventions: `CONTRIBUTING.md` → _Tasks_; commands in `CLAUD
 ## Steps
 
 1. **Card.** Find it on the board, move it to In Progress, read its notes.
-   A story still in Todo isn't refined: refine it with the author first.
+   A story still in Todo isn't refined: refine it with the author first, see `refine-story`.
 2. **Context.** Read what the card touches: the epic, the glossary for the words to use, and decision records.
 3. **Ideas.** List `docs/ideas/` (title, area) and show the author the ones related to the card.
    For each, the author decides: bump `reviewed`, promote, delete, or ignore.
