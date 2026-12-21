@@ -34,7 +34,8 @@ Splitting an epic into stories comes before, see `split-epic`; picking the story
    Drop a scenario that would be true without the work.
    Say how each is verified: automated tests, or checked by hand once when it is about the pipeline itself.
    Content mistakes and the like belong to the story that owns them: check the other cards of the epic.
-5. **Decisions.** Write each as a record with status **Proposed** as soon as it's taken, and push it on a docs branch.
+5. **Decisions.** A leaning or an "ok" isn't a decision: ask whether it's decided, then ask for approval before writing the record.
+   Write it with status **Proposed** right after the approval, and push it on a docs branch.
    Promote the ideas it replaces and delete them.
    The story's PR accepts the record, adjusted if building changed it; an accepted record is never rewritten.
 6. **Leave open what's open.** A decision not taken goes on the card as `Open: …`, never settled silently.
