@@ -6,7 +6,9 @@
   What the product does lives in the [brief](docs/product/brief.md), why it's built a certain way in decision records, for the [product](docs/product/decisions/) and the [harness](docs/harness/decisions/), open product questions in its [open questions](docs/product/brief.md#open-questions), undecided ideas in [`docs/ideas/`](docs/ideas/).
   Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
 - **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
-- **Deterministic rules are enforced by tooling**, not written down: [harness decision 0004](docs/harness/decisions/0004-a-rule-a-tool-can-check-lives-in-the-tool.md).
+- **Deterministic rules are enforced by tooling**, not written down.
+  A rule a tool can check lives in the tool's config: prose works only while it's remembered, and drifts from what's enforced.
+  Prose keeps the why.
 - **Improve as you work.** A guardrail, a piece of context or a small decision noticed during any step (building, review, refinement) is taken there, not postponed, even when the task doesn't cover it.
   Like refactoring in TDD, it's part of the work, not a task of its own, even when it mixes kinds of changes in one PR.
   It stays small: reviewable with the PR, and manageable without losing sight of the task's purpose.
