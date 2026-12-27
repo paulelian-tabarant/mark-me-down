@@ -25,19 +25,35 @@ function problemsOf(status) {
   return [];
 }
 
+// A log counts 0001, 0002, … in file order, and each title repeats its file's number.
+function numberProblemsOf(file, text, index) {
+  const expected = String(index + 1).padStart(4, "0");
+  const problems = [];
+  if (!file.startsWith(`${expected}-`)) {
+    problems.push(`file number must be ${expected}: a log counts 0001, 0002, … with no gap or duplicate`);
+  }
+  const title = text.match(/^# (\d{4})\./m)?.[1];
+  if (title !== file.slice(0, 4)) {
+    problems.push(`title says ${title ?? "no number"}, file says ${file.slice(0, 4)}`);
+  }
+  return problems;
+}
+
 export async function readDecisions() {
   const mergeDates = mergeDatesOnMain();
-  const paths = [];
+  const records = [];
   for (const dir of DECISIONS_DIRS) {
     const files = (await readdir(dir)).filter((file) => file.endsWith(".md")).sort();
-    paths.push(...files.map((file) => join(dir, file)));
+    records.push(...files.map((file, index) => ({ dir, file, index })));
   }
   return Promise.all(
-    paths.map(async (path) => {
-      const status = statusOf(await readFile(path, "utf8"));
-      const problems = problemsOf(status);
+    records.map(async ({ dir, file, index }) => {
+      const path = join(dir, file);
+      const text = await readFile(path, "utf8");
+      const status = statusOf(text);
+      const problems = [...problemsOf(status), ...numberProblemsOf(file, text, index)];
       const mergedPrsSinceProposed =
-        problems.length || status.status !== "Proposed"
+        !status || !STATUSES.includes(status.status) || status.status !== "Proposed"
           ? null
           : mergeDates.filter((date) => date > status.date).length;
       return {
