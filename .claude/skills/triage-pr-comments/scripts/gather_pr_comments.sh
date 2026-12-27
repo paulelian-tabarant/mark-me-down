@@ -29,10 +29,11 @@ if ! gh auth status >/dev/null 2>&1; then
   exit 1
 fi
 
-PR_JSON=$(gh pr view "$REF" --json number,title,url,baseRefName,headRefName 2>&1)
+# stderr stays out of PR_JSON: gh prints hints there that would corrupt the JSON.
+PR_JSON=$(gh pr view "$REF" --json number,title,url,baseRefName,headRefName 2>/dev/null)
 if [ $? -ne 0 ]; then
   echo "ERROR: could not resolve a PR for '${REF:-<current branch>}'" >&2
-  echo "$PR_JSON" >&2
+  gh pr view "$REF" --json number 2>&1 >/dev/null | rg -v '^hint:' >&2
   exit 1
 fi
 

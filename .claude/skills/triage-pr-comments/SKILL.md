@@ -16,23 +16,29 @@ Needs `gh` (authenticated) and `jq`.
 3. **Classify** each with a Conventional Comments label: `praise`, `nitpick` (`nit:`), `suggestion`, `issue`, `todo`, `question`, `thought`, `chore`.
    Infer unlabeled ones: asks to justify → `question`; proposes an alternative → `suggestion`; states a defect → `issue`; "not for this PR" → `thought`.
    `(blocking)` always makes a comment actionable.
-4. **Post the whole classification first**, then stop before the walk:
+4. **Group by topic.** Comments asking the same underlying question, even from different files, form one topic; the rest go in a "standalone" group.
+   Order the topics so that the one whose answer decides the others' edits comes first, the open-ended ones last.
+5. **Post the whole classification first**, grouped by topic, then stop before the walk:
 
    ```markdown
-   Actionable: `path:line` [suggestion] gist · …
-   Needs judgment: `path:line` [question] gist · …
+   Topic <name> (one decision)
+   - Actionable: `path:line` [suggestion] gist · …
+   - Needs judgment: `path:line` [question] gist · …
    ```
 
    Actionable: `issue`, `suggestion`, `todo`, `chore`, anything blocking.
    Needs judgment: `question`, `thought`, `praise`, `nitpick`; never answer these for the author.
-5. **Walk one comment at a time, in file order.** Quote it with `path:line` and label, propose the change (or a one-line note for judgment calls), wait for the answer.
+   Propose the grouping and its order, and let the author adjust them before the walk.
+6. **Walk topic by topic, one comment at a time** (file order inside a topic).
+   Open each topic with the shared question and a recommendation, settle it, then go through its comments: quote each with `path:line` and label, propose the change (or a one-line note for judgment calls), wait for the answer.
+   A comment is never answered implicitly by its topic.
    Record the decision (apply / apply differently / skip / leave open).
    No edits during the walk.
-6. **Apply** the agreed changes together, exactly as agreed.
+7. **Apply** the agreed changes together, exactly as agreed.
    If one shouldn't be applied as written, say why and ask.
-7. **Verify.** Run the repo's `package.json` scripts (see `CONTRIBUTING.md` → _Tooling_), starting with formatting. Fix and re-run until clean.
-8. **Report**: `## PR #<n>: <title>`, then per applied comment `path:line — [label] gist. What was done.` Decisions without code changes get one line.
-9. **Resolve, after the author confirms the report**, and never end without this step:
+8. **Verify.** Run the repo's `package.json` scripts (see `CONTRIBUTING.md` → _Tooling_), starting with formatting. Fix and re-run until clean.
+9. **Report**: `## PR #<n>: <title>`, then per applied comment `path:line — [label] gist. What was done.` Decisions without code changes get one line.
+10. **Resolve, after the author confirms the report**, and never end without this step:
    `.claude/skills/triage-pr-comments/scripts/resolve_review_threads.sh <pr> <comment-id>...`
    Ids come from the gather output.
    Leave open whatever the author wants kept open.
