@@ -6,8 +6,7 @@
   What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), open product questions in its [open questions](docs/product.md#open-questions), undecided ideas in [`docs/ideas/`](docs/ideas/).
   Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
 - **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
-- **Deterministic rules are enforced by tooling**, not written down.
-  If a rule can be checked automatically (formatting, structure), it belongs in a linter or CI, not in this file.
+- **Deterministic rules are enforced by tooling**, not written down: [decision 0007](docs/decisions/0007-a-rule-a-tool-can-check-lives-in-the-tool.md).
 - **Improve as you work.** A guardrail, a piece of context or a small decision noticed during any step (building, review, refinement) is taken there, not postponed, even when the task doesn't cover it.
   Like refactoring in TDD, it's part of the work, not a task of its own, even when it mixes kinds of changes in one PR.
   It stays small: reviewable with the PR, and manageable without losing sight of the task's purpose.
@@ -50,11 +49,20 @@ flowchart LR
 - A story is done when its crucial behaviour is covered by automated tests that CI runs: a failing check blocks publishing.
   The exceptions are checked by hand once: the pipeline itself (CI and publishing configuration), and tooling scripts (helpers around the work, not the product), whose tests would cost more upkeep than they protect.
 
+## Harness
+
+The harness, what exists because agents contribute, follows the harness decision records: the [decision records](docs/decisions/) whose Context opens with `Subject: **harness**`.
+This guide doesn't repeat them.
+
+- **What they hold:** the choices that organise steering and guardrails, such as how checks run, where scripts live, how ideas are kept, each with its why and the options weighed.
+- **What they're for:** one source for these rules.
+  Read them before changing a check, a script, a skill or how ideas are kept.
+- **What goes in:** a harness choice costly to reverse, written with `record-decision` in the PR that takes it.
+  A cheap one stays in its PR.
+
 ## Tooling
 
 - Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
-- Every check is a `package.json` script, and CI only calls scripts, so anything CI checks runs the same way locally.
-- Scripts are JavaScript, the same runtime as the rest of the toolchain; shell only for one-liners in `package.json`.
 - A new dependency or action starts at its latest stable version, checked at the source, never from memory.
 - Updates are automated by Renovate (see [decision 0001](docs/decisions/0001-automate-dependency-updates-and-security.md)).
 
