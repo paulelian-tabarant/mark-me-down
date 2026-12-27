@@ -36,9 +36,9 @@ What lives where:
 
 | Concern                            | Source of truth                                            |
 | ---------------------------------- | ---------------------------------------------------------- |
-| Update rules, schedule, auto-merge | [`renovate.json`](../../renovate.json)                     |
-| Pinned tool versions               | [`mise.toml`](../../mise.toml)                             |
-| The CI check updates must pass     | [`.github/workflows/`](../../.github/workflows/)           |
+| Update rules, schedule, auto-merge | [`renovate.json`](../../../renovate.json)                  |
+| Pinned tool versions               | [`mise.toml`](../../../mise.toml)                          |
+| The CI check updates must pass     | [`.github/workflows/`](../../../.github/workflows/)        |
 | Alerts on, Dependabot fix PRs off  | GitHub repo settings (not versioned)                       |
 | Auto-merge allowed, check required | GitHub repo settings and `main` protection (not versioned) |
 

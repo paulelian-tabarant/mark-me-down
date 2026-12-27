@@ -6,13 +6,13 @@ description: Split an epic into stories on the board, with a title and a few lin
 # Split an epic
 
 The process and the card format: `CONTRIBUTING.md` → _Tasks_.
-Epics: `docs/epics.md`.
+Epics: `docs/product/epics.md`.
 Board commands: `update-board`.
 
 ## Steps
 
-1. **Read.** The epic's outcome in `docs/epics.md`, the brief, the related ideas in `docs/ideas/`, and the cards already on the board for this epic.
-2. **Settle what's due.** The brief's open questions whose trigger is this epic (`docs/product.md` → _Open questions_): each becomes a decision record, a story, or a change to the brief.
+1. **Read.** The epic's outcome in `docs/product/epics.md`, the brief, the related ideas in `docs/ideas/`, and the cards already on the board for this epic.
+2. **Settle what's due.** The brief's open questions whose trigger is this epic (`docs/product/brief.md` → _Open questions_): each becomes a decision record, a story, or a change to the brief.
    Ask the author before settling one.
 3. **Name the results.** Break the outcome sentence into results the author can see or try.
 4. **Cut.** One story per visible result, not per technical detail: fold small ones together.
