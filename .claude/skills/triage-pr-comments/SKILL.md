@@ -7,12 +7,12 @@ description: Triage inline review comments on an open PR with Conventional Comme
 
 Classify a PR's inline review comments, settle each with the author, then change code. Never act on a comment before the author has agreed what it means.
 
-Needs `gh` (authenticated) and `jq`.
+Needs `gh` (authenticated).
 
 ## Steps
 
 1. **Target.** Use the PR the user names; otherwise the script detects the current branch's open PR.
-2. **Fetch.** `.claude/skills/triage-pr-comments/scripts/gather_pr_comments.sh [ref]` lists unresolved inline comments only (resolved threads are filtered out).
+2. **Fetch.** `node .claude/skills/triage-pr-comments/scripts/gather_pr_comments.js [ref]` lists unresolved inline comments only (resolved threads are filtered out).
 3. **Classify** each with a Conventional Comments label: `praise`, `nitpick` (`nit:`), `suggestion`, `issue`, `todo`, `question`, `thought`, `chore`.
    Infer unlabeled ones: asks to justify → `question`; proposes an alternative → `suggestion`; states a defect → `issue`; "not for this PR" → `thought`.
    `(blocking)` always makes a comment actionable.
@@ -33,7 +33,7 @@ Needs `gh` (authenticated) and `jq`.
 7. **Verify.** Run the repo's `package.json` scripts (see `CONTRIBUTING.md` → _Tooling_), starting with formatting. Fix and re-run until clean.
 8. **Report**: `## PR #<n>: <title>`, then per applied comment `path:line — [label] gist. What was done.` Decisions without code changes get one line.
 9. **Resolve, after the author confirms the report**, and never end without this step:
-   `.claude/skills/triage-pr-comments/scripts/resolve_review_threads.sh <pr> <comment-id>...`
+   `node .claude/skills/triage-pr-comments/scripts/resolve_review_threads.js <pr> <comment-id>...`
    Ids come from the gather output.
    Leave open whatever the author wants kept open.
 
