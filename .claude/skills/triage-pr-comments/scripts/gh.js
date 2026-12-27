@@ -3,8 +3,7 @@
 
 import { execFile } from "node:child_process";
 
-// Default gh runner; the scripts take any function with the same contract, so tests can fake gh.
-export function runGh(args) {
+export function gh(args) {
   return new Promise((resolve) => {
     execFile("gh", args, { maxBuffer: 256 * 1024 * 1024 }, (error, stdout, stderr) => {
       resolve({ ok: !error, missing: error?.code === "ENOENT", stdout, stderr });
@@ -12,12 +11,10 @@ export function runGh(args) {
   });
 }
 
-export const stdio = {
-  out: (text) => process.stdout.write(text),
-  err: (text) => process.stderr.write(text),
-};
+export const out = (text) => process.stdout.write(text);
+export const err = (text) => process.stderr.write(text);
 
-export function reportFailure(err, message, { stdout = "", stderr = "" } = {}) {
+export function reportFailure(message, { stdout = "", stderr = "" } = {}) {
   err(`ERROR: ${message}\n`);
   for (const text of [stdout, stderr]) {
     if (text) err(text.endsWith("\n") ? text : `${text}\n`);
@@ -25,7 +22,7 @@ export function reportFailure(err, message, { stdout = "", stderr = "" } = {}) {
 }
 
 // Owner and name of the current directory's repo, or null.
-export async function currentRepo(gh) {
+export async function currentRepo() {
   const result = await gh(["repo", "view", "--json", "owner,name"]);
   if (!result.ok) return { result, repo: null };
   const { owner, name } = JSON.parse(result.stdout);
@@ -50,7 +47,7 @@ const REVIEW_THREADS_QUERY = `
     }
   }`;
 
-export async function fetchReviewThreads(gh, { owner, name }, number) {
+export async function fetchReviewThreads({ owner, name }, number) {
   const result = await gh([
     "api",
     "graphql",

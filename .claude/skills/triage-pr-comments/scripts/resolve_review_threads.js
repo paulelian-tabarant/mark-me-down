@@ -5,7 +5,7 @@
 //   pr-number  - the PR number (from gather_pr_comments.js's "=== PR ===" section)
 //   comment-id - one or more comment ids (from gather_pr_comments.js's "--- comment <id> by ... ---" headers)
 
-import { currentRepo, fetchReviewThreads, reportFailure, runGh, stdio } from "./gh.js";
+import { currentRepo, err, fetchReviewThreads, gh, out, reportFailure } from "./gh.js";
 
 const RESOLVE_MUTATION = `
   mutation($threadId: ID!) {
@@ -14,26 +14,26 @@ const RESOLVE_MUTATION = `
     }
   }`;
 
-export async function resolveReviewThreads(args, { gh = runGh, out = stdio.out, err = stdio.err } = {}) {
+async function resolveReviewThreads(args) {
   if (args.length < 2) {
     err("Usage: resolve_review_threads.js <pr-number> <comment-id> [comment-id...]\n");
     return 1;
   }
   const [prNumber, ...commentIds] = args;
 
-  const { result: repoView, repo } = await currentRepo(gh);
+  const { result: repoView, repo } = await currentRepo();
   if (repoView.missing) {
     err("ERROR: gh CLI not found\n");
     return 1;
   }
   if (!repo) {
-    reportFailure(err, "could not resolve owner/repo for the current directory", repoView);
+    reportFailure("could not resolve owner/repo for the current directory", repoView);
     return 1;
   }
 
-  const { result: threadsCall, threads } = await fetchReviewThreads(gh, repo, prNumber);
+  const { result: threadsCall, threads } = await fetchReviewThreads(repo, prNumber);
   if (!threadsCall.ok) {
-    reportFailure(err, "failed to fetch review threads", threadsCall);
+    reportFailure("failed to fetch review threads", threadsCall);
     return 1;
   }
 
@@ -57,4 +57,4 @@ export async function resolveReviewThreads(args, { gh = runGh, out = stdio.out, 
   return 0;
 }
 
-if (import.meta.main) process.exitCode = await resolveReviewThreads(process.argv.slice(2));
+process.exitCode = await resolveReviewThreads(process.argv.slice(2));

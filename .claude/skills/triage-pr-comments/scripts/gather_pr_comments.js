@@ -5,55 +5,51 @@
 // Usage: node gather_pr_comments.js [ref]
 //   ref - PR number, PR URL, or branch name. Defaults to the current branch's open PR.
 
-import { currentRepo, fetchReviewThreads, reportFailure, runGh, stdio } from "./gh.js";
+import { currentRepo, err, fetchReviewThreads, gh, out, reportFailure } from "./gh.js";
 
-export async function gatherPrComments(args, { gh = runGh, out = stdio.out, err = stdio.err } = {}) {
-  const ref = args[0] ?? "";
-
+async function gatherPrComments(ref = "") {
   const auth = await gh(["auth", "status"]);
   if (auth.missing) {
     err("ERROR: gh CLI not found — required to fetch PR review comments\n");
     return 1;
   }
   if (!auth.ok) {
-    reportFailure(err, "gh is not authenticated — run 'gh auth login'", auth);
+    reportFailure("gh is not authenticated — run 'gh auth login'", auth);
     return 1;
   }
 
   const prView = await gh(["pr", "view", ...(ref ? [ref] : []), "--json", "number,title,url,baseRefName,headRefName"]);
   if (!prView.ok) {
-    reportFailure(err, `could not resolve a PR for '${ref || "<current branch>"}'`, prView);
+    reportFailure(`could not resolve a PR for '${ref || "<current branch>"}'`, prView);
     return 1;
   }
   const pr = JSON.parse(prView.stdout);
 
   out(`=== PR ===\n#${pr.number}: ${pr.title}\n${pr.url}\n\n`);
 
-  // --slurp wraps every page in one outer array, whatever the page count.
-  const commentsCall = await gh(["api", `repos/{owner}/{repo}/pulls/${pr.number}/comments`, "--paginate", "--slurp"]);
+  // gh merges the pages of a paginated array into one array.
+  const commentsCall = await gh(["api", `repos/{owner}/{repo}/pulls/${pr.number}/comments`, "--paginate"]);
   if (!commentsCall.ok) {
-    reportFailure(err, "failed to fetch review comments", commentsCall);
+    reportFailure("failed to fetch review comments", commentsCall);
     return 1;
   }
 
-  const { result: repoView, repo } = await currentRepo(gh);
+  const { result: repoView, repo } = await currentRepo();
   if (!repo) {
-    reportFailure(err, "could not resolve owner/repo for the current directory", repoView);
+    reportFailure("could not resolve owner/repo for the current directory", repoView);
     return 1;
   }
 
-  const { result: threadsCall, threads } = await fetchReviewThreads(gh, repo, pr.number);
+  const { result: threadsCall, threads } = await fetchReviewThreads(repo, pr.number);
   if (!threadsCall.ok) {
-    reportFailure(err, "failed to fetch review thread resolution status", threadsCall);
+    reportFailure("failed to fetch review thread resolution status", threadsCall);
     return 1;
   }
 
   const resolvedIds = new Set(
     threads.filter((thread) => thread.isResolved).flatMap((thread) => thread.comments.nodes.map((c) => c.databaseId)),
   );
-  const comments = JSON.parse(commentsCall.stdout)
-    .flat()
-    .filter((comment) => !resolvedIds.has(comment.id));
+  const comments = JSON.parse(commentsCall.stdout).filter((comment) => !resolvedIds.has(comment.id));
 
   if (comments.length === 0) {
     out("=== INLINE REVIEW COMMENTS ===\nNo unresolved inline review comments found on this PR.\n");
@@ -72,4 +68,4 @@ function commentBlock({ id, user, path, line, original_line, in_reply_to_id, bod
   return `${header}\n${body}\n\ndiff context:\n${diff_hunk ?? "(none)"}\n`;
 }
 
-if (import.meta.main) process.exitCode = await gatherPrComments(process.argv.slice(2));
+process.exitCode = await gatherPrComments(process.argv[2]);
