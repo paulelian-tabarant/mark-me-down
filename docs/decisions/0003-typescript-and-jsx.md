@@ -16,11 +16,13 @@ The [parser/renderer decision](0002-separate-parsing-from-rendering.md) makes th
 | JavaScript with JSDoc types      | ✅ Editor only, no check   | ✅ Yes                           | Plain JS, types in comments  |
 | **TypeScript with JSX**          | ✅ Checked with `tsc`      | ❌ JSX needs a transform         | What the author knows best   |
 | TypeScript with tagged templates | Partly: markup not checked | ✅ Yes                           | JSX-like, written in strings |
-| MDX                              | Partly                     | ❌ Needs a transform             | Mixes content and markup     |
+| MDX (Markdown with embedded JSX) | Partly                     | ❌ Needs a transform             | Mixes content and markup     |
+
+MDX is ruled out: it mixes content and markup in one file, while `resume.md` stays plain Markdown that our own parser reads ([0002](0002-separate-parsing-from-rendering.md)).
 
 ## Decision
 
-TypeScript, with JSX for the renderer.
+TypeScript, with JSX for the renderer: `.tsx` files, type-checked like the rest.
 
 Checked on the pinned Node (26.14.0):
 
