@@ -1,4 +1,4 @@
-// Checks docs/decisions/*.md: a valid status line, and no record left Proposed for too many merged PRs.
+// Checks the decision logs, docs/product/decisions/ and docs/harness/decisions/: a valid status line, and no record left Proposed for too many merged PRs.
 // Settle a stale record: accept it, supersede it, or re-read it and update the date on its status line.
 
 import { MAX_MERGED_PRS, readDecisions } from "./lib/decisions.js";

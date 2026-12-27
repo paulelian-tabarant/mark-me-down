@@ -1,4 +1,4 @@
-// Reads docs/decisions/*.md and tells which records were left Proposed for too long, for `decisions:check`.
+// Reads the decision logs (product and harness) and tells which records were left Proposed for too long, for `decisions:check`.
 // A record is Proposed until the code that proves it merges, then Accepted in that PR.
 // Stale = Proposed, with more than MAX_MERGED_PRS merged into main after the date on its status line.
 // PRs merged on that day itself don't count, including the one that set it.
@@ -7,7 +7,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { mergeDatesOnMain } from "./main-history.js";
 
-export const DECISIONS_DIR = "docs/decisions";
+export const DECISIONS_DIRS = ["docs/product/decisions", "docs/harness/decisions"];
 export const MAX_MERGED_PRS = 10;
 const STATUSES = ["Proposed", "Accepted", "Superseded"];
 
@@ -27,10 +27,13 @@ function problemsOf(status) {
 
 export async function readDecisions() {
   const mergeDates = mergeDatesOnMain();
-  const files = (await readdir(DECISIONS_DIR)).filter((file) => file.endsWith(".md")).sort();
+  const paths = [];
+  for (const dir of DECISIONS_DIRS) {
+    const files = (await readdir(dir)).filter((file) => file.endsWith(".md")).sort();
+    paths.push(...files.map((file) => join(dir, file)));
+  }
   return Promise.all(
-    files.map(async (file) => {
-      const path = join(DECISIONS_DIR, file);
+    paths.map(async (path) => {
       const status = statusOf(await readFile(path, "utf8"));
       const problems = problemsOf(status);
       const mergedPrsSinceProposed =
