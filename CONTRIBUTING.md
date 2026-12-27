@@ -3,11 +3,12 @@
 ## Principles
 
 - **Product first, then decisions, then code.**
-  What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), open product questions in its [open questions](docs/product.md#open-questions), undecided ideas in [`docs/ideas/`](docs/ideas/).
+  What the product does lives in the [brief](docs/product/brief.md), why it's built a certain way in decision records, for the [product](docs/product/decisions/) and the [harness](docs/harness/decisions/), open product questions in its [open questions](docs/product/brief.md#open-questions), undecided ideas in [`docs/ideas/`](docs/ideas/).
   Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
 - **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
 - **Deterministic rules are enforced by tooling**, not written down.
-  If a rule can be checked automatically (formatting, structure), it belongs in a linter or CI, not in this file.
+  A rule a tool can check lives in the tool's config: prose works only while it's remembered, and drifts from what's enforced.
+  Prose keeps the why.
 - **Improve as you work.** A guardrail, a piece of context or a small decision noticed during any step (building, review, refinement) is taken there, not postponed, even when the task doesn't cover it.
   Like refactoring in TDD, it's part of the work, not a task of its own, even when it mixes kinds of changes in one PR.
   It stays small: reviewable with the PR, and manageable without losing sight of the task's purpose.
@@ -23,9 +24,10 @@ flowchart LR
 - `main` is protected: every change goes through a PR and CI must pass.
 - Only the author decides to merge, after reading the PR.
   Agents draft and push; a permission prompt in `.claude/settings.json` makes the author approve any merge they run.
-  The exception is the dependency updates that Renovate merges on its own, as [decision 0001](docs/decisions/0001-automate-dependency-updates-and-security.md) sets.
+  The exception is the dependency updates that Renovate merges on its own, as [harness decision 0001](docs/harness/decisions/0001-automate-dependency-updates-and-security.md) sets.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
+  CI checks the title (`pnpm pr-title:check`); the allowed types are in `scripts/check-pr-title.js`.
 - The author's own extra type, `ai:`, marks changes to agent context (skills, agent instructions).
 - Before merging, update the PR title and description to match the final content: the squash commit on `main` takes both.
 
@@ -35,7 +37,7 @@ Planned work is tracked on the [project board](https://github.com/users/paulelia
 There's no dated roadmap: without a deadline, dates would only go stale.
 The card lifecycle is in `start-increment`, and the board commands in `update-board`.
 
-Work is planned in **epics**: user-facing outcomes, each with a horizon (MVP or Later), defined in [epics](docs/epics.md).
+Work is planned in **epics**: user-facing outcomes, each with a horizon (MVP or Later), defined in [epics](docs/product/epics.md).
 Only the epic being worked on is split into **stories**, and a story is **refined** only right before it's picked up.
 Writing every story in full up front costs time, and most would change before anyone starts them.
 
@@ -44,19 +46,28 @@ flowchart LR
     epic["epic<br/><i>in epics, coarse</i>"] --> split["split into stories<br/><i>title and intent</i>"] --> refine["refine the next one<br/><i>purpose, scope, done when</i>"] --> build["build"] --> done(["merged"])
 ```
 
-- One draft card per story, with its `Epic` field set to an epic from [epics](docs/epics.md).
+- One draft card per story, with its `Epic` field set to an epic from [epics](docs/product/epics.md).
   Epics have no cards: that file is their only source.
 - A card becomes an issue only when it needs more (discussion, details).
 - A story is done when its crucial behaviour is covered by automated tests that CI runs: a failing check blocks publishing.
   The exceptions are checked by hand once: the pipeline itself (CI and publishing configuration), and tooling scripts (helpers around the work, not the product), whose tests would cost more upkeep than they protect.
 
+## Harness
+
+The harness, the context and guardrails that structure how we work, follows the [harness decision records](docs/harness/decisions/).
+This guide doesn't repeat them.
+
+- **What they hold:** the choices that organise steering and guardrails, such as how checks run, where scripts live, how ideas are kept, each with its why and the options weighed.
+- **What they're for:** one source for these rules.
+  Read them before changing a check, a script, a skill or how ideas are kept.
+- **What goes in:** a harness choice costly to reverse, written with `record-decision` in the PR that takes it.
+  A cheap one stays in its PR.
+
 ## Tooling
 
 - Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
-- Every check is a `package.json` script, and CI only calls scripts, so anything CI checks runs the same way locally.
-- Scripts are JavaScript, the same runtime as the rest of the toolchain; shell only for one-liners in `package.json`.
 - A new dependency or action starts at its latest stable version, checked at the source, never from memory.
-- Updates are automated by Renovate (see [decision 0001](docs/decisions/0001-automate-dependency-updates-and-security.md)).
+- Updates are automated by Renovate (see [harness decision 0001](docs/harness/decisions/0001-automate-dependency-updates-and-security.md)).
 
 ## Documentation
 
@@ -75,10 +86,10 @@ Otherwise, answer three questions in order:
 3. **Knowledge or methodology?** Knowledge says what's true and why; methodology says how we work, for people or for agents.
    Not decided yet: a product question with a trigger goes in the brief's open questions; anything else is an idea.
 
-Knowledge is about the **product** or the **harness**.
+Knowledge is about the **product** or the **harness**, each with its folder: `docs/product/` and `docs/harness/`.
 Product is the app and what it needs to exist, dependencies included.
-Harness is what exists because agents contribute: its steering (context) and its guardrails (checks), as `docs/glossary.md` defines them.
-Methodology is harness too.
+Harness is what complements the product: the context and the deterministic guardrails that structure how the repo is worked on, so the developer's attention goes where it adds the most value ([harness glossary](docs/harness/glossary.md)).
+Test: without it, software would still ship reliably.
 
 ```mermaid
 flowchart TD
@@ -89,15 +100,13 @@ flowchart TD
     q1b -->|yes| rename["Restructure / rename"]
     q1b -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
     q1 -->|no| q2{"Knowledge or methodology?"}
-    q2 -->|knowledge| qs{"Product or harness?"}
-    qs -->|product| qp{"What is it?"}
-    qp -->|"what the product does"| brief["docs/product.md"]
-    qp -->|"which word to use"| glossary["docs/glossary.md<br/><i>Product</i>"]
-    qp -->|"what's planned, in what order"| epics["docs/epics.md"]
-    qp -->|"not decided yet, with a trigger"| brief
-    qs -->|harness| glossaryb["docs/glossary.md<br/><i>Building</i>"]
-    qs -->|"either: costly to reverse"| adr["docs/decisions/<br/><i>record-decision</i>"]
-    qs -->|"either: not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
+    q2 -->|knowledge| qk{"What is it?"}
+    qk -->|"what the product does"| brief["docs/product/brief.md"]
+    qk -->|"what's planned, in what order"| epics["docs/product/epics.md"]
+    qk -->|"a product question, with a trigger"| brief
+    qk -->|"which word to use"| glossary["glossary.md<br/><i>in docs/product/ or docs/harness/</i>"]
+    qk -->|"costly to reverse"| adr["decisions/<br/><i>in docs/product/ or docs/harness/</i><br/><i>record-decision</i>"]
+    qk -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
     q2 -->|methodology| qm{"How do we work?"}
     qm -->|"not decided yet"| ideas
     qm -->|"for people"| contributing["CONTRIBUTING.md"]

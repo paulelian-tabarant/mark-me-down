@@ -1,4 +1,4 @@
-// Reads docs/decisions/*.md and tells which records were left Proposed for too long, for `decisions:check`.
+// Reads the decision logs (product and harness) and tells which records were left Proposed for too long, for `decisions:check`.
 // A record is Proposed until the code that proves it merges, then Accepted in that PR.
 // Stale = Proposed, with more than MAX_MERGED_PRS merged into main after the date on its status line.
 // PRs merged on that day itself don't count, including the one that set it.
@@ -7,7 +7,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { mergeDatesOnMain } from "./main-history.js";
 
-export const DECISIONS_DIR = "docs/decisions";
+export const DECISIONS_DIRS = ["docs/product/decisions", "docs/harness/decisions"];
 export const MAX_MERGED_PRS = 10;
 const STATUSES = ["Proposed", "Accepted", "Superseded"];
 
@@ -25,16 +25,35 @@ function problemsOf(status) {
   return [];
 }
 
+// A log counts 0001, 0002, … in file order, and each title repeats its file's number.
+function numberProblemsOf(file, text, index) {
+  const expected = String(index + 1).padStart(4, "0");
+  const problems = [];
+  if (!file.startsWith(`${expected}-`)) {
+    problems.push(`file number must be ${expected}: a log counts 0001, 0002, … with no gap or duplicate`);
+  }
+  const title = text.match(/^# (\d{4})\./m)?.[1];
+  if (title !== file.slice(0, 4)) {
+    problems.push(`title says ${title ?? "no number"}, file says ${file.slice(0, 4)}`);
+  }
+  return problems;
+}
+
 export async function readDecisions() {
   const mergeDates = mergeDatesOnMain();
-  const files = (await readdir(DECISIONS_DIR)).filter((file) => file.endsWith(".md")).sort();
+  const records = [];
+  for (const dir of DECISIONS_DIRS) {
+    const files = (await readdir(dir)).filter((file) => file.endsWith(".md")).sort();
+    records.push(...files.map((file, index) => ({ dir, file, index })));
+  }
   return Promise.all(
-    files.map(async (file) => {
-      const path = join(DECISIONS_DIR, file);
-      const status = statusOf(await readFile(path, "utf8"));
-      const problems = problemsOf(status);
+    records.map(async ({ dir, file, index }) => {
+      const path = join(dir, file);
+      const text = await readFile(path, "utf8");
+      const status = statusOf(text);
+      const problems = [...problemsOf(status), ...numberProblemsOf(file, text, index)];
       const mergedPrsSinceProposed =
-        problems.length || status.status !== "Proposed"
+        !status || !STATUSES.includes(status.status) || status.status !== "Proposed"
           ? null
           : mergeDates.filter((date) => date > status.date).length;
       return {

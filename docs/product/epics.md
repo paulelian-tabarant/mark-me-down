@@ -3,7 +3,7 @@
 The MVP is a complete tool whose output is the web page: from markdown to a published, styled page.
 Its three pillars: the chain working end to end, all the content, then my style.
 Work is planned in these epics: the MVP ones in this order, the later ones ordered once the MVP is done.
-The [board](../CONTRIBUTING.md#tasks) tags each story with one of them.
+The [board](../../CONTRIBUTING.md#tasks) tags each story with one of them.
 
 | Epic                       | Outcome                                                                                                                               | Horizon |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------- |

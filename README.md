@@ -11,7 +11,7 @@ flowchart LR
     md --> pdf(["PDFs<br/>curated per application"])
 ```
 
-What it does and why: [product brief](docs/product.md).
+What it does and why: [product brief](docs/product/brief.md).
 
 ## Quick start
 

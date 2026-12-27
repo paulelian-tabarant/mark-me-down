@@ -1,4 +1,4 @@
-# 0002. Separate parsing from rendering
+# 0001. Separate parsing from rendering
 
 > [!IMPORTANT]
 > **Proposed** · 2026-12-21
