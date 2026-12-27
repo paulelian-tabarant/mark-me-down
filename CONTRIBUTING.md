@@ -75,6 +75,11 @@ Otherwise, answer three questions in order:
 3. **Knowledge or methodology?** Knowledge says what's true and why; methodology says how we work, for people or for agents.
    Either kind, while not decided yet, is an idea.
 
+Knowledge is about the **product** or the **harness**.
+Product is the app and what it needs to exist, dependencies included.
+Harness is what exists because agents contribute: its steering (context) and its guardrails (checks), as `docs/glossary.md` defines them.
+Methodology is harness too.
+
 ```mermaid
 flowchart TD
     k["Something to record"] --> q0{"Shared in the repo?"}
@@ -84,12 +89,14 @@ flowchart TD
     q1b -->|yes| rename["Restructure / rename"]
     q1b -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
     q1 -->|no| q2{"Knowledge or methodology?"}
-    q2 -->|knowledge| qk{"What is true?"}
-    qk -->|"what the product does"| brief["docs/product.md"]
-    qk -->|"which word to use"| glossary["docs/glossary.md"]
-    qk -->|"what's planned, in what order"| epics["docs/epics.md"]
-    qk -->|"a choice costly to reverse"| adr["docs/decisions/<br/><i>record-decision</i>"]
-    qk -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
+    q2 -->|knowledge| qs{"Product or harness?"}
+    qs -->|product| qp{"What is it?"}
+    qp -->|"what the product does"| brief["docs/product.md"]
+    qp -->|"which word to use"| glossary["docs/glossary.md<br/><i>Product</i>"]
+    qp -->|"what's planned, in what order"| epics["docs/epics.md"]
+    qs -->|harness| glossaryb["docs/glossary.md<br/><i>Building</i>"]
+    qs -->|"either: costly to reverse"| adr["docs/decisions/<br/><i>record-decision</i>"]
+    qs -->|"either: not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
     q2 -->|methodology| qm{"How do we work?"}
     qm -->|"not decided yet"| ideas
     qm -->|"for people"| contributing["CONTRIBUTING.md"]
