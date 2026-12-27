@@ -72,8 +72,8 @@ Otherwise, answer three questions in order:
 1. **Shared?** Would a teammate, or the author on another machine, need it to work the same way here?
    If not, it's personal: `~/.claude/CLAUDE.md` for all projects, `settings.local.json` for this repo on this machine.
 2. **Code or not?** For code or config, restructure or rename first.
-3. **Which audience?** Knowledge says what's true and why; methodology says how we work.
-   Methodology for agents is a procedure, so it's a skill.
+3. **Knowledge or methodology?** Knowledge says what's true and why; methodology says how we work, for people or for agents.
+   Either kind, while not decided yet, is an idea.
 
 ```mermaid
 flowchart TD
@@ -83,14 +83,18 @@ flowchart TD
     q1 -->|yes| q1b{"Can structure or naming carry it?"}
     q1b -->|yes| rename["Restructure / rename"]
     q1b -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
-    q1 -->|no| q2{"What is it?"}
-    q2 -->|"what the product does"| brief["docs/product.md"]
-    q2 -->|"which word to use"| glossary["docs/glossary.md"]
-    q2 -->|"what's planned, in what order"| epics["docs/epics.md"]
-    q2 -->|"why it's built this way"| adr["docs/decisions/<br/><i>record-decision</i>"]
-    q2 -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
-    q2 -->|"how we work, for people"| contributing["CONTRIBUTING.md"]
-    q2 -->|"how agents act here"| claude["CLAUDE.md, or a skill for a procedure"]
+    q1 -->|no| q2{"Knowledge or methodology?"}
+    q2 -->|knowledge| qk{"What is true?"}
+    qk -->|"what the product does"| brief["docs/product.md"]
+    qk -->|"which word to use"| glossary["docs/glossary.md"]
+    qk -->|"what's planned, in what order"| epics["docs/epics.md"]
+    qk -->|"a choice costly to reverse"| adr["docs/decisions/<br/><i>record-decision</i>"]
+    qk -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
+    q2 -->|methodology| qm{"How do we work?"}
+    qm -->|"not decided yet"| ideas
+    qm -->|"for people"| contributing["CONTRIBUTING.md"]
+    qm -->|"for agents, every task"| claude["CLAUDE.md"]
+    qm -->|"for agents, a procedure"| skills[".claude/skills/"]
 ```
 
 ### How to write it
