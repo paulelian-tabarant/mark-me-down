@@ -1,11 +1,11 @@
 // Reads the decision logs (product and harness) and tells which records were left Proposed for too long, for `decisions:check`.
 // A record is Proposed until the code that proves it merges, then Accepted in that PR.
-// Stale = Proposed, with more than MAX_MERGED_PRS merged into main after the date on its status line.
+// Stale = Proposed, with more than MAX_MERGED_PRS merged into main after the date on its status line (see mergedPrsSince).
 // PRs merged on that day itself don't count, including the one that set it.
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { mergeDatesOnMain } from "./main-history.js";
+import { mergedPrsSince, mergeDatesOnMain } from "./main-history.js";
 
 export const DECISIONS_DIRS = ["docs/product/decisions", "docs/harness/decisions"];
 export const MAX_MERGED_PRS = 10;
@@ -55,7 +55,7 @@ export async function readDecisions() {
       const mergedPrsSinceProposed =
         !status || !STATUSES.includes(status.status) || status.status !== "Proposed"
           ? null
-          : mergeDates.filter((date) => date > status.date).length;
+          : mergedPrsSince(mergeDates, status.date);
       return {
         path,
         problems,

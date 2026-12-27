@@ -4,7 +4,7 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { mergeDatesOnMain } from "./main-history.js";
+import { mergedPrsSince, mergeDatesOnMain } from "./main-history.js";
 
 export const IDEAS_DIR = "docs/ideas";
 export const MAX_MERGED_PRS = 10;
@@ -55,7 +55,7 @@ export async function readIdeas() {
       const problems = problemsOf(frontmatter);
       const mergedPrsSinceReviewed = problems.length
         ? null
-        : mergeDates.filter((date) => date > frontmatter.reviewed).length;
+        : mergedPrsSince(mergeDates, frontmatter.reviewed);
       return {
         path,
         title: titleOf(text),

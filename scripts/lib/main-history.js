@@ -16,3 +16,11 @@ export function mergeDatesOnMain() {
   }
   return git("log", "--first-parent", "--format=%cs", MAIN).split("\n");
 }
+
+// Merged PRs after `day`, as the limit counts them. On a pull request in CI, the PR's own merge
+// counts too: it isn't on main yet, and it's the one that would cross the limit. Otherwise the check
+// stays green until main moves, and nothing runs when the PR merges.
+export function mergedPrsSince(mergeDates, day) {
+  const ownMerge = process.env.GITHUB_EVENT_NAME === "pull_request" ? 1 : 0;
+  return mergeDates.filter((date) => date > day).length + ownMerge;
+}
