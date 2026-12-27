@@ -206,6 +206,7 @@ Sites I have in mind as references, with a taste for pure, simple, organic desig
 - <https://every-layout.dev/layouts/stack/>
 - <https://knox.codes/>
 - <https://ryanstutorials.net/>
+- <https://www.alaindebotton.com/> (graphic inspiration)
 
 The author owns this identity: contributions scaffold structure only, with no imposed aesthetic, no CSS framework and no UI library.
 
