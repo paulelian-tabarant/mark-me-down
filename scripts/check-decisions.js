@@ -1,7 +1,7 @@
 // Checks docs/decisions/*.md: a valid status line, and no record left Proposed for too many merged PRs.
 // Settle a stale record: accept it, supersede it, or re-read it and update the date on its status line.
 
-import { MAX_MERGED_PRS, readDecisions } from "./decisions.js";
+import { MAX_MERGED_PRS, readDecisions } from "./lib/decisions.js";
 
 const decisions = await readDecisions();
 let failed = false;
