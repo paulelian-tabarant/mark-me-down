@@ -1,7 +1,6 @@
 [tools]
-# 2.x on purpose: the 3.x releases fail mise's signature check (signed by jdx/arbitre, not by jactionlint's own workflow).
-# `workflows:check` runs it with `--shellcheck=` (disabled): our workflow steps are one-line `pnpm` scripts, nothing for shellcheck to read.
-jactionlint = "2.7.2"
+# `workflows:check` runs arbitre with `--shellcheck=` (disabled): our workflow steps are one-line `pnpm` scripts, nothing for shellcheck to read.
+arbitre = "3.1.0"
 lychee = "0.24.2"
-node = "26.14.0"
-pnpm = "12.26.0"
+node = "26.15.1"
+pnpm = "12.30.1"

@@ -7,7 +7,7 @@
 
 Guardrails (formatting, links, workflows, stale ideas and records) run in CI and on the contributor's machine, human or agent.
 A check written inline in a workflow runs only in CI: its failure can't be reproduced locally, and an agent has to guess the command.
-Some tools aren't installed by npm (lychee, jactionlint), and they need the same version in both places.
+Some tools aren't installed by npm (lychee, arbitre), and they need the same version in both places.
 
 ## Options considered
 
