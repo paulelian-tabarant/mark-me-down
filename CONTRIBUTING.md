@@ -27,6 +27,7 @@ flowchart LR
   The exception is the dependency updates that Renovate merges on its own, as [harness decision 0001](docs/harness/decisions/0001-automate-dependency-updates-and-security.md) sets.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
+  CI checks the title (`pnpm pr-title:check`); the allowed types are in `scripts/check-pr-title.js`.
 - The author's own extra type, `ai:`, marks changes to agent context (skills, agent instructions).
 - Before merging, update the PR title and description to match the final content: the squash commit on `main` takes both.
 
