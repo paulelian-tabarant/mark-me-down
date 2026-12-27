@@ -9,6 +9,7 @@
     "ideas:prune": "node scripts/prune-ideas.js",
     "links:check": "lychee --offline --include-fragments --no-progress .",
     "links:check:external": "lychee --include-fragments --no-progress .",
+    "test": "node --test \".claude/skills/**/*.test.js\"",
     "workflows:check": "actionlint"
   },
   "devDependencies": {
