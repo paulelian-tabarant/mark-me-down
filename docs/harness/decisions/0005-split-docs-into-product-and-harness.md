@@ -1,4 +1,4 @@
-# 0006. Split the docs into product and harness
+# 0005. Split the docs into product and harness
 
 > [!IMPORTANT]
 > **Proposed** · 2026-12-27
