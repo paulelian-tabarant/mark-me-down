@@ -11,11 +11,9 @@ Some tools aren't installed by npm (lychee, jactionlint), and they need the same
 
 ## Options considered
 
-| Option                                            | Same command locally and in CI | Where an agent finds it      | Verdict          |
-| ------------------------------------------------- | :----------------------------: | ---------------------------- | ---------------- |
-| Inline commands in workflows _(reconstructed)_    |               ✗                | workflow YAML                | not reproducible |
-| Makefile or task runner _(reconstructed)_         |               ✓                | one more tool                | too much for now |
-| **`package.json` scripts, CI calls only scripts** |               ✓                | `package.json`, already read | ✅ chosen        |
+| Option                                            | Same command locally and in CI | Where an agent finds it      | Verdict   |
+| ------------------------------------------------- | :----------------------------: | ---------------------------- | --------- |
+| **`package.json` scripts, CI calls only scripts** |               ✓                | `package.json`, already read | ✅ chosen |
 
 ## Decision
 

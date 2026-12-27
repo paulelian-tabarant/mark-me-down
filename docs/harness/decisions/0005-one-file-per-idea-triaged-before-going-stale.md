@@ -11,12 +11,14 @@ A first expiry on a 28-day clock ticked even when no work happened.
 
 ## Options considered
 
-| Option                                                    | Forces a read _(reconstructed)_ | Next to the docs it would change _(reconstructed)_ | Verdict                   |
-| --------------------------------------------------------- | ------------------------------- | :------------------------------------------------: | ------------------------- |
-| One list of ideas                                         | ✗                               |                         ✓                          | piles up                  |
-| Board cards or issues                                     | ✗                               |                         ✗                          | the board is planned work |
-| One file per idea, stale after a number of days           | on the calendar                 |                         ✓                          | ticks without work        |
-| **One file per idea, stale after a number of merged PRs** | with activity                   |                         ✓                          | ✅ chosen                 |
+| Option                                                    | Forces a read   | Next to the docs it would change | Verdict                   |
+| --------------------------------------------------------- | --------------- | :------------------------------: | ------------------------- |
+| One list of ideas                                         | ✗               |                ✓                 | piles up                  |
+| Board cards or issues                                     | ✗               |                ✗                 | the board is planned work |
+| One file per idea, stale after a number of days           | on the calendar |                ✓                 | ticks without work        |
+| **One file per idea, stale after a number of merged PRs** | with activity   |                ✓                 | ✅ chosen                 |
+
+The two judgement columns were set when this record was written; the rows come from the history.
 
 ## Decision
 

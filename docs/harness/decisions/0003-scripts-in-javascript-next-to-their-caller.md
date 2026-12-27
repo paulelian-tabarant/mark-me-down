@@ -15,7 +15,6 @@ Some helpers serve a single skill and mean nothing outside its procedure.
 | Option                                | Extra runtime | Where a helper is found    | Verdict                 |
 | ------------------------------------- | ------------- | -------------------------- | ----------------------- |
 | Bash, with `jq`                       | `jq`          | anywhere                   | second language         |
-| Python _(reconstructed)_              | Python        | anywhere                   | second runtime to pin   |
 | JavaScript, all in `scripts/`         | none          | `scripts/`, apart from use | skill helpers scattered |
 | **JavaScript, next to what calls it** | none          | with its caller            | ✅ chosen               |
 
