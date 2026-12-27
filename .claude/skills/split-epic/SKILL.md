@@ -7,7 +7,7 @@ description: Split an epic into stories on the board, with a title and a few lin
 
 The process and the card format: `CONTRIBUTING.md` → _Tasks_.
 Epics: `docs/epics.md`.
-Board commands: `CLAUDE.md`.
+Board commands: `update-board`.
 
 ## Steps
 
@@ -22,23 +22,7 @@ Board commands: `CLAUDE.md`.
 6. **Propose, then wait.** Show the stories as a table (title, intent) and discuss until the author agrees.
    Write to the board only after an explicit go for these cards.
    An "ok" to a draft isn't one while the author is still thinking: ask.
-7. **Write.** One draft card per story, status Todo, `Epic` field set.
+7. **Write.** One draft card per story, status Todo, `Epic` field set (`update-board`).
    The intent says why the story exists and what the author will see.
    Scope and "done when" come when the story is refined, not now.
 8. **Check.** List the board and show the author the result.
-
-## Commands
-
-Look the ids up each time: never copy them into a card or a file.
-`<board>` stands for the project number and owner given in `CLAUDE.md`.
-
-```sh
-gh project view <board> --format json | jq -r .id           # project id
-gh project field-list <board> --format json                 # Epic field id and its option ids
-gh project item-create <board> --title "…" --body "…" --format json   # → .id
-gh project item-edit --id <item id> --project-id <project id> \
-  --field-id <Epic field id> --single-select-option-id <option id>    # set Epic
-gh project item-edit --id <draft id> --body "…"             # edit the notes later
-```
-
-The draft id (`DI_…`) is `.content.id` in `gh project item-list --format json`; the item id (`PVTI_…`) is `.id`.

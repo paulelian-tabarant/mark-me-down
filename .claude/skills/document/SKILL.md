@@ -1,0 +1,26 @@
+---
+name: document
+description: Procedure for writing or editing this repo's documentation and agent context (brief, contribution guide, decision records, ideas, agent instructions, skills) without duplicating sources of truth. Use whenever you write, edit, review or restructure markdown meant for people or agents here, even for a one-line change.
+---
+
+# Document this project
+
+The rules are in `CONTRIBUTING.md` → *Documentation* and *Principles*. This skill says how to apply them, and it points to the skills for decision records and ideas.
+
+Living documentation (Cyrille Martraire, _Living Documentation_, 2019) is the reference for the principles behind them. The ones this repo applies:
+
+- **One source per fact.** A doc that copies a value goes stale; it links to the file that holds it.
+- **A rule a tool can check belongs in the tool.** A sentence that restates a check drifts from it.
+- **Say the why first.** A reader who wasn't in the conversation needs the reason before the rule.
+
+## Steps
+
+1. **Place it.** Follow the questions and the decision tree in `CONTRIBUTING.md` → _Where to record something_.
+   For code or config, try restructuring or renaming before writing anything.
+2. **Check it isn't already somewhere.** Search the repo (`rg`) for the fact or rule you're about to write.
+   If it exists, link to it or move it; never keep two copies.
+3. **Question every link you add.** Keep it only if the reader needs the target to understand or act.
+4. **Deterministic rule?** If what you're about to write could be checked by a tool (format, structure), propose a linter or CI check instead of a sentence.
+5. **Mark what isn't decided.** Your suggestions are proposals until the author confirms; open points stay open.
+6. **Decision records and ideas**: use `record-decision` and `capture-idea`.
+7. **Format** with the repo's script (`pnpm format`) before committing.

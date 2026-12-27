@@ -18,7 +18,6 @@ The squash commit takes the PR title and description, so they must be right befo
    The remote deletes the branch.
 4. **Sync.** `git switch main && git pull --ff-only`.
 5. **Prune.** `git fetch --prune`, then delete local branches whose remote is gone (`git branch -D`: squash merges look unmerged) and remove their worktrees (check they are clean first).
-6. **Board.** Move the card to Done and link it, as `CONTRIBUTING.md` → *Tasks* asks: `gh project item-edit` (see `CLAUDE.md`).
-   A draft card's notes are edited with `--id <DI_… content id> --title <title> --body <notes>`; a card that is the PR itself is already linked.
+6. **Board.** Move the card to Done and link the PR, as the card lifecycle in `start-increment` asks, with `update-board`.
 
 Report in one line per step that changed something.
