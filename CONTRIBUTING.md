@@ -3,7 +3,7 @@
 ## Principles
 
 - **Product first, then decisions, then code.**
-  What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), undecided ideas in [`docs/ideas/`](docs/ideas/).
+  What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), open product questions in its [open questions](docs/product.md#open-questions), undecided ideas in [`docs/ideas/`](docs/ideas/).
   Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
 - **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
 - **Deterministic rules are enforced by tooling**, not written down.
@@ -73,7 +73,7 @@ Otherwise, answer three questions in order:
    If not, it's personal: `~/.claude/CLAUDE.md` for all projects, `settings.local.json` for this repo on this machine.
 2. **Code or not?** For code or config, restructure or rename first.
 3. **Knowledge or methodology?** Knowledge says what's true and why; methodology says how we work, for people or for agents.
-   Either kind, while not decided yet, is an idea.
+   Not decided yet: a product question with a trigger goes in the brief's open questions; anything else is an idea.
 
 Knowledge is about the **product** or the **harness**.
 Product is the app and what it needs to exist, dependencies included.
@@ -94,6 +94,7 @@ flowchart TD
     qp -->|"what the product does"| brief["docs/product.md"]
     qp -->|"which word to use"| glossary["docs/glossary.md<br/><i>Product</i>"]
     qp -->|"what's planned, in what order"| epics["docs/epics.md"]
+    qp -->|"not decided yet, with a trigger"| brief
     qs -->|harness| glossaryb["docs/glossary.md<br/><i>Building</i>"]
     qs -->|"either: costly to reverse"| adr["docs/decisions/<br/><i>record-decision</i>"]
     qs -->|"either: not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
