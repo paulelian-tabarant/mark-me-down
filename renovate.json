@@ -3,7 +3,6 @@
   "extends": [
     "config:recommended",
     ":semanticCommits",
-    "schedule:weekly",
     ":automergeStableNonMajor"
   ],
   "minimumReleaseAge": "3 days",

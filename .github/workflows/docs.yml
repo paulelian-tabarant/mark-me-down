@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # ideas:check and decisions:check count merged PRs on main
+          fetch-depth: 0 # all history: ideas:check and decisions:check count merged PRs on main (default 1 = one commit)
       - uses: jdx/mise-action@v5
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
