@@ -32,12 +32,15 @@ Needs `gh` (authenticated).
 6. **Walk topic by topic, one comment at a time** (file order inside a topic).
    Open each topic with the shared question and a recommendation, settle it, then go through its comments: quote each with `path:line` and label, propose the change (or a one-line note for judgment calls), wait for the answer.
    A comment is never answered implicitly by its topic.
-   Record the decision (apply / apply differently / skip / leave open).
+   Right after each answer, write the decision in the **ledger**, `.claude/triage/pr-<n>.md` (untracked): one line per thread with the comment id, `path:line`, the decision (apply / apply differently / skip / leave open) and the exact change.
+   Decisions that aren't edits (follow-ups, other tasks) go in a section of their own.
+   The ledger, not the conversation, is the source for the next steps: a long walk can outgrow the context.
    No edits during the walk.
-7. **Apply** the agreed changes together, exactly as agreed.
+7. **Apply** the agreed changes from the ledger together, exactly as agreed.
    If one shouldn't be applied as written, say why and ask.
 8. **Verify.** Run the repo's `package.json` scripts (see `CONTRIBUTING.md` → _Tooling_), starting with formatting. Fix and re-run until clean.
 9. **Report**: `## PR #<n>: <title>`, then per applied comment `path:line — [label] gist. What was done.` Decisions without code changes get one line.
+   Once the author confirms it, post it as one comment on the PR (`gh pr comment <n> --body-file <file>`): the archive of what was decided and why.
 10. **Resolve, after the author confirms the report**, and never end without this step:
    `node .claude/skills/triage-pr-comments/scripts/resolve_review_threads.js <pr> <comment-id>...`
    Ids come from the gather output.
@@ -45,7 +48,8 @@ Needs `gh` (authenticated).
 
 ## Edge cases
 
-- **Never reply on GitHub**, and never resolve before confirmation: resolving is the only GitHub write.
+- **Never reply on a thread.** The only GitHub writes are the confirmed report as one PR comment, and resolving threads; both wait for the author to confirm the report.
+- **Ledger**: delete it once the threads are resolved.
 - **Outdated position** (`[outdated diff position]`): the code may still exist; check before assuming it's stale.
 - **Threaded replies**: classify the root, read replies as context, don't re-ask what's answered.
 - **No inline comments**: say so.
