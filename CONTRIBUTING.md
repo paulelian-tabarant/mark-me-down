@@ -51,7 +51,7 @@ flowchart LR
 
 ## Harness
 
-The harness, what exists because agents contribute, follows the [harness decision records](docs/harness/decisions/).
+The harness, the context and guardrails that structure how we work, follows the [harness decision records](docs/harness/decisions/).
 This guide doesn't repeat them.
 
 - **What they hold:** the choices that organise steering and guardrails, such as how checks run, where scripts live, how ideas are kept, each with its why and the options weighed.
@@ -85,7 +85,8 @@ Otherwise, answer three questions in order:
 
 Knowledge is about the **product** or the **harness**, each with its folder: `docs/product/` and `docs/harness/`.
 Product is the app and what it needs to exist, dependencies included.
-Harness is what exists because agents contribute: its steering, its guardrails and its methodology, as the [harness glossary](docs/harness/glossary.md) defines them.
+Harness is what complements the product: the context and the deterministic guardrails that structure how the repo is worked on, so the developer's attention goes where it adds the most value ([harness glossary](docs/harness/glossary.md)).
+Test: without it, software would still ship reliably.
 
 ```mermaid
 flowchart TD
