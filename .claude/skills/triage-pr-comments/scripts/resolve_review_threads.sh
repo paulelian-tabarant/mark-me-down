@@ -20,6 +20,10 @@ PR_NUMBER="$1"
 shift
 COMMENT_IDS=("$@")
 
+# gh prints hints on stderr; keeping stderr out of captured JSON stops them corrupting it.
+ERR=$(mktemp)
+trap 'rm -f "$ERR"' EXIT
+
 if ! command -v gh >/dev/null 2>&1; then
   echo "ERROR: gh CLI not found" >&2
   exit 1
@@ -47,11 +51,12 @@ THREADS_JSON=$(gh api graphql -f query='
         }
       }
     }
-  }' -f owner="$OWNER" -f repo="$REPO" -F number="$PR_NUMBER" 2>&1)
+  }' -f owner="$OWNER" -f repo="$REPO" -F number="$PR_NUMBER" 2>"$ERR")
 
 if [ $? -ne 0 ]; then
   echo "ERROR: failed to fetch review threads" >&2
   echo "$THREADS_JSON" >&2
+  cat "$ERR" >&2
   exit 1
 fi
 
@@ -80,10 +85,10 @@ for CID in "${COMMENT_IDS[@]}"; do
       resolveReviewThread(input: { threadId: $threadId }) {
         thread { isResolved }
       }
-    }' -f threadId="$THREAD_ID" 2>&1)
+    }' -f threadId="$THREAD_ID" 2>"$ERR")
 
   if [ $? -ne 0 ]; then
-    echo "comment $CID: FAILED to resolve — $RESULT"
+    echo "comment $CID: FAILED to resolve — $RESULT $(cat "$ERR")"
   else
     echo "comment $CID: resolved"
   fi

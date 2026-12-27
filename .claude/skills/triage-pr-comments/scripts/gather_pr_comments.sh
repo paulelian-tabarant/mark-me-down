@@ -14,6 +14,10 @@ set -uo pipefail
 
 REF="${1:-}"
 
+# gh prints hints on stderr; keeping stderr out of captured JSON stops them corrupting it.
+ERR=$(mktemp)
+trap 'rm -f "$ERR"' EXIT
+
 if ! command -v gh >/dev/null 2>&1; then
   echo "ERROR: gh CLI not found — required to fetch PR review comments" >&2
   exit 1
@@ -29,11 +33,10 @@ if ! gh auth status >/dev/null 2>&1; then
   exit 1
 fi
 
-# stderr stays out of PR_JSON: gh prints hints there that would corrupt the JSON.
-PR_JSON=$(gh pr view "$REF" --json number,title,url,baseRefName,headRefName 2>/dev/null)
+PR_JSON=$(gh pr view "$REF" --json number,title,url,baseRefName,headRefName 2>"$ERR")
 if [ $? -ne 0 ]; then
   echo "ERROR: could not resolve a PR for '${REF:-<current branch>}'" >&2
-  gh pr view "$REF" --json number 2>&1 >/dev/null | rg -v '^hint:' >&2
+  cat "$ERR" >&2
   exit 1
 fi
 
@@ -46,10 +49,11 @@ echo "#$NUM: $TITLE"
 echo "$URL"
 echo
 
-COMMENTS=$(gh api "repos/{owner}/{repo}/pulls/$NUM/comments" --paginate 2>&1)
+COMMENTS=$(gh api "repos/{owner}/{repo}/pulls/$NUM/comments" --paginate 2>"$ERR")
 if [ $? -ne 0 ]; then
   echo "ERROR: failed to fetch review comments" >&2
   echo "$COMMENTS" >&2
+  cat "$ERR" >&2
   exit 1
 fi
 
@@ -74,10 +78,11 @@ THREADS_JSON=$(gh api graphql -f query='
         }
       }
     }
-  }' -f owner="$OWNER" -f repo="$REPO" -F number="$NUM" 2>&1)
+  }' -f owner="$OWNER" -f repo="$REPO" -F number="$NUM" 2>"$ERR")
 if [ $? -ne 0 ]; then
   echo "ERROR: failed to fetch review thread resolution status" >&2
   echo "$THREADS_JSON" >&2
+  cat "$ERR" >&2
   exit 1
 fi
 
