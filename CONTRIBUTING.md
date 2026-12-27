@@ -3,7 +3,7 @@
 ## Principles
 
 - **Product first, then decisions, then code.**
-  What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), undecided ideas in [`docs/ideas/`](docs/ideas/).
+  What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), open product questions in its [open questions](docs/product.md#open-questions), undecided ideas in [`docs/ideas/`](docs/ideas/).
   Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
 - **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
 - **Deterministic rules are enforced by tooling**, not written down.
@@ -72,8 +72,13 @@ Otherwise, answer three questions in order:
 1. **Shared?** Would a teammate, or the author on another machine, need it to work the same way here?
    If not, it's personal: `~/.claude/CLAUDE.md` for all projects, `settings.local.json` for this repo on this machine.
 2. **Code or not?** For code or config, restructure or rename first.
-3. **Which audience?** Knowledge says what's true and why; methodology says how we work.
-   Methodology for agents is a procedure, so it's a skill.
+3. **Knowledge or methodology?** Knowledge says what's true and why; methodology says how we work, for people or for agents.
+   Not decided yet: a product question with a trigger goes in the brief's open questions; anything else is an idea.
+
+Knowledge is about the **product** or the **harness**.
+Product is the app and what it needs to exist, dependencies included.
+Harness is what exists because agents contribute: its steering (context) and its guardrails (checks), as `docs/glossary.md` defines them.
+Methodology is harness too.
 
 ```mermaid
 flowchart TD
@@ -83,14 +88,21 @@ flowchart TD
     q1 -->|yes| q1b{"Can structure or naming carry it?"}
     q1b -->|yes| rename["Restructure / rename"]
     q1b -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
-    q1 -->|no| q2{"What is it?"}
-    q2 -->|"what the product does"| brief["docs/product.md"]
-    q2 -->|"which word to use"| glossary["docs/glossary.md"]
-    q2 -->|"what's planned, in what order"| epics["docs/epics.md"]
-    q2 -->|"why it's built this way"| adr["docs/decisions/<br/><i>record-decision</i>"]
-    q2 -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
-    q2 -->|"how we work, for people"| contributing["CONTRIBUTING.md"]
-    q2 -->|"how agents act here"| claude["CLAUDE.md, or a skill for a procedure"]
+    q1 -->|no| q2{"Knowledge or methodology?"}
+    q2 -->|knowledge| qs{"Product or harness?"}
+    qs -->|product| qp{"What is it?"}
+    qp -->|"what the product does"| brief["docs/product.md"]
+    qp -->|"which word to use"| glossary["docs/glossary.md<br/><i>Product</i>"]
+    qp -->|"what's planned, in what order"| epics["docs/epics.md"]
+    qp -->|"not decided yet, with a trigger"| brief
+    qs -->|harness| glossaryb["docs/glossary.md<br/><i>Building</i>"]
+    qs -->|"either: costly to reverse"| adr["docs/decisions/<br/><i>record-decision</i>"]
+    qs -->|"either: not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
+    q2 -->|methodology| qm{"How do we work?"}
+    qm -->|"not decided yet"| ideas
+    qm -->|"for people"| contributing["CONTRIBUTING.md"]
+    qm -->|"for agents, every task"| claude["CLAUDE.md"]
+    qm -->|"for agents, a procedure"| skills[".claude/skills/"]
 ```
 
 ### How to write it

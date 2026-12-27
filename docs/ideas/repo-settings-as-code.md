@@ -1,7 +1,7 @@
 ---
 status: idea
 area: tooling
-reviewed: 2026-12-07
+reviewed: 2026-12-27
 ---
 
 # Repo settings as code

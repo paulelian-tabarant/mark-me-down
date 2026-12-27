@@ -199,6 +199,15 @@ Since selections are throwaway, nothing about an application is ever stored in t
 
 The web page and the PDFs share one visual identity (typography, colours, tone), each adapted to its format: the web page reads well on any screen, the PDF is laid out for paper.
 I write most of the styling myself, starting from a neutral structure and a few visual references, and designing as I go.
+Sites I have in mind as references, with a taste for pure, simple, organic designs:
+
+- <https://hamvocke.com/>
+- <https://hughbien.com/>
+- <https://every-layout.dev/layouts/stack/>
+- <https://knox.codes/>
+- <https://ryanstutorials.net/>
+- <https://www.alaindebotton.com/> (graphic inspiration)
+
 The author owns this identity: contributions scaffold structure only, with no imposed aesthetic, no CSS framework and no UI library.
 
 ## What the content looks like
@@ -255,7 +264,16 @@ To tackle soon:
 2. **Contact details on the web.** Should my phone number and email appear on a public page, or only on the PDFs I send?
    To settle before the web page's address is shared.
    The repo is public: anything written in `resume.md` is public, whatever the page shows.
+3. **Which references, and what to keep from them.** From each site in [Looking like me](#looking-like-me), what to take: layout, typography, colours, tone?
+   To settle when "Look like me" is split into stories.
 
 Later:
 
-3. **How content pieces relate**, e.g. skills inside experiences or on their own (see [What the content looks like](#what-the-content-looks-like)).
+4. **How content pieces relate**, e.g. skills inside experiences or on their own (see [What the content looks like](#what-the-content-looks-like)).
+5. **PDF production.** Print the web page's HTML/CSS with print styles, or use a document engine (Typst, LaTeX…)?
+   Print styles keep one visual identity; an engine gives better typography and pagination, but a second styling system.
+   To settle in a decision record before the Full PDF work starts.
+6. **Selection: a file or a query?** A selection is throwaway: a small temporary file kept out of git, or a query given when generating the PDF, which leaves no trace.
+   To settle when the Curated PDF work starts.
+7. **Skill levels, shown visually.** A recruiter should see what's sharpest and what's more basic: a radar chart, or another compact visual?
+   To settle when skills are rendered.
