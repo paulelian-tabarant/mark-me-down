@@ -1,11 +1,9 @@
-# 0008. One file per idea, triaged before going stale
+# 0004. One file per idea, triaged before going stale
 
 > [!IMPORTANT]
 > **Accepted** · 2026-12-20
 
 ## Context
-
-Subject: **harness**.
 
 Thoughts that aren't for now come up during any task, often from agents.
 Kept as a list, they piled up unread.
@@ -13,12 +11,12 @@ A first expiry on a 28-day clock ticked even when no work happened.
 
 ## Options considered
 
-| Option                                                    | Forces a read   | Next to the docs it would change | Verdict                   |
-| --------------------------------------------------------- | --------------- | :------------------------------: | ------------------------- |
-| One list of ideas                                         | ✗               |                ✓                 | piles up                  |
-| Board cards or issues                                     | ✗               |                ✗                 | the board is planned work |
-| One file per idea, stale after a number of days           | on the calendar |                ✓                 | ticks without work        |
-| **One file per idea, stale after a number of merged PRs** | with activity   |                ✓                 | ✅ chosen                 |
+| Option                                                    | Forces a read _(reconstructed)_ | Next to the docs it would change _(reconstructed)_ | Verdict                   |
+| --------------------------------------------------------- | ------------------------------- | :------------------------------------------------: | ------------------------- |
+| One list of ideas                                         | ✗                               |                         ✓                          | piles up                  |
+| Board cards or issues                                     | ✗                               |                         ✗                          | the board is planned work |
+| One file per idea, stale after a number of days           | on the calendar                 |                         ✓                          | ticks without work        |
+| **One file per idea, stale after a number of merged PRs** | with activity                   |                         ✓                          | ✅ chosen                 |
 
 ## Decision
 

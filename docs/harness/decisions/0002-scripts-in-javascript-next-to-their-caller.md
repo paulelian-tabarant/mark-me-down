@@ -1,11 +1,9 @@
-# 0006. Scripts in JavaScript, next to what calls them
+# 0002. Scripts in JavaScript, next to what calls them
 
 > [!IMPORTANT]
 > **Accepted** · 2026-12-27
 
 ## Context
-
-Subject: **harness**.
 
 Scripts run the checks and the helpers around the work: staleness of ideas and records, pruning, PR comment triage.
 The toolchain already runs on Node.
@@ -17,7 +15,7 @@ Some helpers serve a single skill and mean nothing outside its procedure.
 | Option                                | Extra runtime | Where a helper is found    | Verdict                 |
 | ------------------------------------- | ------------- | -------------------------- | ----------------------- |
 | Bash, with `jq`                       | `jq`          | anywhere                   | second language         |
-| Python                                | Python        | anywhere                   | second runtime to pin   |
+| Python _(reconstructed)_              | Python        | anywhere                   | second runtime to pin   |
 | JavaScript, all in `scripts/`         | none          | `scripts/`, apart from use | skill helpers scattered |
 | **JavaScript, next to what calls it** | none          | with its caller            | ✅ chosen               |
 

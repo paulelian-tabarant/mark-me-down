@@ -51,7 +51,7 @@ flowchart LR
 
 ## Harness
 
-The harness, what exists because agents contribute, follows the harness decision records: the [decision records](docs/decisions/) whose Context opens with `Subject: **harness**`.
+The harness, what exists because agents contribute, follows the [harness decision records](docs/harness/decisions/).
 This guide doesn't repeat them.
 
 - **What they hold:** the choices that organise steering and guardrails, such as how checks run, where scripts live, how ideas are kept, each with its why and the options weighed.
@@ -83,10 +83,9 @@ Otherwise, answer three questions in order:
 3. **Knowledge or methodology?** Knowledge says what's true and why; methodology says how we work, for people or for agents.
    Not decided yet: a product question with a trigger goes in the brief's open questions; anything else is an idea.
 
-Knowledge is about the **product** or the **harness**.
+Knowledge is about the **product** or the **harness**, each with its folder: `docs/product/` and `docs/harness/`.
 Product is the app and what it needs to exist, dependencies included.
-Harness is what exists because agents contribute: its steering (context) and its guardrails (checks), as `docs/product/glossary.md` defines them.
-Methodology is harness too.
+Harness is what exists because agents contribute: its steering, its guardrails and its methodology, as the [harness glossary](docs/harness/glossary.md) defines them.
 
 ```mermaid
 flowchart TD
@@ -97,15 +96,13 @@ flowchart TD
     q1b -->|yes| rename["Restructure / rename"]
     q1b -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
     q1 -->|no| q2{"Knowledge or methodology?"}
-    q2 -->|knowledge| qs{"Product or harness?"}
-    qs -->|product| qp{"What is it?"}
-    qp -->|"what the product does"| brief["docs/product/brief.md"]
-    qp -->|"which word to use"| glossary["docs/product/glossary.md<br/><i>Product</i>"]
-    qp -->|"what's planned, in what order"| epics["docs/product/epics.md"]
-    qp -->|"not decided yet, with a trigger"| brief
-    qs -->|harness| glossaryb["docs/product/glossary.md<br/><i>Building</i>"]
-    qs -->|"either: costly to reverse"| adr["docs/decisions/<br/><i>record-decision</i>"]
-    qs -->|"either: not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
+    q2 -->|knowledge| qk{"What is it?"}
+    qk -->|"what the product does"| brief["docs/product/brief.md"]
+    qk -->|"what's planned, in what order"| epics["docs/product/epics.md"]
+    qk -->|"a product question, with a trigger"| brief
+    qk -->|"which word to use"| glossary["glossary.md<br/><i>in docs/product/ or docs/harness/</i>"]
+    qk -->|"costly to reverse"| adr["decisions/<br/><i>in docs/product/ or docs/harness/</i><br/><i>record-decision</i>"]
+    qk -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
     q2 -->|methodology| qm{"How do we work?"}
     qm -->|"not decided yet"| ideas
     qm -->|"for people"| contributing["CONTRIBUTING.md"]

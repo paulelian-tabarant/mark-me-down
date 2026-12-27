@@ -1,11 +1,9 @@
-# 0007. A rule a tool can check lives in the tool
+# 0003. A rule a tool can check lives in the tool
 
 > [!IMPORTANT]
 > **Accepted** · 2026-12-07
 
 ## Context
-
-Subject: **harness**.
 
 The author and agents follow rules on format, structure, and what needs the author's approval.
 A rule written in prose works only if it's read and remembered.
