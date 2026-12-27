@@ -1,4 +1,4 @@
-# 0003. A rule a tool can check lives in the tool
+# 0004. A rule a tool can check lives in the tool
 
 > [!IMPORTANT]
 > **Accepted** · 2026-12-07

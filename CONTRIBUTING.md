@@ -6,7 +6,7 @@
   What the product does lives in the [brief](docs/product/brief.md), why it's built a certain way in decision records, for the [product](docs/product/decisions/) and the [harness](docs/harness/decisions/), open product questions in its [open questions](docs/product/brief.md#open-questions), undecided ideas in [`docs/ideas/`](docs/ideas/).
   Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
 - **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
-- **Deterministic rules are enforced by tooling**, not written down: [harness decision 0003](docs/harness/decisions/0003-a-rule-a-tool-can-check-lives-in-the-tool.md).
+- **Deterministic rules are enforced by tooling**, not written down: [harness decision 0004](docs/harness/decisions/0004-a-rule-a-tool-can-check-lives-in-the-tool.md).
 - **Improve as you work.** A guardrail, a piece of context or a small decision noticed during any step (building, review, refinement) is taken there, not postponed, even when the task doesn't cover it.
   Like refactoring in TDD, it's part of the work, not a task of its own, even when it mixes kinds of changes in one PR.
   It stays small: reviewable with the PR, and manageable without losing sight of the task's purpose.
@@ -22,7 +22,7 @@ flowchart LR
 - `main` is protected: every change goes through a PR and CI must pass.
 - Only the author decides to merge, after reading the PR.
   Agents draft and push; a permission prompt in `.claude/settings.json` makes the author approve any merge they run.
-  The exception is the dependency updates that Renovate merges on its own, as [product decision 0001](docs/product/decisions/0001-automate-dependency-updates-and-security.md) sets.
+  The exception is the dependency updates that Renovate merges on its own, as [harness decision 0001](docs/harness/decisions/0001-automate-dependency-updates-and-security.md) sets.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
 - The author's own extra type, `ai:`, marks changes to agent context (skills, agent instructions).
@@ -64,7 +64,7 @@ This guide doesn't repeat them.
 
 - Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
 - A new dependency or action starts at its latest stable version, checked at the source, never from memory.
-- Updates are automated by Renovate (see [product decision 0001](docs/product/decisions/0001-automate-dependency-updates-and-security.md)).
+- Updates are automated by Renovate (see [harness decision 0001](docs/harness/decisions/0001-automate-dependency-updates-and-security.md)).
 
 ## Documentation
 

@@ -1,4 +1,4 @@
-# 0002. Scripts in JavaScript, next to what calls them
+# 0003. Scripts in JavaScript, next to what calls them
 
 > [!IMPORTANT]
 > **Accepted** · 2026-12-27

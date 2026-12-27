@@ -1,4 +1,4 @@
-# 0004. One file per idea, triaged before going stale
+# 0005. One file per idea, triaged before going stale
 
 > [!IMPORTANT]
 > **Accepted** · 2026-12-20

@@ -1,4 +1,4 @@
-# 0003. TypeScript and JSX
+# 0002. TypeScript and JSX
 
 > [!IMPORTANT]
 > **Proposed** · 2026-12-21
@@ -7,7 +7,7 @@
 
 The renderer turns resume data into HTML, and it's the first substantial code in the repo.
 The author knows JSX best and finds it the most intuitive way to render dynamic data.
-The [parser/renderer decision](0002-separate-parsing-from-rendering.md) makes the data a typed object, which is worth checking across the code.
+The [parser/renderer decision](0001-separate-parsing-from-rendering.md) makes the data a typed object, which is worth checking across the code.
 
 ## Options considered
 
@@ -18,7 +18,7 @@ The [parser/renderer decision](0002-separate-parsing-from-rendering.md) makes th
 | TypeScript with tagged templates | Partly: markup not checked | ✅ Yes                           | JSX-like, written in strings |
 | MDX (Markdown with embedded JSX) | Partly                     | ❌ Needs a transform             | Mixes content and markup     |
 
-MDX is ruled out: it mixes content and markup in one file, while `resume.md` stays plain Markdown that our own parser reads ([0002](0002-separate-parsing-from-rendering.md)).
+MDX is ruled out: it mixes content and markup in one file, while `resume.md` stays plain Markdown that our own parser reads ([0001](0001-separate-parsing-from-rendering.md)).
 
 ## Decision
 

@@ -1,13 +1,13 @@
-# 0004. Vite as the build and preview engine
+# 0003. Vite as the build and preview engine
 
 > [!IMPORTANT]
 > **Proposed** · 2026-12-21
 
 ## Context
 
-The renderer is written in [TypeScript with JSX](0003-typescript-and-jsx.md), which Node can't run without a transform.
+The renderer is written in [TypeScript with JSX](0002-typescript-and-jsx.md), which Node can't run without a transform.
 The page has to be built to static HTML, and a local preview must reload when `resume.md` is saved and show its errors in the browser.
-The [parser/renderer split](0002-separate-parsing-from-rendering.md) means the content is read by our own parser, not by a tool's content layer.
+The [parser/renderer split](0001-separate-parsing-from-rendering.md) means the content is read by our own parser, not by a tool's content layer.
 
 ## Options considered
 

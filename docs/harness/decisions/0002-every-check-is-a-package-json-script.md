@@ -1,4 +1,4 @@
-# 0001. Every check is a package.json script
+# 0002. Every check is a package.json script
 
 > [!IMPORTANT]
 > **Accepted** · 2026-12-20
