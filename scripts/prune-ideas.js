@@ -2,7 +2,7 @@
 // Deleting doesn't promote: anything worth keeping must be promoted or bumped first.
 
 import { rm } from "node:fs/promises";
-import { MAX_MERGED_PRS, readIdeas } from "./ideas.js";
+import { MAX_MERGED_PRS, readIdeas } from "./lib/ideas.js";
 
 const stale = (await readIdeas()).filter((idea) => idea.stale);
 if (stale.length === 0) {

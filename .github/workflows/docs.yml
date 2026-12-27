@@ -3,16 +3,25 @@ name: Docs
 on:
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     name: Docs
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # ideas:check counts merged PRs on main
-      - uses: jdx/mise-action@v5
+          fetch-depth: 0 # all history: ideas:check and decisions:check count merged PRs on main (default 1 = one commit)
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      - run: pnpm decisions:check
       - run: pnpm ideas:check
       - run: pnpm links:check

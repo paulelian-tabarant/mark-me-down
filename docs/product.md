@@ -199,6 +199,7 @@ Since selections are throwaway, nothing about an application is ever stored in t
 
 The web page and the PDFs share one visual identity (typography, colours, tone), each adapted to its format: the web page reads well on any screen, the PDF is laid out for paper.
 I write most of the styling myself, starting from a neutral structure and a few visual references, and designing as I go.
+The author owns this identity: contributions scaffold structure only, with no imposed aesthetic, no CSS framework and no UI library.
 
 ## What the content looks like
 

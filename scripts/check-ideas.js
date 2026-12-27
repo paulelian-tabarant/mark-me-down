@@ -1,7 +1,7 @@
 // Checks docs/ideas/*.md: valid frontmatter, and no idea left untriaged for too many merged PRs.
 // Triage = keep (update `reviewed`), promote (to the brief or a decision record), or delete.
 
-import { MAX_MERGED_PRS, readIdeas } from "./ideas.js";
+import { MAX_MERGED_PRS, readIdeas } from "./lib/ideas.js";
 
 const ideas = await readIdeas();
 let failed = false;

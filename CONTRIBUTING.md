@@ -6,9 +6,12 @@
   What the product does lives in the [brief](docs/product.md), why it's built a certain way in [decision records](docs/decisions/), undecided ideas in [`docs/ideas/`](docs/ideas/).
   Implementation comes one MVP step at a time and never adds behaviour the brief doesn't describe.
 - **Start small.** Add structure, tooling or abstraction once the need is clear, not before.
-- **The author owns the visual identity.** Contributions scaffold structure only: no imposed aesthetic, no CSS framework, no UI library.
 - **Deterministic rules are enforced by tooling**, not written down.
   If a rule can be checked automatically (formatting, structure), it belongs in a linter or CI, not in this file.
+- **Improve as you work.** A guardrail, a piece of context or a small decision noticed during any step (building, review, refinement) is taken there, not postponed, even when the task doesn't cover it.
+  Like refactoring in TDD, it's part of the work, not a task of its own, even when it mixes kinds of changes in one PR.
+  It stays small: reviewable with the PR, and manageable without losing sight of the task's purpose.
+  Otherwise it becomes a story or an idea.
 
 ## Workflow
 
@@ -20,6 +23,7 @@ flowchart LR
 - `main` is protected: every change goes through a PR and CI must pass.
 - Only the author decides to merge, after reading the PR.
   Agents draft and push; a permission prompt in `.claude/settings.json` makes the author approve any merge they run.
+  The exception is the dependency updates that Renovate merges on its own, as [decision 0001](docs/decisions/0001-automate-dependency-updates-and-security.md) sets.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
 - The author's own extra type, `ai:`, marks changes to agent context (skills, agent instructions).
@@ -29,9 +33,10 @@ flowchart LR
 
 Planned work is tracked on the [project board](https://github.com/users/paulelian-tabarant/projects/2), outside the repo.
 There's no dated roadmap: without a deadline, dates would only go stale.
+The card lifecycle is in `start-increment`, and the board commands in `update-board`.
 
 Work is planned in **epics**: user-facing outcomes, each with a horizon (MVP or Later), defined in [epics](docs/epics.md).
-Only the epic being worked on is split into **stories**, and a story is detailed only right before it's picked up.
+Only the epic being worked on is split into **stories**, and a story is **refined** only right before it's picked up.
 Writing every story in full up front costs time, and most would change before anyone starts them.
 
 ```mermaid
@@ -39,25 +44,15 @@ flowchart LR
     epic["epic<br/><i>in epics, coarse</i>"] --> split["split into stories<br/><i>title and intent</i>"] --> refine["refine the next one<br/><i>purpose, scope, done when</i>"] --> build["build"] --> done(["merged"])
 ```
 
-```
-Todo ──► Ready ──► In Progress ──► Done
- │         │
- │         └─ refined: enough to pick it up from scratch
- └─ a title and a few lines of intent
-```
-
 - One draft card per story, with its `Epic` field set to an epic from [epics](docs/epics.md).
   Epics have no cards: that file is their only source.
 - A card becomes an issue only when it needs more (discussion, details).
 - A story is done when its crucial behaviour is covered by automated tests that CI runs: a failing check blocks publishing.
-  The exception is tooling scripts (helpers around the work, not the product): they are checked by hand once, as their tests would cost more upkeep than they protect.
-- Move the card when work starts, and to Done once its PR is merged, ending its notes with `**Done in:** #<PR> (<merge commit>)`.
-- A new thought goes where it fits: a story for the current epic, an open question in the brief, or [ideas](#ideas) if it fits no epic yet.
+  The exceptions are checked by hand once: the pipeline itself (CI and publishing configuration), and tooling scripts (helpers around the work, not the product), whose tests would cost more upkeep than they protect.
 
 ## Tooling
 
 - Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
-- Use the repo's scripts (`package.json`) rather than ad-hoc commands.
 - Every check is a `package.json` script, and CI only calls scripts, so anything CI checks runs the same way locally.
 - Scripts are JavaScript, the same runtime as the rest of the toolchain; shell only for one-liners in `package.json`.
 - A new dependency or action starts at its latest stable version, checked at the source, never from memory.
@@ -66,25 +61,36 @@ Todo ──► Ready ──► In Progress ──► Done
 ## Documentation
 
 Docs follow living documentation principles (Cyrille Martraire, _Living Documentation_, 2019): they stay true because they never duplicate a source of truth.
+The `document` skill applies them.
 
 ### Where to record something
 
 Prefer structure or naming.
 A comment or metadata at the source comes only when they can't carry it.
-Otherwise, pick the document that answers your question.
+Otherwise, answer three questions in order:
+
+1. **Shared?** Would a teammate, or the author on another machine, need it to work the same way here?
+   If not, it's personal: `~/.claude/CLAUDE.md` for all projects, `settings.local.json` for this repo on this machine.
+2. **Code or not?** For code or config, restructure or rename first.
+3. **Which audience?** Knowledge says what's true and why; methodology says how we work.
+   Methodology for agents is a procedure, so it's a skill.
 
 ```mermaid
 flowchart TD
-    k["Something to record"] --> q0{"About code or config?"}
-    q0 -->|yes| q1{"Can structure or naming carry it?"}
-    q1 -->|yes| rename["Restructure / rename"]
-    q1 -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
-    q0 -->|no| q2{"What is it?"}
+    k["Something to record"] --> q0{"Shared in the repo?"}
+    q0 -->|"no: personal"| personal["~/.claude/CLAUDE.md<br/><i>or settings.local.json</i>"]
+    q0 -->|yes| q1{"About code or config?"}
+    q1 -->|yes| q1b{"Can structure or naming carry it?"}
+    q1b -->|yes| rename["Restructure / rename"]
+    q1b -->|no| comment["Comment or metadata at the source<br/><i>(the exception)</i>"]
+    q1 -->|no| q2{"What is it?"}
     q2 -->|"what the product does"| brief["docs/product.md"]
     q2 -->|"which word to use"| glossary["docs/glossary.md"]
     q2 -->|"what's planned, in what order"| epics["docs/epics.md"]
-    q2 -->|"why it's built this way"| adr["docs/decisions/"]
-    q2 -->|"not decided yet"| ideas["docs/ideas/"]
+    q2 -->|"why it's built this way"| adr["docs/decisions/<br/><i>record-decision</i>"]
+    q2 -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
+    q2 -->|"how we work, for people"| contributing["CONTRIBUTING.md"]
+    q2 -->|"how agents act here"| claude["CLAUDE.md, or a skill for a procedure"]
 ```
 
 ### How to write it
@@ -94,24 +100,5 @@ flowchart TD
 - **Name categories by meaning**, not by listing their current members ("decision records", not each file or path): lists go stale as the repo changes.
 - **Written for people** who weren't in the conversation: short, the _why_ before the what, visual where it helps (tables, diagrams, examples).
 - **Open stays open.** Undecided points are marked as open questions; unconfirmed suggestions go in a `> [!TIP]` box starting with **Proposal:**.
-- **Decision records** follow the existing ones in `docs/decisions/`.
-  An accepted record is never rewritten: a new one supersedes it.
 
-### Ideas
-
-`docs/ideas/` keeps thoughts that come up during work but aren't for now, so they're not forgotten.
-Most won't survive: that's expected.
-
-```mermaid
-flowchart LR
-    new["new idea<br/>one file, reviewed: today"] --> wait["… too many merged PRs …"] --> triage{"triage"}
-    triage -->|keep| new
-    triage -->|promote| dest["brief or decision record<br/>(idea file deleted)"]
-    triage -->|"nobody defends it"| gone(["delete"])
-```
-
-- One file per idea, with `status`, `area` and `reviewed` in its frontmatter.
-- CI fails while an idea goes untriaged for too many merged PRs, so triage happens as part of whichever PR is open.
-  Valid values and the limit live in `scripts/ideas.js`.
-- `pnpm ideas:prune` deletes every idea over the limit, by hand only.
-  Deleting doesn't promote: promote or keep what's worth it first.
+Decision records and ideas have their own rules, in the `record-decision` and `capture-idea` skills.
