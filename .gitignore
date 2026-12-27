@@ -6,5 +6,8 @@ node_modules/
 # Personal agent settings
 .claude/settings.local.json
 
+# Working state of a PR comments triage
+.claude/triage/
+
 # JetBrains
 .idea/
