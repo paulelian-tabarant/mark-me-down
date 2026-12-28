@@ -32,15 +32,15 @@ The author's attention goes to what needs a judgment: the obvious is proposed in
 8. **Apply** the ledger's changes together, exactly as agreed. If one shouldn't be applied as written, say why and ask.
    Then run the repo's checks (`CONTRIBUTING.md` → _Tooling_) until clean.
 9. **Report**: `## PR #<n>: <title>`, then per applied comment `path:line — [label] gist. What was done.` Decisions without code changes get one line.
-   Once the author confirms it, post it as one comment on the PR (`gh pr comment <n> --body-file <file>`): the archive of what was decided and why.
-10. **Resolve, after the author confirms the report**:
+   Post it as one comment on the PR (`gh pr comment <n> --body-file <file>`), without waiting for confirmation: the archive of what was decided and why.
+10. **Resolve** the threads, also without waiting:
     `node .claude/skills/triage-pr-comments/scripts/resolve_review_threads.js <pr> <comment-id>...`
-    Ids come from the gather output. Leave open whatever the author wants kept open.
+    Ids come from the gather output. Leave open whatever the author asked to keep open during the triage.
     Then delete the ledger.
 
 ## Edge cases
 
-- **Never reply on GitHub** and never resolve before confirmation: resolving is the only GitHub write.
+- **Never reply to a thread on GitHub.** The report comment and resolving the threads are the only GitHub writes, done once the changes are applied and the checks pass.
 - **Outdated position** (`[outdated diff position]`): the code may still exist; check before assuming it's stale.
 - **Threaded replies**: classify the root, read replies as context, don't re-ask what's answered.
 - **No inline comments**: say so.
