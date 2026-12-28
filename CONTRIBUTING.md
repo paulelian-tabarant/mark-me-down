@@ -84,7 +84,7 @@ Otherwise, answer three questions in order:
    If not, it's personal: `~/.claude/CLAUDE.md` for all projects, `settings.local.json` for this repo on this machine.
 2. **Code or not?** For code or config, restructure or rename first.
 3. **Knowledge or methodology?** Knowledge says what's true and why; methodology says how we work, for people or for agents.
-   Not decided yet: a product question with a trigger goes in the brief's open questions; anything else is an idea.
+   Not decided yet: a product question with a trigger goes in the brief's open questions, or on the card of the story that settles it; anything else is an idea.
 
 Knowledge is about the **product** or the **harness**, each with its folder: `docs/product/` and `docs/harness/`.
 Product is the app and what it needs to exist, dependencies included.
@@ -104,6 +104,7 @@ flowchart TD
     qk -->|"what the product does"| brief["docs/product/brief.md"]
     qk -->|"what's planned, in what order"| epics["docs/product/epics.md"]
     qk -->|"a product question, with a trigger"| brief
+    qk -->|"a product question, a story settles"| card["story card<br/><i>Open: …</i>"]
     qk -->|"which word to use"| glossary["glossary.md<br/><i>in docs/product/ or docs/harness/</i>"]
     qk -->|"worth a record"| adr["decisions/<br/><i>in docs/product/ or docs/harness/</i><br/><i>record-decision</i>"]
     qk -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
