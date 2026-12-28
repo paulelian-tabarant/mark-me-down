@@ -34,3 +34,4 @@ Which tool does the transform is not decided here: it's a plan-time choice.
 - ✅ JSX is the language the author writes best.
 - ⚠️ A transform and a type check are added to the tooling, two dependencies to keep current.
 - ⚠️ JSX is not runnable as is, so every script that renders needs the transform first.
+- ⚠️ Only erasable syntax is allowed (`erasableSyntaxOnly`): no `enum` or namespace, since Node deletes types and can't compile them.

@@ -4,7 +4,7 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { mergedPrsSince, mergeDatesOnMain } from "./main-history.js";
+import { mergeDatesOnMain, mergedPrsSince } from "./main-history.js";
 
 export const IDEAS_DIR = "docs/ideas";
 export const MAX_MERGED_PRS = 10;
@@ -38,7 +38,7 @@ function problemsOf(frontmatter) {
     }
   }
   const reviewed = frontmatter.reviewed ?? "";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(reviewed) || isNaN(new Date(reviewed))) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(reviewed) || Number.isNaN(new Date(reviewed).getTime())) {
     problems.push("reviewed must be a date (YYYY-MM-DD)");
   }
   return problems;
@@ -53,9 +53,7 @@ export async function readIdeas() {
       const text = await readFile(path, "utf8");
       const frontmatter = frontmatterOf(text);
       const problems = problemsOf(frontmatter);
-      const mergedPrsSinceReviewed = problems.length
-        ? null
-        : mergedPrsSince(mergeDates, frontmatter.reviewed);
+      const mergedPrsSinceReviewed = problems.length ? null : mergedPrsSince(mergeDates, frontmatter.reviewed);
       return {
         path,
         title: titleOf(text),
