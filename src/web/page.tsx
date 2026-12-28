@@ -1,6 +1,8 @@
 import type { Resume } from "#resume";
 
-export function Page({ resume }: { resume: Resume }) {
+type PageProps = { resume: Resume };
+
+export function Page({ resume }: PageProps) {
   return (
     <html lang="en">
       <head>

@@ -73,6 +73,10 @@ What can be checked by a tool is in its config, the layout and the test approach
   Setup and plumbing stay inside the steps.
 - **A fixture shows only what the behaviour needs.** It takes a partial object and fills in the rest, so no test depends on a field it doesn't care about.
   A test asserts only on the values it set, never on a default.
+- **Cases that share their steps and differ only by data are one `test.for`** with named rows; otherwise, one test each.
+- **Types are declared by name**, not inline in a signature.
+- **Functions start with a verb** about what they do.
+  The exception is a fixture, a test object with no side effect (no file read, no network call), named `a…` (`aResumeMd`).
 - **No snapshots.** They record an output instead of stating a behaviour.
 
 ## Tooling

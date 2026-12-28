@@ -29,6 +29,25 @@ flowchart LR
     renderer -->|"build script"| html(["Static HTML"])
 ```
 
+The static build runs in Node, which reads our `.ts` files by deleting their types.
+Vite compiles only the renderer, because of its JSX, once per build.
+
+```mermaid
+flowchart LR
+    subgraph node["Node runs the .ts as is"]
+        md["resume.md"] --> parse["parseResume"] --> data["Resume<br/><i>typed data</i>"]
+        write["writeFile"]
+    end
+
+    subgraph vite["Vite compiles, once per build"]
+        src["web/render-page.tsx<br/><i>JSX, React</i>"] --> bundle["renderer bundle<br/><i>plain JS, temp folder</i>"]
+    end
+
+    data --> render["renderPage(resume)<br/><i>renderToStaticMarkup</i>"]
+    bundle --> render
+    render --> write --> html(["dist/index.html"])
+```
+
 ## Consequences
 
 - ✅ No dev server, watcher or reload to write and maintain.
