@@ -1,12 +1,17 @@
 ---
 name: record-decision
-description: Write a decision record in docs/product/decisions/ or docs/harness/decisions/ and follow its lifecycle, from Proposed to Accepted or Superseded. Use when a costly-to-reverse choice is taken, or when a record is proposed, accepted or superseded.
+description: Write a decision record in docs/product/decisions/ or docs/harness/decisions/ and follow its lifecycle, from Proposed to Accepted or Superseded. Use when a choice is taken that is costly to reverse or shapes later choices, and is worth explaining, or when a record is proposed, accepted or superseded.
 ---
 
 # Record a decision
 
-What goes where: `CONTRIBUTING.md` → _Where to record something_. Writing rules: `document`.
-A decision is costly to reverse and worth explaining. A cheap choice goes in the plan, not here.
+What goes where: `CONTRIBUTING.md` → _Where to record something_. Writing rules: `update-docs`.
+A decision gets a record when both hold:
+
+1. **It matters beyond its own code:** it's costly to reverse, or it shapes later choices (structure, dependencies, interfaces).
+2. **It's worth explaining:** real alternatives were weighed and the code can't show why.
+
+Otherwise the why goes in the PR description or the plan, not here.
 
 ## Steps
 

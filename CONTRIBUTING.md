@@ -60,8 +60,8 @@ This guide doesn't repeat them.
 - **What they hold:** the choices that organise steering and guardrails, such as how checks run, where scripts live, how ideas are kept, each with its why and the options weighed.
 - **What they're for:** one source for these rules.
   Read them before changing a check, a script, a skill or how ideas are kept.
-- **What goes in:** a harness choice costly to reverse, written with `record-decision` in the PR that takes it.
-  A cheap one stays in its PR.
+- **What goes in:** a harness choice that passes the [`record-decision`](.claude/skills/record-decision/SKILL.md) test, written with it in the PR that takes it.
+  Any other stays in its PR.
 
 ## Tooling
 
@@ -72,7 +72,7 @@ This guide doesn't repeat them.
 ## Documentation
 
 Docs follow living documentation principles (Cyrille Martraire, _Living Documentation_, 2019): they stay true because they never duplicate a source of truth.
-The `document` skill applies them.
+The `update-docs` skill applies them.
 
 ### Where to record something
 
@@ -105,7 +105,7 @@ flowchart TD
     qk -->|"what's planned, in what order"| epics["docs/product/epics.md"]
     qk -->|"a product question, with a trigger"| brief
     qk -->|"which word to use"| glossary["glossary.md<br/><i>in docs/product/ or docs/harness/</i>"]
-    qk -->|"costly to reverse"| adr["decisions/<br/><i>in docs/product/ or docs/harness/</i><br/><i>record-decision</i>"]
+    qk -->|"worth a record"| adr["decisions/<br/><i>in docs/product/ or docs/harness/</i><br/><i>record-decision</i>"]
     qk -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
     q2 -->|methodology| qm{"How do we work?"}
     qm -->|"not decided yet"| ideas

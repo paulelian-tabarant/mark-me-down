@@ -1,5 +1,5 @@
 ---
-name: document
+name: update-docs
 description: Procedure for writing or editing this repo's documentation and agent context (brief, contribution guide, decision records, ideas, agent instructions, skills) without duplicating sources of truth. Use whenever you write, edit, review or restructure markdown meant for people or agents here, even for a one-line change.
 ---
 
