@@ -24,13 +24,7 @@ MDX is ruled out: it mixes content and markup in one file, while `resume.md` sta
 
 TypeScript, with JSX for the renderer: `.tsx` files, type-checked like the rest.
 
-Checked on the pinned Node (26.14.0):
-
-| File   | Runs directly                          |
-| ------ | -------------------------------------- |
-| `.ts`  | ✅ Types are stripped on the fly       |
-| `.tsx` | ❌ Syntax error: JSX isn't transformed |
-
+Node runs `.ts` files directly, stripping the types on the fly, but doesn't transform the JSX in `.tsx` files.
 So JSX needs one transform step, and TypeScript needs `tsc --noEmit` as a check.
 Which tool does the transform is not decided here: it's a plan-time choice.
 

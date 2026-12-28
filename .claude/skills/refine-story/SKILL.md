@@ -26,7 +26,7 @@ Splitting an epic into stories comes before, see `split-epic`; picking the story
    | Kind                                | Goes to                                                                         |
    | ----------------------------------- | ------------------------------------------------------------------------------- |
    | What the product does               | A scenario on the card                                                          |
-   | Costly to reverse, and the _why_    | A decision record, `record-decision`                                            |
+   | Passes the `record-decision` test   | A decision record, `record-decision`                                            |
    | Cheap to change, the _how_          | The plan, made in plan mode when the story is picked up; not kept in the repo   |
    | A wider question, no story yet      | An open question in the brief, or an idea (`capture-idea`)                      |
 

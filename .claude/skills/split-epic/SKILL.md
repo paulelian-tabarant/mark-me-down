@@ -13,7 +13,7 @@ Board commands: `update-board`.
 
 1. **Read.** The epic's outcome in `docs/product/epics.md`, the brief, the related ideas in `docs/ideas/`, and the cards already on the board for this epic.
 2. **Settle what's due.** The brief's open questions whose trigger is this epic (`docs/product/brief.md` → _Open questions_): each becomes a decision record, a story, or a change to the brief.
-   Ask the author before settling one.
+   A question a story will settle moves to that story's card as `Open: …` and leaves the brief. Ask the author before settling one.
 3. **Name the results.** Break the outcome sentence into results the author can see or try.
 4. **Cut.** One story per visible result, not per technical detail: fold small ones together.
    A big story is fine if the author accepts it.
