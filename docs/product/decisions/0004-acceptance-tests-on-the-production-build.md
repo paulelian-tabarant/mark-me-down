@@ -11,13 +11,13 @@ The tests should survive a change of parser or JSX library, and stay close to wh
 
 ## Options considered
 
-| Option                                  | Close to what's published | Survives a parser or renderer change | CI cost                  | Verdict                                  |
-| --------------------------------------- | ------------------------- | ------------------------------------ | ------------------------ | ---------------------------------------- |
-| Unit tests on parser and renderer       | ❌ Parts, not the chain   | ❌ Tied to their interfaces          | None                     | for TDD inside a step, not for scenarios |
-| **Build, then query the HTML as a DOM** | ✅ The published files    | ✅ Only the output counts            | A build, about a second  | ✅ chosen                                |
-| Same, with a text search on the HTML    | ✅                        | ✅                                   | None                     | passes on a `<title>` or a comment       |
-| Browser tests (Playwright)              | ✅✅ Real rendering       | ✅                                   | Browser download, server | nothing needs a browser yet              |
-| Test the dev server build               | ❌ Differs from `build`   | ✅                                   | None                     | tests what isn't published               |
+| Option                                  | Close to what's published | Survives a parser or renderer change | CI cost                  | Verdict                                                                    |
+| --------------------------------------- | ------------------------- | ------------------------------------ | ------------------------ | -------------------------------------------------------------------------- |
+| Unit tests on parser and renderer       | ❌ Parts, not the chain   | ❌ Tied to their interfaces          | None                     | only when the acceptance setup gets painful for a behaviour worth guarding |
+| **Build, then query the HTML as a DOM** | ✅ The published files    | ✅ Only the output counts            | A build, about a second  | ✅ chosen                                                                  |
+| Same, with a text search on the HTML    | ✅                        | ✅                                   | None                     | passes on a `<title>` or a comment                                         |
+| Browser tests (Playwright)              | ✅✅ Real rendering       | ✅                                   | Browser download, server | nothing needs a browser yet                                                |
+| Test the dev server build               | ❌ Differs from `build`   | ✅                                   | None                     | tests what isn't published                                                 |
 
 ## Decision
 
@@ -33,10 +33,9 @@ flowchart LR
 The tests stay as close to production as possible, unless that makes them cumbersome.
 The build therefore takes the path of its `resume.md` and of its output folder, so a test controls both.
 
-A test reads like its scenario: Given / When / Then, named in the words of the story's card.
-Each step is a function named after the product's behaviour, shared between tests when they need the same one.
-How the step is done (the temporary folder, the build call, the DOM) stays inside it.
-A step that builds test data takes a partial object and fills in the rest, so no test depends on a field it doesn't care about.
+These acceptance tests are the only kind by default.
+A unit test comes only when the acceptance setup gets painful for a behaviour worth guarding against regressions.
+How a test is written is in [CONTRIBUTING](../../../CONTRIBUTING.md#writing-code-and-tests).
 
 ## Consequences
 
@@ -45,6 +44,7 @@ A step that builds test data takes a partial object and fills in the rest, so no
 - ✅ No browser in CI.
 - ✅ A change in how a step is done is made in one place, not in every test.
 - ⚠️ A build per test run: seconds, not milliseconds.
+- ⚠️ A failure points at the whole chain, not at one unit: finding the cause takes a step more.
 - ⚠️ Nothing runs the link between a card's scenario and its test: the names are the only one, so they are kept aligned by hand.
 - ⚠️ A DOM implementation without layout: "shown" means "in the rendered text", not "visible on screen".
 - ⚠️ The build entry point has to take its input and output paths.

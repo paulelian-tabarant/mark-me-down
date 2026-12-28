@@ -43,7 +43,7 @@ Splitting an epic into stories comes before, see `split-epic`; picking the story
    | A wider question, no story yet      | An open question in the brief, or an idea (`capture-idea`)                      |
 
 5. **Decisions.** A leaning or an "ok" isn't a decision: ask whether it's decided, then ask for approval before writing the record.
-   Write it with `record-decision`, status **Proposed** right after the approval, on a docs branch.
+   Write it with `record-decision`, status **Proposed** right after the approval, where `record-decision` says.
    Promote the ideas it replaces and delete them.
    The story's PR accepts the record, adjusted if building changed it; an accepted record is never rewritten.
 6. **Leave open what's open.** A decision not taken goes on the card as `Open: …`, never settled silently.

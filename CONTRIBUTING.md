@@ -63,6 +63,18 @@ This guide doesn't repeat them.
 - **What goes in:** a harness choice that passes the [`record-decision`](.claude/skills/record-decision/SKILL.md) test, written with it in the PR that takes it.
   Any other stays in its PR.
 
+## Writing code and tests
+
+The first code and tests set the model that every later one copies, so they get the most care.
+What can be checked by a tool is in its config, the layout and the test approach are in decision records ([0007](docs/product/decisions/0007-source-layout-in-layers.md), [0004](docs/product/decisions/0004-acceptance-tests-on-the-production-build.md)): this section holds the conventions that are neither.
+
+- **A test reads from level 0.** Someone who opens it understands the behaviour without opening another file: Given / When / Then, named in the words of the story's card.
+- **Steps hide how, and say what.** A step is a function named after the product's behaviour, shared by the tests that need it.
+  Setup and plumbing stay inside the steps.
+- **A fixture shows only what the behaviour needs.** It takes a partial object and fills in the rest, so no test depends on a field it doesn't care about.
+  A test asserts only on the values it set, never on a default.
+- **No snapshots.** They record an output instead of stating a behaviour.
+
 ## Tooling
 
 - Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
