@@ -33,7 +33,7 @@ flowchart LR
 
 - ✅ No dev server, watcher or reload to write and maintain.
 - ✅ Nothing in Vite competes with the parser or the renderer.
+- ✅ Format errors are shown by our own page, so the preview needs nothing from Vite for them.
 - ⚠️ A bundler in the chain, with its own config and upgrades.
 - ⚠️ A small plugin is needed so saving `resume.md` reloads the page.
-- ⚠️ How format errors reach the browser is not verified yet: to check before this record is accepted.
 - ⚠️ The JSX library that renders to HTML (React or Preact) is not decided here: it's a plan-time choice.
