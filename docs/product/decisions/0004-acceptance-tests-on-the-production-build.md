@@ -33,12 +33,19 @@ flowchart LR
 The tests stay as close to production as possible, unless that makes them cumbersome.
 The build therefore takes the path of its `resume.md` and of its output folder, so a test controls both.
 
+A test reads like its scenario: Given / When / Then, named in the words of the story's card.
+Each step is a function named after the product's behaviour, shared between tests when they need the same one.
+How the step is done (the temporary folder, the build call, the DOM) stays inside it.
+A step that builds test data takes a partial object and fills in the rest, so no test depends on a field it doesn't care about.
+
 ## Consequences
 
 - ✅ A test fails only when the published page changes, not when the parser or the JSX library does.
 - ✅ The tests check the files that get published, so they guard publication.
 - ✅ No browser in CI.
+- ✅ A change in how a step is done is made in one place, not in every test.
 - ⚠️ A build per test run: seconds, not milliseconds.
+- ⚠️ Nothing runs the link between a card's scenario and its test: the names are the only one, so they are kept aligned by hand.
 - ⚠️ A DOM implementation without layout: "shown" means "in the rendered text", not "visible on screen".
 - ⚠️ The build entry point has to take its input and output paths.
 - ⚠️ The DOM library (happy-dom or jsdom) and the way the test calls the build are plan-time choices.
