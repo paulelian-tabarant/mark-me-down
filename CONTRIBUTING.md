@@ -118,6 +118,8 @@ flowchart TD
 
 - **One source per fact.** Link to the file that holds a value instead of copying it.
   Link only when the reader needs it: every cross-reference is something to keep in sync.
+- **Generate what the code can state.** A doc a tool derives from the code stays in sync without upkeep, where a hand-written one has its own lifecycle.
+  Prefer it when such a tool exists; hand-written docs keep what code can't say, the _why_.
 - **Name categories by meaning**, not by listing their current members ("decision records", not each file or path): lists go stale as the repo changes.
 - **Written for people** who weren't in the conversation: short, the _why_ before the what, visual where it helps (tables, diagrams, examples).
 - **Open stays open.** Undecided points are marked as open questions; unconfirmed suggestions go in a `> [!TIP]` box starting with **Proposal:**.
