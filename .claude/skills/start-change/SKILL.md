@@ -27,9 +27,11 @@ Todo ──► Ready ──► In Progress ──► Done
 2. **Context.** Read what the change touches: the epic if there is a card, the glossary for the words to use, and decision records.
 3. **Ideas.** List `docs/ideas/` (title, area) and show the author the ones related to the change.
    For each, the author decides: bump `reviewed`, promote, delete, or ignore (`capture-idea`).
-   Triage is part of this work's PR.
+   Triage is part of this change's PR.
 4. **Where.** Ask the author: a worktree (isolated, parallel sessions) or a plain branch.
    Name the branch after the change type (`docs/…`, `feat/…`, see `CONTRIBUTING.md` → _Workflow_).
+   Keep the change single-purpose.
+   A small harness or docs improvement noticed on the way may ride along, as `CONTRIBUTING.md` → _Principles_ allows; anything bigger is its own change.
    In a new worktree, run `pnpm install`.
 5. **Propose.** Draft and label your suggestions as proposals; stop for the author's decision before changing the repo or the board.
 6. **Ship.** Open a draft PR with the first pushed commit, push each finished change right away, and say when it's ready for review.
