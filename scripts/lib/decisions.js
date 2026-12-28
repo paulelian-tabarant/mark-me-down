@@ -5,7 +5,7 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { mergedPrsSince, mergeDatesOnMain } from "./main-history.js";
+import { mergeDatesOnMain, mergedPrsSince } from "./main-history.js";
 
 export const DECISIONS_DIRS = ["docs/product/decisions", "docs/harness/decisions"];
 export const MAX_MERGED_PRS = 10;

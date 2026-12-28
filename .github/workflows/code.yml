@@ -1,0 +1,27 @@
+name: Code
+
+on:
+  pull_request:
+  workflow_call: # Pages runs these checks before publishing
+
+permissions:
+  contents: read
+
+concurrency:
+  # Its own prefix: when called, github.workflow is the caller's name, and a shared group would deadlock.
+  group: code-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Code
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
