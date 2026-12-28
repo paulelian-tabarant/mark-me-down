@@ -1,9 +1,9 @@
 ---
-name: start-work
-description: Start a piece of work, from a board card (a story or task) or without one, up to its first pushed commit. Use when asked to pick up, start or work on a card, a story or any task.
+name: start-change
+description: Start a change, from a board card (a story or task) or without one, up to its first pushed commit. Use when asked to pick up, start or work on a card, a story or any task.
 ---
 
-# Start work
+# Start a change
 
 The board: `update-board`. The process: `CONTRIBUTING.md` → _Tasks_.
 
