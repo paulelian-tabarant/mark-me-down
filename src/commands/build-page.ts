@@ -32,7 +32,7 @@ async function buildRenderer(): Promise<PageRenderer> {
       logLevel: "warn",
       // Bundles its dependencies, so it runs from a folder outside node_modules' reach.
       ssr: { noExternal: true },
-      build: { ssr: "src/web/render-page.tsx", outDir: rendererDir, emptyOutDir: false },
+      build: { ssr: "src/renderer/render-page.tsx", outDir: rendererDir, emptyOutDir: false },
     });
 
     const renderer = await import(pathToFileURL(join(rendererDir, "render-page.js")).href);
@@ -46,7 +46,7 @@ function findRepoRoot(): string {
   const packageJson = findPackageJSON(".", import.meta.url);
 
   if (!packageJson) {
-    throw new Error("No package.json found above src/build/build-page.ts.");
+    throw new Error("No package.json found above src/commands/build-page.ts.");
   }
 
   return dirname(packageJson);

@@ -1,3 +1,3 @@
-import { buildPage } from "#build/build-page";
+import { buildPage } from "#commands/build-page";
 
 await buildPage({ resumePath: "resume.md", outDir: "dist" });

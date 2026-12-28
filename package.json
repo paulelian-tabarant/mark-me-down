@@ -5,11 +5,11 @@
   "imports": {
     "#resume": "./src/resume.ts",
     "#parser/*": "./src/parser/*.ts",
-    "#build/*": "./src/build/*.ts",
+    "#commands/*": "./src/commands/*.ts",
     "#support/*": "./tests/support/*.ts"
   },
   "scripts": {
-    "build": "node src/build/main.ts",
+    "build": "node src/commands/main.ts",
     "lint": "biome check",
     "typecheck": "tsc",
     "test": "vitest run",

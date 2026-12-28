@@ -5,7 +5,7 @@
   "formatter": { "indentStyle": "space", "lineWidth": 120 },
   "overrides": [
     {
-      "includes": ["src/web/**"],
+      "includes": ["src/renderer/**"],
       "linter": {
         "rules": {
           "style": {
@@ -15,7 +15,7 @@
                 "patterns": [
                   {
                     "group": ["#parser/*", "**/parser/**"],
-                    "message": "web/ never reads parser/: the renderer only sees typed data (docs/product/decisions/0001 and 0007)."
+                    "message": "renderer/ never reads parser/: the renderer only sees typed data (docs/product/decisions/0001 and 0007)."
                   }
                 ]
               }

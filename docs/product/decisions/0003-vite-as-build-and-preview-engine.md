@@ -40,7 +40,7 @@ flowchart LR
     end
 
     subgraph vite["Vite compiles, once per build"]
-        src["web/render-page.tsx<br/><i>JSX, React</i>"] --> bundle["renderer bundle<br/><i>plain JS, temp folder</i>"]
+        src["renderer/render-page.tsx<br/><i>JSX, React</i>"] --> bundle["renderer bundle<br/><i>plain JS, temp folder</i>"]
     end
 
     data --> render["renderPage(resume)<br/><i>renderToStaticMarkup</i>"]

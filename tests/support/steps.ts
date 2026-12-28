@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { within } from "@testing-library/dom";
 import { Window } from "happy-dom";
 import { onTestFinished } from "vitest";
-import { buildPage } from "#build/build-page";
+import { buildPage } from "#commands/build-page";
 
 // A temporary folder, removed when the test finishes.
 export async function createTempFolder(): Promise<string> {
