@@ -14,7 +14,7 @@ Prettier and textlint already check the markdown.
 | Option                              | Tools and configs for code | Format | Architecture boundaries              | Verdict                                             |
 | ----------------------------------- | :------------------------: | :----: | ------------------------------------ | --------------------------------------------------- |
 | tsc only, Prettier for format       |             2              |   ✓    | ✗                                    | no lint                                             |
-| ESLint, typescript-eslint, Prettier |             3              |   ✓    | Through a plugin                     | the widest rule ecosystem, the most to keep in sync |
+| ESLint, typescript-eslint, Prettier |             3              |   ✓    | Rules per folder, or a plugin        | the widest rule ecosystem, the most to keep in sync |
 | **Biome**                           |           **1**            |   ✓    | Rules per folder that forbid imports | ✅ chosen                                           |
 
 Biome's boundary rules match the import text, not the file it resolves to: a relative path can slip past them.

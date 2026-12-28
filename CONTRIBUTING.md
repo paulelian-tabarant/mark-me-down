@@ -70,7 +70,7 @@ What can be checked by a tool is in its config, the layout and the test approach
 
 - **A test reads from level 0.** Someone who opens it understands the behaviour without opening another file: Given / When / Then, named in the words of the story's card.
 - **Steps hide how, and say what.** A step is a function named after the product's behaviour, shared by the tests that need it.
-  The temporary folder, the build call and the DOM stay inside the steps.
+  Setup and plumbing stay inside the steps.
 - **A fixture shows only what the behaviour needs.** It takes a partial object and fills in the rest, so no test depends on a field it doesn't care about.
   A test asserts only on the values it set, never on a default.
 - **No snapshots.** They record an output instead of stating a behaviour.
