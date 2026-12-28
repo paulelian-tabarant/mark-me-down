@@ -24,8 +24,8 @@ Todo ──► Ready ──► In Progress ──► Done
 1. **Card, if there is one.** Find it on the board (`update-board`), move it to In Progress, read its notes.
    A story still in Todo isn't refined: refine it with the author first, see `refine-story`.
    Work without a card skips this step and the card lifecycle above.
-2. **Context.** Read what the work touches: the epic if there is a card, the glossary for the words to use, and decision records.
-3. **Ideas.** List `docs/ideas/` (title, area) and show the author the ones related to the work.
+2. **Context.** Read what the change touches: the epic if there is a card, the glossary for the words to use, and decision records.
+3. **Ideas.** List `docs/ideas/` (title, area) and show the author the ones related to the change.
    For each, the author decides: bump `reviewed`, promote, delete, or ignore (`capture-idea`).
    Triage is part of this work's PR.
 4. **Where.** Ask the author: a worktree (isolated, parallel sessions) or a plain branch.
