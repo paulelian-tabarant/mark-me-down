@@ -1,7 +1,7 @@
 ---
 status: idea
 area: tooling
-reviewed: 2026-12-28
+reviewed: 2027-01-02
 ---
 
 # Executable specs and test reports
