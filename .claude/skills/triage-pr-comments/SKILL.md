@@ -39,7 +39,7 @@ The author's attention goes to what needs a judgment: the obvious is proposed in
    The ledger, not the conversation, is the source for the next steps: a long triage can outgrow the context.
 8. **Apply** the ledger's changes together, exactly as agreed.
    If one shouldn't be applied as written, say why and ask.
-   Then run the repo's checks (`CONTRIBUTING.md` → _Tooling_) until clean.
+   Then run the repo's checks ([`CONTRIBUTING.md` → _Tooling_](../../../CONTRIBUTING.md#tooling)) until clean.
 9. **Report**: `## PR #<n>: <title>`, then per applied comment `path:line — [label] gist. What was done.` Decisions without code changes get one line.
    Post it as one comment on the PR (`gh pr comment <n> --body-file <file>`), without waiting for confirmation: the archive of what was decided and why.
 10. **Resolve** the threads, also without waiting:
