@@ -4,9 +4,9 @@
 // on its own schedule would age ideas and records with no work done.
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 
-const MAIN = "origin/main";
+const MAIN_BRANCH = "main";
+const MAIN = `origin/${MAIN_BRANCH}`;
 const BOT = "renovate[bot]";
 
 function git(...args) {
@@ -25,17 +25,14 @@ export function mergeDatesOnMain() {
     .map(([date]) => date);
 }
 
-// In CI, whether the pull request being checked is Renovate's: the event payload says who opened it.
-function isRenovatePr() {
-  const path = process.env.GITHUB_EVENT_PATH;
-  if (!path) return false;
-  return JSON.parse(readFileSync(path, "utf8")).pull_request?.user?.login === BOT;
-}
+let ownMerge; // read once, on the first call
 
-// Merged PRs after `day`, as the limit counts them. On a pull request in CI, the PR's own merge
-// counts too (unless Renovate opened it): it isn't on main yet, and it's the one that would cross the
-// limit. Otherwise the check stays green until main moves, and nothing runs when the PR merges.
+// Merged PRs after `day`, as the limit counts them. On any branch but main, the branch's own merge
+// counts too: it isn't on main yet, and it's the one that would cross the limit. Otherwise the check
+// stays green until main moves, and nothing runs when the PR merges.
+// CI checks out a pull request detached, on no branch, so its merge counts there as well.
+// Renovate's PRs don't run these checks (`.github/workflows/docs.yml`): their merges don't age anything.
 export function mergedPrsSince(mergeDates, day) {
-  const ownMerge = process.env.GITHUB_EVENT_NAME === "pull_request" && !isRenovatePr() ? 1 : 0;
+  ownMerge ??= git("branch", "--show-current") === MAIN_BRANCH ? 0 : 1;
   return mergeDates.filter((date) => date > day).length + ownMerge;
 }
