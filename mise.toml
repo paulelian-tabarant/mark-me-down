@@ -1,6 +1,8 @@
 [tools]
 # `workflows:check` runs arbitre with `--shellcheck=` (disabled): our workflow steps are one-line `pnpm` scripts, nothing for shellcheck to read.
 arbitre = "3.2.0"
-lychee = "0.25.0"
+# lychee stays on 0.24.2: 0.25.0 ships no macOS arm64 build (https://github.com/lycheeverse/lychee/issues/2389).
+# Merge Renovate's update once it does, and delete this comment.
+lychee = "0.24.2"
 node = "26.15.1"
 pnpm = "12.31.0"
