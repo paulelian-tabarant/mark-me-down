@@ -1,7 +1,7 @@
 # 0008. Source layout in layers, with entry points in `cli/`
 
 > [!IMPORTANT]
-> **Proposed** · 2027-01-02
+> **Accepted** · 2027-01-02
 
 ## Context
 
