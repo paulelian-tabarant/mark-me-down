@@ -23,9 +23,11 @@ The ones this repo applies:
    If it exists, link to it or move it; never keep two copies.
    Anything that changes faster than the doc is a copy too: a version, a tool's output, code, a count, a list of current members.
    Name the claim and link its source, so the doc doesn't go stale at the next change.
-3. **Question every link you add.** Keep it only if the reader needs the target to understand or act.
-4. **Deterministic rule?** If what you're about to write could be checked by a tool (format, structure), propose a linter or CI check instead of a sentence.
+3. **Shape it like its siblings.** A new file of a kind that exists (a decision record of either log, an idea, a skill) follows one or two of them: sections, frontmatter, length.
+   The existing files are the template, so none is written down to drift.
+4. **Question every link you add.** Keep it only if the reader needs the target to understand or act.
+5. **Deterministic rule?** If what you're about to write could be checked by a tool (format, structure), propose a linter or CI check instead of a sentence.
    Likewise for a fact a tool could derive from the code: propose generating it instead of writing it.
-5. **Mark what isn't decided.** Your suggestions are proposals until the author confirms; open points stay open.
-6. **Decision records and ideas**: use `record-decision` and `capture-idea`.
-7. **Format** with the repo's script (`pnpm format`) before committing.
+6. **Mark what isn't decided.** Your suggestions are proposals until the author confirms; open points stay open.
+7. **Decision records and ideas**: use `record-decision` and `capture-idea`.
+8. **Format** with the repo's script (`pnpm format`) before committing.
