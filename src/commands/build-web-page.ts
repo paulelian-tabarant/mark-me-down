@@ -51,8 +51,3 @@ function findRepoRoot(): string {
 
   return dirname(packageJson);
 }
-
-// Run by `pnpm build` on the repo's own files; the tests import buildWebPage with their own paths instead.
-if (import.meta.main) {
-  await buildWebPage({ resumePath: "resume.md", outDir: "dist" });
-}
