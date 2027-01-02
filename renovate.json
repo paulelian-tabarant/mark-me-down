@@ -3,7 +3,14 @@
   "extends": ["config:recommended", ":semanticCommits", ":automergeStableNonMajor", "helpers:pinGitHubActionDigests"],
   "minimumReleaseAge": "3 days",
   "automergeStrategy": "squash",
+  "lockFileMaintenance": { "enabled": true, "automerge": true },
   "packageRules": [
+    {
+      "description": "In 0.x the minor bump is the breaking one, so it waits for a review like a major; 0.x patches merge on their own.",
+      "matchCurrentVersion": "/^0\\./",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
     {
       "matchManagers": ["github-actions"],
       "semanticCommitType": "ci"
