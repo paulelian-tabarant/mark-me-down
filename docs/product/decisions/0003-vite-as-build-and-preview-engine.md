@@ -1,7 +1,7 @@
 # 0003. Vite as the build and preview engine
 
 > [!IMPORTANT]
-> **Proposed** · 2026-12-27
+> **Accepted** · 2026-12-28
 
 ## Context
 

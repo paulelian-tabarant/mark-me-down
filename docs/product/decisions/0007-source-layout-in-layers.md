@@ -1,7 +1,7 @@
 # 0007. Source layout in layers
 
 > [!IMPORTANT]
-> **Proposed** · 2026-12-28
+> **Accepted** · 2026-12-28
 
 ## Context
 

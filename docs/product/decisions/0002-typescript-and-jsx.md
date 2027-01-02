@@ -1,7 +1,7 @@
 # 0002. TypeScript and JSX
 
 > [!IMPORTANT]
-> **Proposed** · 2026-12-27
+> **Accepted** · 2026-12-28
 
 ## Context
 

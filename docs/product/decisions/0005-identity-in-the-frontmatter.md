@@ -1,7 +1,7 @@
 # 0005. Identity in the frontmatter
 
 > [!IMPORTANT]
-> **Proposed** · 2026-12-28
+> **Accepted** · 2026-12-28
 
 ## Context
 
