@@ -69,7 +69,7 @@ This guide doesn't repeat them.
 ## Writing code and tests
 
 The first code and tests set the model that every later one copies, so they get the most care.
-What can be checked by a tool is in its config, the layout and the test approach are in decision records ([0007](docs/product/decisions/0007-source-layout-in-layers.md), [0004](docs/product/decisions/0004-acceptance-tests-on-the-production-build.md)): this section holds the conventions that are neither.
+What can be checked by a tool is in its config, the layout and the test approach are in decision records ([0008](docs/product/decisions/0008-source-layout-with-entry-points-in-cli.md), [0004](docs/product/decisions/0004-acceptance-tests-on-the-production-build.md)): this section holds the conventions that are neither.
 
 - **A test reads from level 0.** Someone who opens it understands the behaviour without opening another file: Given / When / Then, named in the words of the story.
 - **Steps hide how, and say what.** A step is a function named after the product's behaviour, shared by the tests that need it.

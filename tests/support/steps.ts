@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { within } from "@testing-library/dom";
 import { Window } from "happy-dom";
 import { onTestFinished } from "vitest";
-import { buildPage } from "#commands/build-page";
+import { buildWebPage } from "#commands/build-web-page";
 
 // A temporary folder, removed when the test finishes.
 export async function createTempFolder(): Promise<string> {
@@ -22,7 +22,7 @@ export async function saveResumeMd(resumeMd: string, resumePath: string): Promis
 export async function renderResumePageFrom(resumePath: string) {
   const outDir = join(dirname(resumePath), "dist");
 
-  await buildPage({ resumePath, outDir });
+  await buildWebPage({ resumePath, outDir });
 
   return parsePage(await readFile(join(outDir, "index.html"), "utf8"));
 }

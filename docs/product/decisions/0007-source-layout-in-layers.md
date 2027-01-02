@@ -1,7 +1,7 @@
 # 0007. Source layout in layers
 
 > [!IMPORTANT]
-> **Accepted** · 2026-12-28
+> **Superseded by [0008](0008-source-layout-with-entry-points-in-cli.md)** · 2027-01-02
 
 ## Context
 
