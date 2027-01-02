@@ -10,10 +10,10 @@ import type { Resume } from "#resume";
 // The repo root: the folder of the nearest package.json, wherever this file lives.
 const root = findRepoRoot();
 
-type BuildPageOptions = { resumePath: string; outDir: string };
+type BuildWebPageOptions = { resumePath: string; outDir: string };
 
 // Node can't run JSX: Vite builds the web renderer for Node, then it runs on the parsed data (product decision 0003).
-export async function buildPage({ resumePath, outDir }: BuildPageOptions): Promise<void> {
+export async function buildWebPage({ resumePath, outDir }: BuildWebPageOptions): Promise<void> {
   const resume = parseResume(await readFile(resumePath, "utf8"));
   const renderPage = await buildRenderer();
 
@@ -46,8 +46,13 @@ function findRepoRoot(): string {
   const packageJson = findPackageJSON(".", import.meta.url);
 
   if (!packageJson) {
-    throw new Error("No package.json found above src/commands/build-page.ts.");
+    throw new Error("No package.json found above src/commands/build-web-page.ts.");
   }
 
   return dirname(packageJson);
+}
+
+// Run by `pnpm build` on the repo's own files; the tests import buildWebPage with their own paths instead.
+if (import.meta.main) {
+  await buildWebPage({ resumePath: "resume.md", outDir: "dist" });
 }

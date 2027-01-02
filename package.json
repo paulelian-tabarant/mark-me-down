@@ -9,7 +9,7 @@
     "#support/*": "./tests/support/*.ts"
   },
   "scripts": {
-    "build": "node src/commands/main.ts",
+    "build": "node src/commands/build-web-page.ts",
     "lint": "biome check",
     "typecheck": "tsc",
     "test": "vitest run",
