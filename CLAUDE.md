@@ -21,12 +21,12 @@ This section holds the map and the rules that span phases.
 
 ```mermaid
 flowchart LR
-    refine["refine-story<br/><i>a card still in Todo</i>"] --> start["start-change<br/><i>card, context, proposal</i>"] --> build["build"] --> finish["finish-change<br/><i>checks, run, review</i>"] --> merge(["merge-pr<br/><i>when asked</i>"])
+    refine["refine-story<br/><i>a story still in Todo</i>"] --> start["start-change<br/><i>card, context, proposal</i>"] --> build["build"] --> finish["finish-change<br/><i>checks, run, review</i>"] --> merge(["merge-pr<br/><i>when asked</i>"])
 ```
 
 - **Card:** the lifecycle is in [`CONTRIBUTING.md` → _Tasks_](CONTRIBUTING.md#tasks).
   `start-change` moves it to In Progress; `merge-pr` moves it to Done, with its **Done in** note.
-  A card still in Todo, a story or any other, gets refined first (`refine-story`): it is Ready once refined, and its notes carry what the build needs.
+  A story still in Todo gets refined first (`refine-story`): it is Ready once refined, and its notes carry what the build needs.
 - **Review depth follows uncertainty.** The first code and choices set the example later agents copy, so they get the closest review.
   High means an agent review (`review-change`, in a fresh subagent) and a closer read by the author.
   A low-uncertainty docs or harness change skips the agent review: the author's read of the PR is the review.

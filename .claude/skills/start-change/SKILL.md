@@ -13,10 +13,10 @@ When the change is done, `finish-change` takes it to ready for review.
 ## Steps
 
 1. **Card, if there is one.** Find it on the board (`update-board`).
-   A card still in Todo isn't refined: refine it with the author first, see `refine-story`.
+   A story still in Todo isn't refined: refine it with the author first, see `refine-story`.
    Then move it to In Progress and read its notes.
    Work without a card skips this step.
-2. **Context.** Start from the card's notes, which carry what refinement read and settled.
+2. **Context.** Start from the story's notes, which carry what refinement read and settled.
    Read beyond them only what the change touches: the glossary for the words to use, and decision records.
 3. **Ideas.** List `docs/ideas/` (title, area) and show the author the ones related to the change.
    For each, the author decides: bump `reviewed`, promote, delete, or ignore (`capture-idea`).

@@ -1,6 +1,6 @@
 ---
 name: refine-story
-description: Refine a Todo card on the board, a story or any other, until it can be picked up from scratch (purpose, scenarios, decisions, open points). Use when asked to refine, detail or prepare a story or card, or when start-change finds its card still in Todo.
+description: Refine a Todo story on the board until it can be picked up from scratch (purpose, scenarios, decisions, open points). Use when asked to refine, detail or prepare a story or card, or when start-change finds its story still in Todo.
 ---
 
 # Refine a story
