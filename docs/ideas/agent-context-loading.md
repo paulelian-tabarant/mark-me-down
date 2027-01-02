@@ -26,5 +26,5 @@ A `CLAUDE.md` per directory loads the same way, but `agent-context:check` only k
 It's early with one story built: the guide is still small.
 Trigger: the conventions for one part of the tree outgrow what every session should load.
 
-First step taken: the phase map and review depth went to the agent instructions, the uncertainty rating to `start-change`, and the card lifecycle to [`CONTRIBUTING.md` → _Tasks_](../../CONTRIBUTING.md#tasks), for tracked work, so the guide keeps what binds any PR and the process for tracked work.
+First step taken: the phase map and review depth went to the agent instructions, the uncertainty rating to `start-change`, and the story lifecycle to [`CONTRIBUTING.md` → _Tasks_](../../CONTRIBUTING.md#tasks), for tracked work, so the guide keeps what binds any PR and the process for tracked work.
 The rest of the audit is in [the CONTRIBUTING audit idea](audit-contributing-against-contribution-rules.md).

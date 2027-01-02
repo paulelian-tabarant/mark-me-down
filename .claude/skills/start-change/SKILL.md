@@ -1,6 +1,6 @@
 ---
 name: start-change
-description: Start a change, from a board card (a story or task) or without one, up to its first pushed commit. Use when asked to pick up, start or work on a card, a story or any task.
+description: Start a change, from a story on the board or without one, up to its first pushed commit. Use when asked to pick up, start or work on a story or any task.
 ---
 
 # Start a change
@@ -12,10 +12,12 @@ When the change is done, `finish-change` takes it to ready for review.
 
 ## Steps
 
-1. **Card, if there is one.** Find it on the board (`update-board`), move it to In Progress, read its notes.
+1. **Story, if there is one.** Find it on the board (`update-board`).
    A story still in Todo isn't refined: refine it with the author first, see `refine-story`.
-   Work without a card skips this step.
-2. **Context.** Read what the change touches: the epic if there is a card, the glossary for the words to use, and decision records.
+   Then move it to In Progress and read its notes.
+   Work without a story skips this step.
+2. **Context.** Start from the story's notes, which carry what refinement read and settled.
+   Read beyond them only what the change touches: the glossary for the words to use, and decision records.
 3. **Ideas.** List `docs/ideas/` (title, area) and show the author the ones related to the change.
    For each, the author decides: bump `reviewed`, promote, delete, or ignore (`capture-idea`).
    Triage is part of this change's PR.
