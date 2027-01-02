@@ -5,9 +5,9 @@ description: Start a change, from a board card (a story or task) or without one,
 
 # Start a change
 
-The phases and the rules that span them: `CLAUDE.md` → _Change workflow_.
+The phases and the rules that span them: [`CLAUDE.md` → _Change workflow_](../../../CLAUDE.md#change-workflow).
 The board: `update-board`.
-The process: `CONTRIBUTING.md` → _Tasks_.
+The process: [`CONTRIBUTING.md` → _Tasks_](../../../CONTRIBUTING.md#tasks).
 When the change is done, `finish-change` takes it to ready for review.
 
 ## Steps
@@ -20,13 +20,13 @@ When the change is done, `finish-change` takes it to ready for review.
    For each, the author decides: bump `reviewed`, promote, delete, or ignore (`capture-idea`).
    Triage is part of this change's PR.
 4. **Where.** Ask the author: a worktree (isolated, parallel sessions) or a plain branch.
-   Name the branch after the change type (`docs/…`, `feat/…`, see `CONTRIBUTING.md` → _Workflow_).
+   Name the branch after the change type (`docs/…`, `feat/…`, see [`CONTRIBUTING.md` → _Workflow_](../../../CONTRIBUTING.md#workflow)).
    Keep the change single-purpose.
-   A small harness or docs improvement noticed on the way may ride along, as `CONTRIBUTING.md` → _Principles_ allows; anything bigger is its own change.
+   A small harness or docs improvement noticed on the way may ride along, as [`CONTRIBUTING.md` → _Principles_](../../../CONTRIBUTING.md#principles) allows; anything bigger is its own change.
    In a new worktree, run `pnpm install`.
 5. **Propose.** Draft and label your suggestions as proposals, and rate the uncertainty for the author to agree; stop for the author's decision before changing the repo or the board.
    The rating is **high** if the change is the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record; **low** otherwise.
    The author has the last word on it.
    These signals are a first definition, refined after the first reviews.
-   The rating sets the review depth (`CLAUDE.md` → _Change workflow_).
+   The rating sets the review depth ([`CLAUDE.md` → _Change workflow_](../../../CLAUDE.md#change-workflow)).
 6. **Draft PR.** With the first pushed commit, open a draft PR, so the work in progress can be followed on GitHub; push each finished change right away.

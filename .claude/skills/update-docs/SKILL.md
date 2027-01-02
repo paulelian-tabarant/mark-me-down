@@ -5,7 +5,7 @@ description: Procedure for writing or editing this repo's documentation and agen
 
 # Document this project
 
-The rules are in `CONTRIBUTING.md` → _Documentation_ and _Principles_.
+The rules are in [`CONTRIBUTING.md` → _Documentation_](../../../CONTRIBUTING.md#documentation) and [_Principles_](../../../CONTRIBUTING.md#principles).
 This skill says how to apply them, and it points to the skills for decision records and ideas.
 
 Living documentation (Cyrille Martraire, _Living Documentation_, 2019) is the reference for the principles behind them.
@@ -17,7 +17,7 @@ The ones this repo applies:
 
 ## Steps
 
-1. **Place it.** Follow the questions and the decision tree in `CONTRIBUTING.md` → _Where to record something_.
+1. **Place it.** Follow the questions and the decision tree in [`CONTRIBUTING.md` → _Where to record something_](../../../CONTRIBUTING.md#where-to-record-something).
    For code or config, try restructuring or renaming before writing anything.
 2. **Check it isn't already somewhere.** Search the repo (`rg`) for the fact or rule you're about to write.
    If it exists, link to it or move it; never keep two copies.

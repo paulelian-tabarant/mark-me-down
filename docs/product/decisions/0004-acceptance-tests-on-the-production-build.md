@@ -1,7 +1,7 @@
 # 0004. Acceptance tests on the production build
 
 > [!IMPORTANT]
-> **Proposed** · 2026-12-28
+> **Accepted** · 2026-12-28
 
 ## Context
 

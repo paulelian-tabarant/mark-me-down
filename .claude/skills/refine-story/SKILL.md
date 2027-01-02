@@ -5,7 +5,7 @@ description: Refine a Todo story on the board until it can be picked up from scr
 
 # Refine a story
 
-The process and the card lifecycle: `CONTRIBUTING.md` → _Tasks_.
+The process and the card lifecycle: [`CONTRIBUTING.md` → _Tasks_](../../../CONTRIBUTING.md#tasks).
 Epics: `docs/product/epics.md`.
 Board commands: `update-board`.
 Splitting an epic into stories comes before, see `split-epic`; picking the story up comes after, see `start-change`.

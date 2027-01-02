@@ -1,7 +1,7 @@
 # 0001. Separate parsing from rendering
 
 > [!IMPORTANT]
-> **Proposed** · 2026-12-27
+> **Accepted** · 2026-12-28
 
 ## Context
 

@@ -1,3 +1,6 @@
+# Skills live in .claude/, which lychee skips by default: their links to the docs must be checked too.
+hidden = true
+
 exclude = [
   # The project board is private: GitHub answers 404 without a logged-in session.
   "^https://github\\.com/users/paulelian-tabarant/projects/",

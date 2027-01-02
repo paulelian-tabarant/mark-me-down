@@ -5,7 +5,7 @@ description: Capture a thought that isn't for now as a file in docs/ideas/, or t
 
 # Capture an idea
 
-What goes where: `CONTRIBUTING.md` → _Where to record something_.
+What goes where: [`CONTRIBUTING.md` → _Where to record something_](../../../CONTRIBUTING.md#where-to-record-something).
 This skill is the procedure.
 Most ideas won't survive: that's expected.
 
