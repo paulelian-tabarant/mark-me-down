@@ -29,3 +29,4 @@ flowchart LR
   High means an agent review (`review-change`, in a fresh subagent) and a closer read by the author.
   A low-uncertainty docs or harness change skips the agent review: the author's read of the PR is the review.
   The rating is agreed with the author at the start, in [`start-change` → _Propose_](.claude/skills/start-change/SKILL.md).
+- **The author reads the PR once it's ready,** not as a draft: the build flows into `finish-change` without stopping for the author's read.
