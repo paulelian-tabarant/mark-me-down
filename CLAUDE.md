@@ -9,6 +9,8 @@
   Check first that nothing is uncommitted, and report what was removed.
 - Durable context goes into the repo (docs, `CONTRIBUTING.md`), not agent-local memory.
 - Use the repo's scripts (`package.json`) rather than ad-hoc commands.
+- Wait on GitHub with events, never by polling or sleeping: `gh event listen` (its `--help` lists the events) in the background wakes you when a CI check, a review or a merge conflict happens.
+  Read the PR's state once it fires, and again on a timeout, since an event can be missed.
 - Task board: project 2, owner `paulelian-tabarant`.
   Its commands are in the `update-board` skill.
 
