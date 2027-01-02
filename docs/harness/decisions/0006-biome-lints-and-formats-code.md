@@ -1,7 +1,7 @@
 # 0006. Biome lints and formats code
 
 > [!IMPORTANT]
-> **Accepted** · 2026-12-28
+> **Superseded by [0008](0008-dependency-cruiser-checks-the-architecture.md)** · 2027-01-02
 
 ## Context
 
