@@ -13,12 +13,12 @@ What a tool checks stays in the tool: the repo's checks (`package.json`) run cle
 
 1. **Run it.** If the change affects the output, build it and look at it with `run`, and say what you saw.
    The author judges the rendering.
-2. **Rate the uncertainty.** Start from the rating agreed when the change was proposed (`start-change`).
-   Raise it if the change is the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record.
+2. **Pass on the rating.** Hand the reviewer the uncertainty rating agreed when the change was proposed (`start-change`).
+3. **Review in a fresh context.** A subagent gets the diff (`git diff main...`), the rating from step 2, and the sources of the lenses below, not this conversation.
+   It first checks the rating: it raises it if the change is the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record.
    The author has the last word, and high uncertainty means the author reads the change more closely.
    These signals are a first definition: refine them after the first reviews.
-3. **Review in a fresh context.** A subagent gets the diff (`git diff main...`) and the sources of the lenses below, not this conversation.
-   It runs only the lenses whose _When_ matches.
+   Then it runs only the lenses whose _When_ matches.
 4. **Report.** The rating, the choices recap, then at most a handful of findings, most important first, as `path:line [label] what and why`, with the labels of `triage-pr-comments`.
    No finding is a valid result: say so.
 
