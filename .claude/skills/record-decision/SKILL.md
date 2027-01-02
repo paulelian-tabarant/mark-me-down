@@ -15,7 +15,7 @@ Otherwise the why goes in the PR description or the plan, not here.
 1. **Approval.** Get the author's explicit approval before writing.
    A leaning or an "ok" isn't a decision: ask whether it's decided.
 2. **Write.** Take the next number.
-   File `NNNN-kebab-title.md` in the log of its kind (`docs/product/decisions/` or `docs/harness/decisions/`), shaped like the records there (`update-docs`).
+   File `NNNN-kebab-title.md` in the log of its kind (`docs/product/decisions/` or `docs/harness/decisions/`), shaped like the records there.
    The status line is `> **Proposed** · <date>`, in a `> [!IMPORTANT]` box.
    Pick the log by the question _product or harness?_ ([`CONTRIBUTING.md` → _Where to record something_](../../../CONTRIBUTING.md#where-to-record-something)): the folder says which.
    A record that sets an architecture boundary adds its rule in the same PR ([harness decision 0008](../../../docs/harness/decisions/0008-dependency-cruiser-checks-the-architecture.md)).

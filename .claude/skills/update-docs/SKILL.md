@@ -30,4 +30,5 @@ The ones this repo applies:
    Likewise for a fact a tool could derive from the code: propose generating it instead of writing it.
 6. **Mark what isn't decided.** Your suggestions are proposals until the author confirms; open points stay open.
 7. **Decision records and ideas**: use `record-decision` and `capture-idea`.
+   A skill names another skill only to invoke it whole, never to point at a step inside it.
 8. **Format** with the repo's script (`pnpm format`) before committing.
