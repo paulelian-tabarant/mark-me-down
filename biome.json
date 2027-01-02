@@ -5,6 +5,26 @@
   "formatter": { "indentStyle": "space", "lineWidth": 120 },
   "overrides": [
     {
+      "includes": ["**", "!src/cli/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["#cli/*", "**/cli/**"],
+                    "message": "Nothing imports cli/: it's the user-side adapter, and the commands stay independent from it (docs/product/decisions/0008)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/renderer/**"],
       "linter": {
         "rules": {
@@ -14,8 +34,12 @@
               "options": {
                 "patterns": [
                   {
+                    "group": ["#cli/*", "**/cli/**"],
+                    "message": "Nothing imports cli/: it's the user-side adapter, and the commands stay independent from it (docs/product/decisions/0008)."
+                  },
+                  {
                     "group": ["#parser/*", "**/parser/**"],
-                    "message": "renderer/ never reads parser/: the renderer only sees typed data (docs/product/decisions/0001 and 0007)."
+                    "message": "renderer/ never reads parser/: the renderer only sees typed data (docs/product/decisions/0001 and 0008)."
                   }
                 ]
               }
