@@ -1,7 +1,7 @@
 ---
 status: idea
 area: architecture
-reviewed: 2026-12-27
+reviewed: 2027-01-02
 ---
 
 # Validate parsed data at the boundary
