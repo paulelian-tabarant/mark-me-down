@@ -35,7 +35,10 @@ flowchart LR
 
 Planned work is tracked on the [project board](https://github.com/users/paulelian-tabarant/projects/2), outside the repo.
 There's no dated roadmap: without a deadline, dates would only go stale.
-The card lifecycle is in `CLAUDE.md` → _Change workflow_, and the board commands in `update-board`.
+Not every change has a card: an upgrade, a refactoring or a small improvement goes through a PR without one.
+A change that has a card follows its lifecycle: Todo → Ready → In Progress → Done.
+A story is **Ready** only once it's refined, **In Progress** when work starts, and **Done** once its PR is merged.
+The board commands are in `update-board`.
 
 Work is planned in **epics**: user-facing outcomes, each with a horizon (MVP or Later), defined in [epics](docs/product/epics.md).
 Only the epic being worked on is split into **stories**, and a story is **refined** only right before it's picked up.
@@ -142,6 +145,7 @@ flowchart TD
   Prefer it when such a tool exists; hand-written docs keep what code can't say, the _why_.
 - **Name categories by meaning**, not by listing their current members ("decision records", not each file or path): lists go stale as the repo changes.
 - **Written for people** who weren't in the conversation: short, the _why_ before the what, visual where it helps (tables, diagrams, examples).
+- **Agent context points to the human docs**, not the other way round: a rule a person needs lives in the human docs, and `CLAUDE.md` or a skill points to it.
 - **Open stays open.** Undecided points are marked as open questions; unconfirmed suggestions go in a `> [!TIP]` box starting with **Proposal:**.
 
 Decision records and ideas have their own rules, in the `record-decision` and `capture-idea` skills.

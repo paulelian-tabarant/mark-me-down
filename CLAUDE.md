@@ -22,9 +22,9 @@ flowchart LR
     start["start-change<br/><i>card, context, proposal</i>"] --> build["build"] --> finish["finish-change<br/><i>checks, run, review</i>"] --> merge(["merge-pr<br/><i>when asked</i>"])
 ```
 
-- **Card:** Todo → Ready → In Progress → Done.
+- **Card:** the lifecycle is in `CONTRIBUTING.md` → _Tasks_.
   `start-change` moves it to In Progress; `merge-pr` moves it to Done, with its **Done in** note.
-  A story is **Ready** only once it's refined: a story still in Todo gets refined first (`refine-story`).
+  A story still in Todo gets refined first (`refine-story`).
 - **Review depth follows uncertainty.** The first code and choices set the example later agents copy, so they get the closest review.
   High means an agent review (`review-change`, in a fresh subagent) and a closer read by the author.
   A low-uncertainty docs or harness change skips the agent review: the author's read of the PR is the review.
