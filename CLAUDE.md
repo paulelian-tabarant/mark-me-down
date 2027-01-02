@@ -28,4 +28,4 @@ flowchart LR
 - **Review depth follows uncertainty.** The first code and choices set the example later agents copy, so they get the closest review.
   High means an agent review (`review-change`, in a fresh subagent) and a closer read by the author.
   A low-uncertainty docs or harness change skips the agent review: the author's read of the PR is the review.
-  The rating and its signals are in [`start-change` → _Propose_](.claude/skills/start-change/SKILL.md).
+  The rating is agreed with the author at the start, in [`start-change` → _Propose_](.claude/skills/start-change/SKILL.md).

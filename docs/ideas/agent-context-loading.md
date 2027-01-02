@@ -18,5 +18,5 @@ One option: move the harness rules (read the decision records first, improve as 
 It only makes sense once the overlap with `update-docs` is settled, since that skill already covers agent context.
 Trigger: an agent changes a check, script or skill without reading the harness records, more than once.
 
-First step taken: the phase map and review depth went to the agent instructions, the uncertainty signals to `start-change`, and the card lifecycle to [`CONTRIBUTING.md` → _Tasks_](../../CONTRIBUTING.md#tasks), for tracked work, so the guide keeps what binds any PR and the process for tracked work.
+First step taken: the phase map and review depth went to the agent instructions, the uncertainty rating to `start-change`, and the card lifecycle to [`CONTRIBUTING.md` → _Tasks_](../../CONTRIBUTING.md#tasks), for tracked work, so the guide keeps what binds any PR and the process for tracked work.
 The rest of the audit is in [the CONTRIBUTING audit idea](audit-contributing-against-contribution-rules.md).

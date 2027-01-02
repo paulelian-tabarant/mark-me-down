@@ -24,9 +24,8 @@ When the change is done, `finish-change` takes it to ready for review.
    Keep the change single-purpose.
    A small harness or docs improvement noticed on the way may ride along, as [`CONTRIBUTING.md` → _Principles_](../../../CONTRIBUTING.md#principles) allows; anything bigger is its own change.
    In a new worktree, run `pnpm install`.
-5. **Propose.** Draft and label your suggestions as proposals, and rate the uncertainty for the author to agree; stop for the author's decision before changing the repo or the board.
-   The rating is **high** if the change is the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record; **low** otherwise.
+5. **Propose.** Draft and label your suggestions as proposals, and rate the uncertainty (high or low) for the author to agree; stop for the author's decision before changing the repo or the board.
+   There are no fixed signals yet: the rating is a judgment made together, at the start, on how likely the change is to be wrong or to set an example later ones copy.
    The author has the last word on it.
-   These signals are a first definition, refined after the first reviews.
    The rating sets the review depth ([`CLAUDE.md` → _Change workflow_](../../../CLAUDE.md#change-workflow)).
 6. **Draft PR.** With the first pushed commit, open a draft PR, so the work in progress can be followed on GitHub; push each finished change right away.

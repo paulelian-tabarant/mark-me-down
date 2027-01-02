@@ -1,7 +1,7 @@
 # 0007. Human docs never link to agent context
 
 > [!IMPORTANT]
-> **Proposed** · 2027-01-02
+> **Accepted** · 2027-01-02
 
 ## Context
 
