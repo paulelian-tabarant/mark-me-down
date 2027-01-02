@@ -31,7 +31,7 @@
     "@types/react-dom": "19.3.0",
     "happy-dom": "21.0.4",
     "prettier": "3.10.3",
-    "textlint": "16.2.4",
+    "textlint": "16.2.5",
     "textlint-filter-rule-allowlist": "4.0.0",
     "textlint-rule-one-sentence-per-line": "2.0.0",
     "typescript": "7.1.2",
