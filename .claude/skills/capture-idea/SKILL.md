@@ -1,6 +1,6 @@
 ---
 name: capture-idea
-description: Capture a thought that isn't for now as a file in docs/ideas/, or triage the existing ideas (keep, promote, delete). Use when a thought comes up during work and doesn't belong to the current card, or when ideas are triaged in a PR.
+description: Capture a thought that isn't for now as a file in docs/ideas/, or triage the existing ideas (keep, promote, delete). Use when a thought comes up during work and doesn't belong to the current story, or when ideas are triaged in a PR.
 ---
 
 # Capture an idea

@@ -35,8 +35,8 @@ flowchart LR
 
 Planned work is tracked on the [project board](https://github.com/users/paulelian-tabarant/projects/2), outside the repo.
 There's no dated roadmap: without a deadline, dates would only go stale.
-Not every change has a card: an upgrade, a refactoring or a small improvement goes through a PR without one.
-A change that has a card follows its lifecycle: Todo → Ready → In Progress → Done.
+Not every change has a story: an upgrade, a refactoring or a small improvement goes through a PR without one.
+A change that has a story follows its lifecycle: Todo → Ready → In Progress → Done.
 A story is **Ready** only once it's refined, **In Progress** when work starts, and **Done** once its PR is merged.
 The board commands are in `update-board`.
 
@@ -51,7 +51,7 @@ flowchart LR
 
 - One draft card per story, with its `Epic` field set to an epic from [epics](docs/product/epics.md).
   Epics have no cards: that file is their only source.
-- A card becomes an issue only when it needs more (discussion, details).
+- A story becomes an issue only when it needs more (discussion, details).
 - A story is done when its crucial behaviour is covered by automated tests that CI runs: a failing check blocks publishing.
   The exceptions are checked by hand once: the pipeline itself (CI and publishing configuration), and tooling scripts (helpers around the work, not the product), whose tests would cost more upkeep than they protect.
 
@@ -71,7 +71,7 @@ This guide doesn't repeat them.
 The first code and tests set the model that every later one copies, so they get the most care.
 What can be checked by a tool is in its config, the layout and the test approach are in decision records ([0007](docs/product/decisions/0007-source-layout-in-layers.md), [0004](docs/product/decisions/0004-acceptance-tests-on-the-production-build.md)): this section holds the conventions that are neither.
 
-- **A test reads from level 0.** Someone who opens it understands the behaviour without opening another file: Given / When / Then, named in the words of the story's card.
+- **A test reads from level 0.** Someone who opens it understands the behaviour without opening another file: Given / When / Then, named in the words of the story.
 - **Steps hide how, and say what.** A step is a function named after the product's behaviour, shared by the tests that need it.
   Setup and plumbing stay inside the steps.
 - **A fixture shows only what the behaviour needs.** It takes a partial object and fills in the rest, so no test depends on a field it doesn't care about.
@@ -105,7 +105,7 @@ Otherwise, answer three questions in order:
    If not, it's personal: `~/.claude/CLAUDE.md` for all projects, `settings.local.json` for this repo on this machine.
 2. **Code or not?** For code or config, restructure or rename first.
 3. **Knowledge or methodology?** Knowledge says what's true and why; methodology says how we work, for people or for agents.
-   Not decided yet: a product question with a trigger goes in the brief's open questions, or on the card of the story that settles it; anything else is an idea.
+   Not decided yet: a product question with a trigger goes in the brief's open questions, or on the story that settles it; anything else is an idea.
 
 Knowledge is about the **product** or the **harness**, each with its folder: `docs/product/` and `docs/harness/`.
 Product is the app and what it needs to exist, dependencies included.
@@ -134,7 +134,7 @@ flowchart TD
     qk -->|"what the product does"| brief["docs/product/brief.md"]
     qk -->|"what's planned, in what order"| epics["docs/product/epics.md"]
     qk -->|"a product question, with a trigger"| brief
-    qk -->|"a product question, a story settles"| card["story card<br/><i>Open: …</i>"]
+    qk -->|"a product question, a story settles"| story["story<br/><i>Open: …</i>"]
     qk -->|"which word to use"| glossary["glossary.md<br/><i>in docs/product/ or docs/harness/</i>"]
     qk -->|"worth a record"| adr["decisions/<br/><i>in docs/product/ or docs/harness/</i>"]
     qk -->|"not decided yet"| ideas["docs/ideas/"]

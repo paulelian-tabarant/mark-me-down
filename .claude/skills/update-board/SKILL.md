@@ -6,7 +6,7 @@ description: Read and write the project board (cards, notes, status and fields) 
 # Update the board
 
 The board is the GitHub project in `CLAUDE.md`: the number and the owner are there, and `<board>` below stands for them.
-The process and the card lifecycle: [`CONTRIBUTING.md` → _Tasks_](../../../CONTRIBUTING.md#tasks).
+The process and the story lifecycle: [`CONTRIBUTING.md` → _Tasks_](../../../CONTRIBUTING.md#tasks).
 
 ## Rules
 
