@@ -1,7 +1,7 @@
 # 0008. Biome lints and formats code, dependency-cruiser checks the architecture
 
 > [!IMPORTANT]
-> **Proposed** · 2027-01-02
+> **Accepted** · 2027-01-02
 
 ## Context
 
