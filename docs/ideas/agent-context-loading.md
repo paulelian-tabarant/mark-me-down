@@ -1,7 +1,7 @@
 ---
 status: question
 area: tooling
-reviewed: 2026-12-28
+reviewed: 2027-01-02
 ---
 
 # Should agents load all of CONTRIBUTING?
@@ -17,3 +17,6 @@ Open: which parts of `CONTRIBUTING.md` agents need in every session, and which o
 One option: move the harness rules (read the decision records first, improve as you work) from `CONTRIBUTING.md` into a skill that loads on demand.
 It only makes sense once the overlap with `update-docs` is settled, since that skill already covers agent context.
 Trigger: an agent changes a check, script or skill without reading the harness records, more than once.
+
+First step taken: the change workflow (phases, card lifecycle, uncertainty) moved from `CONTRIBUTING.md` to `CLAUDE.md` → _Change workflow_, so the guide keeps what binds any PR.
+The rest of the audit is in [the CONTRIBUTING audit idea](audit-contributing-against-contribution-rules.md).

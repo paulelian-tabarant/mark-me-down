@@ -13,7 +13,7 @@ What a tool checks stays in the tool: the repo's checks (`package.json`) aren't 
 ## Steps
 
 1. **Inputs.** The diff (`git diff main...` unless one is given) and the uncertainty rating agreed for the change, if there is one.
-2. **Check the rating** against the signals in `CONTRIBUTING.md` → _Workflow_, and say if they call for a higher one, and why.
+2. **Check the rating** against the signals in `CLAUDE.md` → _Change workflow_, and say if they call for a higher one, and why.
 3. **Run the lenses** whose _When_ matches.
 4. **Report.** The rating, the choices recap, then at most a handful of findings, most important first, as `path:line [label] what and why`, with the labels of `triage-pr-comments`.
    No finding is a valid result: say so.

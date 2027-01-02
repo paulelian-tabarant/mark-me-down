@@ -18,14 +18,10 @@
 
 ```mermaid
 flowchart LR
-    branch["short-lived branch<br/><i>docs/…, feat/…, ci/…</i>"] --> pr["pull request"] --> agent["agent review<br/><i>when it applies</i>"] --> review["author reviews"] --> merge(["squash or rebase<br/>into main"])
+    branch["short-lived branch<br/><i>docs/…, feat/…, ci/…</i>"] --> pr["pull request"] --> review["author reviews"] --> merge(["squash or rebase<br/>into main"])
 ```
 
 - `main` is protected: every change goes through a PR and CI must pass.
-- **Review depth follows uncertainty.** The first code and choices set the example later agents copy, so they get the closest review.
-  A change is rated when it's proposed: high if it's the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record; low otherwise.
-  High means always an agent review (`review-change`) and a closer read by the author; the author has the last word on the rating.
-  These signals are a first definition, refined after the first reviews.
 - Only the author decides to merge, after reading the PR.
   Agents draft and push; a permission prompt in `.claude/settings.json` makes the author approve any merge they run.
   The exception is the dependency updates that Renovate merges on its own, as [harness decision 0001](docs/harness/decisions/0001-automate-dependency-updates-and-security.md) sets.
@@ -39,7 +35,7 @@ flowchart LR
 
 Planned work is tracked on the [project board](https://github.com/users/paulelian-tabarant/projects/2), outside the repo.
 There's no dated roadmap: without a deadline, dates would only go stale.
-The card lifecycle is in `start-change`, and the board commands in `update-board`.
+The card lifecycle is in `CLAUDE.md` → _Change workflow_, and the board commands in `update-board`.
 
 Work is planned in **epics**: user-facing outcomes, each with a horizon (MVP or Later), defined in [epics](docs/product/epics.md).
 Only the epic being worked on is split into **stories**, and a story is **refined** only right before it's picked up.
