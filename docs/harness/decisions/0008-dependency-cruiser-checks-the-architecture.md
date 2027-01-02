@@ -46,4 +46,4 @@ dependency-cruiser checks the architecture boundaries on the file each import re
 - ✅ The rules grow with the records, not ahead of them.
 - ⚠️ One more tool and config for code.
 - ⚠️ An import no record rules on passes: the diagram's other arrows are drawn, not checked.
-- ⚠️ A file path outside the named functions, in a string or built at runtime, is a link the check doesn't see.
+- ⚠️ A file path outside the named functions, in a string or built at runtime, is a link the check doesn't see, and so is a named function renamed without its config entry.
