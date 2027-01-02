@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/dependency-cruiser/configuration-schema.json",
+  "forbidden": [
+    {
+      "name": "nothing-imports-cli",
+      "comment": "Nothing imports cli/: it's the user-side adapter, and the commands stay independent from it (docs/product/decisions/0008).",
+      "severity": "error",
+      "from": { "pathNot": "^src/cli/" },
+      "to": { "path": "^src/cli/" }
+    },
+    {
+      "name": "renderer-never-reads-parser",
+      "comment": "renderer/ never reads parser/: the renderer only sees typed data (docs/product/decisions/0001 and 0008).",
+      "severity": "error",
+      "from": { "path": "^src/renderer/" },
+      "to": { "path": "^src/parser/" }
+    },
+    {
+      "name": "typed-data-stands-alone",
+      "comment": "resume.ts, the typed data, imports nothing else from src/: the parser produces it and the renderers read it (docs/product/decisions/0001 and 0008).",
+      "severity": "error",
+      "from": { "path": "^src/resume[.]ts$" },
+      "to": { "path": "^src/", "pathNot": "^src/resume[.]ts$" }
+    }
+  ],
+  "options": {
+    "doNotFollow": { "path": "node_modules" },
+    "tsPreCompilationDeps": true,
+    "tsConfig": { "fileName": "tsconfig.json" },
+    "exoticRequireStrings": ["resolveModulePath"]
+  }
+}

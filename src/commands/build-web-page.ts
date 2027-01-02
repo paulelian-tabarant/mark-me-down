@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { findPackageJSON } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "vite";
 import { parseResume } from "#parser/parse-resume";
 import type { Resume } from "#resume";
@@ -32,7 +32,7 @@ async function buildRenderer(): Promise<PageRenderer> {
       logLevel: "warn",
       // Bundles its dependencies, so it runs from a folder outside node_modules' reach.
       ssr: { noExternal: true },
-      build: { ssr: "src/renderer/render-page.tsx", outDir: rendererDir, emptyOutDir: false },
+      build: { ssr: resolveModulePath("#renderer/render-page"), outDir: rendererDir, emptyOutDir: false },
     });
 
     const renderer = await import(pathToFileURL(join(rendererDir, "render-page.js")).href);
@@ -40,6 +40,11 @@ async function buildRenderer(): Promise<PageRenderer> {
   } finally {
     await rm(rendererDir, { recursive: true, force: true });
   }
+}
+
+// A module's file path, from its import name: dependency-cruiser counts the call as an import (see .dependency-cruiser.json).
+function resolveModulePath(specifier: string): string {
+  return fileURLToPath(import.meta.resolve(specifier));
 }
 
 function findRepoRoot(): string {

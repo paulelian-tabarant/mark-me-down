@@ -5,12 +5,14 @@
   "imports": {
     "#resume": "./src/resume.ts",
     "#parser/*": "./src/parser/*.ts",
+    "#renderer/*": "./src/renderer/*.tsx",
     "#commands/*": "./src/commands/*.ts",
     "#support/*": "./tests/support/*.ts"
   },
   "scripts": {
     "build": "node src/cli/build-web-page.ts",
     "lint": "biome check",
+    "architecture:check": "depcruise src tests --output-type err-long",
     "typecheck": "tsc",
     "test": "vitest run",
     "format": "textlint --fix \"*.md\" \"docs/**/*.md\" \".claude/skills/**/*.md\"; PRETTIER_DEBUG=1 prettier --write --no-error-on-unmatched-pattern \"*.md\" \"docs/**/*.md\" \".claude/skills/**/*.md\"; biome check --write",
@@ -30,6 +32,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "dependency-cruiser": "18.9.1",
     "happy-dom": "21.0.4",
     "prettier": "3.10.3",
     "textlint": "16.2.6",
