@@ -1,24 +1,20 @@
 ---
 name: review-change
-description: Review a finished change before its PR is marked ready, with the lenses that fit its kind and uncertainty. Use for a finished code change, or any change rated high uncertainty, or when asked to review a branch. Skip it for a low-uncertainty docs or harness change: the author's read of the PR is the review.
+description: Diagnose a change with the lenses that fit its kind and uncertainty, changing nothing. Use for a finished code change, or any change rated high uncertainty, or when asked to review a branch. Skip it for a low-uncertainty docs or harness change: the author's read of the PR is the review.
 ---
 
 # Review a change
 
 The author's attention goes to what an agent can't judge.
 This review clears the rest first, with only the lenses the change needs.
-What a tool checks stays in the tool: the repo's checks (`package.json`) run clean before the review, and the review doesn't repeat them.
+A review only diagnoses: it changes nothing, and whoever asked for it decides what to do with the report.
+What a tool checks stays in the tool: the repo's checks (`package.json`) aren't repeated here.
 
 ## Steps
 
-1. **Run it.** If the change affects the output, build it and look at it with `run`, and say what you saw.
-   The author judges the rendering.
-2. **Pass on the rating.** Hand the reviewer the uncertainty rating agreed when the change was proposed (`start-change`).
-3. **Review in a fresh context.** A subagent gets the diff (`git diff main...`), the rating from step 2, and the sources of the lenses below, not this conversation.
-   It first checks the rating: it raises it if the change is the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record.
-   The author has the last word, and high uncertainty means the author reads the change more closely.
-   These signals are a first definition: refine them after the first reviews.
-   Then it runs only the lenses whose _When_ matches.
+1. **Inputs.** The diff (`git diff main...` unless one is given) and the uncertainty rating agreed for the change, if there is one.
+2. **Check the rating** against the signals in `CONTRIBUTING.md` → _Workflow_, and say if they call for a higher one, and why.
+3. **Run the lenses** whose _When_ matches.
 4. **Report.** The rating, the choices recap, then at most a handful of findings, most important first, as `path:line [label] what and why`, with the labels of `triage-pr-comments`.
    No finding is a valid result: say so.
 
@@ -29,6 +25,6 @@ What a tool checks stays in the tool: the repo's checks (`package.json`) run cle
 | **Choices**    | What the change decided that the plan didn't (dependency, coupling, structure, schema, a concept's name), one line each. Add a **Risk** with its reason when a choice could be costly to change later, or lacks a decision record. The author keeps or steers. | Always                                       |
 | **Behaviour**  | Each execution path traced with missing, empty and malformed input: handled, or failing loudly with a clear message. Crucial behaviour covered by a test (`CONTRIBUTING.md` → _Tasks_).                                                                        | Code                                         |
 | **Intent**     | Names say what things do. Code and tests follow `CONTRIBUTING.md` → _Writing code and tests_.                                                                                                                                                                  | Code, tests                                  |
-| **Simplicity** | `simplify` first, then duplication, abstractions with one user, files or directories grown without structure. Clarity before optimization.                                                                                                                     | Code                                         |
+| **Simplicity** | Duplication, abstractions with one user, files or directories grown without structure, code that could say the same more simply. Clarity before optimization.                                                                                                  | Code                                         |
 | **Runtime**    | No I/O or parsing in a loop when one call does, no repeated work on the same input. `security-review` for workflows, dependencies and scripts.                                                                                                                 | I/O, loops, workflows, dependencies, scripts |
 | **Docs**       | What the change touches is still true, with one source per fact (`update-docs`). The PR title and description match the branch.                                                                                                                                | A change that can make a doc stale           |

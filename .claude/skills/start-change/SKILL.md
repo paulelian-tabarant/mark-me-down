@@ -1,6 +1,6 @@
 ---
 name: start-change
-description: Start a change, from a board card (a story or task) or without one, up to its first pushed commit. Use when asked to pick up, start or work on a card, a story or any task.
+description: Take a change, from a board card (a story or task) or without one, up to its PR ready for review. Use when asked to pick up, start or work on a card, a story or any task.
 ---
 
 # Start a change
@@ -33,6 +33,11 @@ Todo ──► Ready ──► In Progress ──► Done
    Keep the change single-purpose.
    A small harness or docs improvement noticed on the way may ride along, as `CONTRIBUTING.md` → _Principles_ allows; anything bigger is its own change.
    In a new worktree, run `pnpm install`.
-5. **Propose.** Draft and label your suggestions as proposals, with the uncertainty rating (low or high) for the author to agree; stop for the author's decision before changing the repo or the board.
+5. **Propose.** Draft and label your suggestions as proposals, with the uncertainty rating (`CONTRIBUTING.md` → _Workflow_) for the author to agree; stop for the author's decision before changing the repo or the board.
 6. **Ship.** Open a draft PR with the first pushed commit and push each finished change right away.
-   When the change is done, run `review-change` if it applies, then mark the PR ready for review.
+7. **Finish.** When the change is done:
+   - the repo's checks pass;
+   - if the output changed, build it and look at it with `run`, and say what you saw: the author judges the rendering;
+   - if `review-change` applies, run it in a fresh subagent, given the diff and the rating but not this conversation, so the implementation doesn't bias the review;
+   - fix the clear issues it reports, put its choices recap and risks in the PR description, and bring the rest to the author;
+   - mark the PR ready for review.
