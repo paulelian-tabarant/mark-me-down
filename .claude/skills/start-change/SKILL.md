@@ -33,6 +33,6 @@ Todo ──► Ready ──► In Progress ──► Done
    Keep the change single-purpose.
    A small harness or docs improvement noticed on the way may ride along, as `CONTRIBUTING.md` → _Principles_ allows; anything bigger is its own change.
    In a new worktree, run `pnpm install`.
-5. **Propose.** Draft and label your suggestions as proposals; stop for the author's decision before changing the repo or the board.
+5. **Propose.** Draft and label your suggestions as proposals, with the uncertainty rating (low or high) for the author to agree; stop for the author's decision before changing the repo or the board.
 6. **Ship.** Open a draft PR with the first pushed commit and push each finished change right away.
-   When the change is done, run `review-change`, then say it's ready for review.
+   When the change is done, run `review-change` if it applies, then mark the PR ready for review.
