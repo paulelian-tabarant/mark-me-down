@@ -15,6 +15,7 @@
     "test": "vitest run",
     "format": "textlint --fix \"*.md\" \"docs/**/*.md\" \".claude/skills/**/*.md\"; PRETTIER_DEBUG=1 prettier --write --no-error-on-unmatched-pattern \"*.md\" \"docs/**/*.md\" \".claude/skills/**/*.md\"; biome check --write",
     "format:check": "PRETTIER_DEBUG=1 prettier --check --no-error-on-unmatched-pattern \"*.md\" \"docs/**/*.md\" \".claude/skills/**/*.md\" && textlint \"*.md\" \"docs/**/*.md\" \".claude/skills/**/*.md\"",
+    "agent-context:check": "node scripts/check-agent-context-links.js",
     "decisions:check": "node scripts/check-decisions.js",
     "ideas:check": "node scripts/check-ideas.js",
     "ideas:prune": "node scripts/prune-ideas.js",

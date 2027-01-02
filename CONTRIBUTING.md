@@ -23,7 +23,7 @@ flowchart LR
 
 - `main` is protected: every change goes through a PR and CI must pass.
 - Only the author decides to merge, after reading the PR.
-  Agents draft and push; a permission prompt in `.claude/settings.json` makes the author approve any merge they run.
+  Agents draft and push; a permission prompt makes the author approve any merge they run.
   The exception is the dependency updates that Renovate merges on its own, as [harness decision 0001](docs/harness/decisions/0001-automate-dependency-updates-and-security.md) sets.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/).
   The squash commit takes the PR title, so it must follow the convention too.
@@ -63,7 +63,7 @@ This guide doesn't repeat them.
 - **What they hold:** the choices that organise steering and guardrails, such as how checks run, where scripts live, how ideas are kept, each with its why and the options weighed.
 - **What they're for:** one source for these rules.
   Read them before changing a check, a script, a skill or how ideas are kept.
-- **What goes in:** a harness choice that passes the [`record-decision`](.claude/skills/record-decision/SKILL.md) test, written with it in the PR that takes it.
+- **What goes in:** a harness choice that passes the [test for a record](#worth-a-record), written with it in the PR that takes it.
   Any other stays in its PR.
 
 ## Writing code and tests
@@ -94,7 +94,6 @@ What can be checked by a tool is in its config, the layout and the test approach
 ## Documentation
 
 Docs follow living documentation principles (Cyrille Martraire, _Living Documentation_, 2019): they stay true because they never duplicate a source of truth.
-The `update-docs` skill applies them.
 
 ### Where to record something
 
@@ -113,6 +112,15 @@ Product is the app and what it needs to exist, dependencies included.
 Harness is what complements the product: the context and the deterministic guardrails that structure how the repo is worked on, so the developer's attention goes where it adds the most value ([harness glossary](docs/harness/glossary.md)).
 Test: without it, software would still ship reliably.
 
+#### Worth a record
+
+A decision gets a record when both hold:
+
+1. **It matters beyond its own code:** it's costly to reverse, or it shapes later choices (structure, dependencies, interfaces).
+2. **It's worth explaining:** real alternatives were weighed and the code can't show why.
+
+Otherwise the why goes in the PR description.
+
 ```mermaid
 flowchart TD
     k["Something to record"] --> q0{"Shared in the repo?"}
@@ -128,8 +136,8 @@ flowchart TD
     qk -->|"a product question, with a trigger"| brief
     qk -->|"a product question, a story settles"| card["story card<br/><i>Open: …</i>"]
     qk -->|"which word to use"| glossary["glossary.md<br/><i>in docs/product/ or docs/harness/</i>"]
-    qk -->|"worth a record"| adr["decisions/<br/><i>in docs/product/ or docs/harness/</i><br/><i>record-decision</i>"]
-    qk -->|"not decided yet"| ideas["docs/ideas/<br/><i>capture-idea</i>"]
+    qk -->|"worth a record"| adr["decisions/<br/><i>in docs/product/ or docs/harness/</i>"]
+    qk -->|"not decided yet"| ideas["docs/ideas/"]
     q2 -->|methodology| qm{"How do we work?"}
     qm -->|"not decided yet"| ideas
     qm -->|"for people"| contributing["CONTRIBUTING.md"]
@@ -147,6 +155,5 @@ flowchart TD
 - **Name categories by meaning**, not by listing their current members ("decision records", not each file or path): lists go stale as the repo changes.
 - **Written for people** who weren't in the conversation: short, the _why_ before the what, visual where it helps (tables, diagrams, examples).
 - **Agent context points to the human docs**, not the other way round: a rule a person needs lives in the human docs, and `CLAUDE.md` or a skill points to it.
+  `pnpm agent-context:check` fails on a human doc that links to agent context.
 - **Open stays open.** Undecided points are marked as open questions; unconfirmed suggestions go in a `> [!TIP]` box starting with **Proposal:**.
-
-Decision records and ideas have their own rules, in the `record-decision` and `capture-idea` skills.

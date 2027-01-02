@@ -25,3 +25,4 @@ jobs:
       - run: pnpm decisions:check
       - run: pnpm ideas:check
       - run: pnpm links:check
+      - run: pnpm agent-context:check
