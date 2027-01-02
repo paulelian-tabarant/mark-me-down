@@ -5,7 +5,9 @@ description: Start a change, from a board card (a story or task) or without one,
 
 # Start a change
 
-The phases and the rules that span them: `CLAUDE.md` → _Change workflow_. The board: `update-board`. The process: `CONTRIBUTING.md` → _Tasks_.
+The phases and the rules that span them: `CLAUDE.md` → _Change workflow_.
+The board: `update-board`.
+The process: `CONTRIBUTING.md` → _Tasks_.
 When the change is done, `finish-change` takes it to ready for review.
 
 ## Steps
@@ -23,4 +25,4 @@ When the change is done, `finish-change` takes it to ready for review.
    A small harness or docs improvement noticed on the way may ride along, as `CONTRIBUTING.md` → _Principles_ allows; anything bigger is its own change.
    In a new worktree, run `pnpm install`.
 5. **Propose.** Draft and label your suggestions as proposals, with the uncertainty rating (`CLAUDE.md` → _Change workflow_) for the author to agree; stop for the author's decision before changing the repo or the board.
-6. **Ship.** Open a draft PR with the first pushed commit, and push each finished change right away.
+6. **Draft PR.** With the first pushed commit, open a draft PR, so the work in progress can be followed on GitHub; push each finished change right away.

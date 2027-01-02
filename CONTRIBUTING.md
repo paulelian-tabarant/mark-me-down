@@ -84,6 +84,9 @@ What can be checked by a tool is in its config, the layout and the test approach
 - Tool versions are pinned in `mise.toml`, so local and CI use the same ones.
 - A new dependency or action starts at its latest stable version, checked at the source, never from memory.
 - Updates are automated by Renovate (see [harness decision 0001](docs/harness/decisions/0001-automate-dependency-updates-and-security.md)).
+- The `format` and `format:check` scripts set `PRETTIER_DEBUG=1`.
+  Prettier formats a markdown file's front matter as embedded YAML, and by default it swallows a parse error there and reports the file as formatted.
+  With the flag it fails instead, so a skill or an idea with broken front matter can't pass.
 
 ## Documentation
 

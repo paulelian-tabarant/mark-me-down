@@ -1,6 +1,6 @@
 ---
 name: review-change
-description: Diagnose a change with the lenses that fit its kind and uncertainty, changing nothing. Use for a finished code change, or any change rated high uncertainty, or when asked to review a branch. Skip it for a low-uncertainty docs or harness change: the author's read of the PR is the review.
+description: "Diagnose a change with the lenses that fit its kind and uncertainty, changing nothing. Use for a finished code change, or any change rated high uncertainty, or when asked to review a branch. Skip it for a low-uncertainty docs or harness change: the author's read of the PR is the review."
 ---
 
 # Review a change
