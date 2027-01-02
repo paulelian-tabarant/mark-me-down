@@ -37,7 +37,7 @@ Planned work is tracked on the [project board](https://github.com/users/paulelia
 There's no dated roadmap: without a deadline, dates would only go stale.
 Not every change has a card: an upgrade, a refactoring or a small improvement goes through a PR without one.
 A change that has a card follows its lifecycle: Todo → Ready → In Progress → Done.
-A story is **Ready** only once it's refined, **In Progress** when work starts, and **Done** once its PR is merged.
+A card is **Ready** only once it's refined, **In Progress** when work starts, and **Done** once its PR is merged.
 The board commands are in `update-board`.
 
 Work is planned in **epics**: user-facing outcomes, each with a horizon (MVP or Later), defined in [epics](docs/product/epics.md).
