@@ -7,11 +7,7 @@ description: Write a decision record in docs/product/decisions/ or docs/harness/
 
 What goes where: [`CONTRIBUTING.md` → _Where to record something_](../../../CONTRIBUTING.md#where-to-record-something).
 Writing rules: `update-docs`.
-A decision gets a record when both hold:
-
-1. **It matters beyond its own code:** it's costly to reverse, or it shapes later choices (structure, dependencies, interfaces).
-2. **It's worth explaining:** real alternatives were weighed and the code can't show why.
-
+When a decision gets a record: [`CONTRIBUTING.md` → _Worth a record_](../../../CONTRIBUTING.md#worth-a-record).
 Otherwise the why goes in the PR description or the plan, not here.
 
 ## Steps

@@ -28,3 +28,4 @@ jobs:
       - if: github.event.pull_request.user.login != 'renovate[bot]'
         run: pnpm ideas:check
       - run: pnpm links:check
+      - run: pnpm agent-context:check

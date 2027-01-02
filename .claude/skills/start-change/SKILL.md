@@ -27,9 +27,8 @@ When the change is done, `finish-change` takes it to ready for review.
 5. **Expiries.** On the new branch, run `git fetch`, then `pnpm decisions:check` and `pnpm ideas:check`.
    Off `main`, they count this PR's own merge, so whatever fails expires with this PR: the author settles it before building, in this PR.
    Ask one question per idea (keep, promote, delete: `capture-idea`) or record (accept, supersede, re-date: `record-decision`), with the recommended option first.
-6. **Propose.** Draft and label your suggestions as proposals, and rate the uncertainty for the author to agree; stop for the author's decision before changing the repo or the board.
-   The rating is **high** if the change is the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record; **low** otherwise.
+6. **Propose.** Draft and label your suggestions as proposals, and rate the uncertainty (high or low) for the author to agree; stop for the author's decision before changing the repo or the board.
+   There are no fixed signals yet: the rating is a judgment made together, at the start, on how likely the change is to be wrong or to set an example later ones copy.
    The author has the last word on it.
-   These signals are a first definition, refined after the first reviews.
    The rating sets the review depth ([`CLAUDE.md` → _Change workflow_](../../../CLAUDE.md#change-workflow)).
 7. **Draft PR.** With the first pushed commit, open a draft PR, so the work in progress can be followed on GitHub; push each finished change right away.
