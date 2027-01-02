@@ -25,10 +25,7 @@ flowchart LR
 - **Card:** Todo → Ready → In Progress → Done.
   `start-change` moves it to In Progress; `merge-pr` moves it to Done, with its **Done in** note.
   A story is **Ready** only once it's refined: a story still in Todo gets refined first (`refine-story`).
-- **Uncertainty:** the change is rated when it's proposed, and the author agrees the rating.
-  High if the change is the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record; low otherwise.
-  These signals are a first definition, refined after the first reviews.
 - **Review depth follows uncertainty.** The first code and choices set the example later agents copy, so they get the closest review.
   High means an agent review (`review-change`, in a fresh subagent) and a closer read by the author.
   A low-uncertainty docs or harness change skips the agent review: the author's read of the PR is the review.
-  The author has the last word on the rating.
+  The rating and its signals are in `start-change` → _Propose_.

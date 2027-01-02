@@ -18,5 +18,5 @@ One option: move the harness rules (read the decision records first, improve as 
 It only makes sense once the overlap with `update-docs` is settled, since that skill already covers agent context.
 Trigger: an agent changes a check, script or skill without reading the harness records, more than once.
 
-First step taken: the change workflow (phases, card lifecycle, uncertainty) moved from `CONTRIBUTING.md` to `CLAUDE.md` → _Change workflow_, so the guide keeps what binds any PR.
+First step taken: the change workflow (phases, card lifecycle, review depth) moved from `CONTRIBUTING.md` to `CLAUDE.md` → _Change workflow_, and the uncertainty signals to `start-change`, so the guide keeps what binds any PR.
 The rest of the audit is in [the CONTRIBUTING audit idea](audit-contributing-against-contribution-rules.md).
