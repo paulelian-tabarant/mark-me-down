@@ -5,7 +5,7 @@ description: Refine a Todo story on the board until it can be picked up from scr
 
 # Refine a story
 
-The process: `CONTRIBUTING.md` → _Tasks_. The card lifecycle: `start-change`.
+The process and the card lifecycle: `CONTRIBUTING.md` → _Tasks_.
 Epics: `docs/product/epics.md`.
 Board commands: `update-board`.
 Splitting an epic into stories comes before, see `split-epic`; picking the story up comes after, see `start-change`.
@@ -26,21 +26,23 @@ Splitting an epic into stories comes before, see `split-epic`; picking the story
 3. **Scenarios**, one at a time: how the app behaves once the story is done, from the one that carries its value to the least significant.
    Given / When / Then, written from what the author sees, never from the mechanism.
    Keep a scenario only if both hold:
-   - It is strictly necessary to deliver the story's value. Anything else is noise: it goes to the story that owns it, check the other cards of the epic.
+   - It is strictly necessary to deliver the story's value.
+     Anything else is noise: it goes to the story that owns it, check the other cards of the epic.
    - It guides the implementation as a test does in TDD: it would fail without the work.
 
    Automated by default.
    Checked by hand once only for a good reason: the requirement is met by the pipeline or by configuration (CI, publishing), where an acceptance test is the wrong tool.
    Acceptance tests are for application behaviour only.
+
 4. **Decisions the story forces**, the building blocks of the plan.
    Settle them one at a time, the most structuring first (the testing strategy, for instance), then sort each one:
 
-   | Kind                                | Goes to                                                                         |
-   | ----------------------------------- | ------------------------------------------------------------------------------- |
-   | What the product does               | A scenario on the card                                                          |
-   | Passes the `record-decision` test   | A decision record, `record-decision`                                            |
-   | Cheap to change, the _how_          | The plan, made in plan mode when the story is picked up; not kept in the repo   |
-   | A wider question, no story yet      | An open question in the brief, or an idea (`capture-idea`)                      |
+   | Kind                              | Goes to                                                                       |
+   | --------------------------------- | ----------------------------------------------------------------------------- |
+   | What the product does             | A scenario on the card                                                        |
+   | Passes the `record-decision` test | A decision record, `record-decision`                                          |
+   | Cheap to change, the _how_        | The plan, made in plan mode when the story is picked up; not kept in the repo |
+   | A wider question, no story yet    | An open question in the brief, or an idea (`capture-idea`)                    |
 
 5. **Decisions.** A leaning or an "ok" isn't a decision: ask whether it's decided, then ask for approval before writing the record.
    Write it with `record-decision`, status **Proposed** right after the approval, where `record-decision` says.

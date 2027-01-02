@@ -6,15 +6,17 @@ description: Read and write the project board (cards, notes, status and fields) 
 # Update the board
 
 The board is the GitHub project in `CLAUDE.md`: the number and the owner are there, and `<board>` below stands for them.
-The card lifecycle: `start-change`. The process: `CONTRIBUTING.md` → _Tasks_.
+The process and the card lifecycle: `CONTRIBUTING.md` → _Tasks_.
 
 ## Rules
 
 - **Look the ids up each time.** Never copy them into a card or a file.
-- **Two ids per card.** The draft id (`DI_…`, `.content.id` in `item-list`) edits a draft's title and notes. The item id (`PVTI_…`, `.id`) sets status and fields.
+- **Two ids per card.** The draft id (`DI_…`, `.content.id` in `item-list`) edits a draft's title and notes.
+  The item id (`PVTI_…`, `.id`) sets status and fields.
 - **A card that is the PR itself** is already linked to it; a draft card needs its notes written.
 - **Write only after the author's explicit go** for these cards.
-- **Flags:** `gh project <command> -h`. They aren't copied here, so they don't drift.
+- **Flags:** `gh project <command> -h`.
+  They aren't copied here, so they don't drift.
 
 ## Commands
 

@@ -5,9 +5,11 @@ description: Procedure for writing or editing this repo's documentation and agen
 
 # Document this project
 
-The rules are in `CONTRIBUTING.md` → *Documentation* and *Principles*. This skill says how to apply them, and it points to the skills for decision records and ideas.
+The rules are in `CONTRIBUTING.md` → _Documentation_ and _Principles_.
+This skill says how to apply them, and it points to the skills for decision records and ideas.
 
-Living documentation (Cyrille Martraire, _Living Documentation_, 2019) is the reference for the principles behind them. The ones this repo applies:
+Living documentation (Cyrille Martraire, _Living Documentation_, 2019) is the reference for the principles behind them.
+The ones this repo applies:
 
 - **One source per fact.** A doc that copies a value goes stale; it links to the file that holds it.
 - **A rule a tool can check belongs in the tool.** A sentence that restates a check drifts from it.

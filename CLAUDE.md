@@ -11,3 +11,21 @@
 - Use the repo's scripts (`package.json`) rather than ad-hoc commands.
 - Task board: project 2, owner `paulelian-tabarant`.
   Its commands are in the `update-board` skill.
+
+## Change workflow
+
+Each phase is a skill.
+This section holds the map and the rules that span phases.
+
+```mermaid
+flowchart LR
+    start["start-change<br/><i>card, context, proposal</i>"] --> build["build"] --> finish["finish-change<br/><i>checks, run, review</i>"] --> merge(["merge-pr<br/><i>when asked</i>"])
+```
+
+- **Card:** the lifecycle is in `CONTRIBUTING.md` → _Tasks_.
+  `start-change` moves it to In Progress; `merge-pr` moves it to Done, with its **Done in** note.
+  A story still in Todo gets refined first (`refine-story`).
+- **Review depth follows uncertainty.** The first code and choices set the example later agents copy, so they get the closest review.
+  High means an agent review (`review-change`, in a fresh subagent) and a closer read by the author.
+  A low-uncertainty docs or harness change skips the agent review: the author's read of the PR is the review.
+  The rating and its signals are in `start-change` → _Propose_.

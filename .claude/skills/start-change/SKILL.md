@@ -5,25 +5,16 @@ description: Start a change, from a board card (a story or task) or without one,
 
 # Start a change
 
-The board: `update-board`. The process: `CONTRIBUTING.md` → _Tasks_.
-
-## Card lifecycle
-
-```
-Todo ──► Ready ──► In Progress ──► Done
- │         │
- │         └─ refined: enough to pick it up from scratch (refine-story)
- └─ a title and a few lines of intent
-```
-
-- **In Progress** when work starts. **Done** once the PR is merged, with the notes ending in `**Done in:** [#<PR>](<PR url>) (<merge commit>)`.
-- **Ready** only once the card is refined.
+The phases and the rules that span them: `CLAUDE.md` → _Change workflow_.
+The board: `update-board`.
+The process: `CONTRIBUTING.md` → _Tasks_.
+When the change is done, `finish-change` takes it to ready for review.
 
 ## Steps
 
 1. **Card, if there is one.** Find it on the board (`update-board`), move it to In Progress, read its notes.
    A story still in Todo isn't refined: refine it with the author first, see `refine-story`.
-   Work without a card skips this step and the card lifecycle above.
+   Work without a card skips this step.
 2. **Context.** Read what the change touches: the epic if there is a card, the glossary for the words to use, and decision records.
 3. **Ideas.** List `docs/ideas/` (title, area) and show the author the ones related to the change.
    For each, the author decides: bump `reviewed`, promote, delete, or ignore (`capture-idea`).
@@ -33,5 +24,9 @@ Todo ──► Ready ──► In Progress ──► Done
    Keep the change single-purpose.
    A small harness or docs improvement noticed on the way may ride along, as `CONTRIBUTING.md` → _Principles_ allows; anything bigger is its own change.
    In a new worktree, run `pnpm install`.
-5. **Propose.** Draft and label your suggestions as proposals; stop for the author's decision before changing the repo or the board.
-6. **Ship.** Open a draft PR with the first pushed commit, push each finished change right away, and say when it's ready for review.
+5. **Propose.** Draft and label your suggestions as proposals, and rate the uncertainty for the author to agree; stop for the author's decision before changing the repo or the board.
+   The rating is **high** if the change is the first of its kind (a layer, directory, dependency or test type), or takes or changes a decision record; **low** otherwise.
+   The author has the last word on it.
+   These signals are a first definition, refined after the first reviews.
+   The rating sets the review depth (`CLAUDE.md` → _Change workflow_).
+6. **Draft PR.** With the first pushed commit, open a draft PR, so the work in progress can be followed on GitHub; push each finished change right away.
